@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lexicon BBS — UltiNode &amp; UltiLink</title>
+    <meta name="description" content="Official site for Lexicon BBS, UltiNode, and UltiLink. Original Lexicon BBS inspired UltiNode, a 100% 6502 assembly BBS for the Commodore 64 Ultimate.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap">
+        <p class="kicker">Commodore 64 Ultimate · PETSCII · Telnet</p>
+        <h1>Lexicon BBS, UltiNode, and UltiLink</h1>
+        <p class="lede">Call a living Commodore board, run a 6502 BBS on real Ultimate hardware, or dial in with a terminal built for PETSCII, ANSI, and classic file transfers.</p>
+        <div class="btn-row" style="margin-top:18px">
+          <a class="btn primary" href="terminal.html?board=ultilexicon">Open Browser Terminal</a>
+          <a class="btn" href="downloads.html">Get the software</a>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <article class="card origin">
+          <p class="kicker">Origin story</p>
+          <h2>From Image 3.0 on VICE to UltiNode on the Ultimate</h2>
+          <p>The <strong>original Lexicon BBS</strong> (<code>lexiconbbs.com:6400</code>), running <strong>Image 3.0 on VICE</strong>, was the inspiration for building <strong>UltiNode</strong> from scratch in <strong>100% 6502 assembly</strong> for the Commodore 64 Ultimate. That native board is now live as <strong>UltiLexicon</strong> (<code>lexiconbbs.com:6444</code>).</p>
+          <p class="muted">Same handle, two machines: the original Image board still answers on port 6400, while UltiLexicon is the flagship UltiNode system and the central hub of UltiNet.</p>
+        </article>
+      </section>
+
+      <section class="section wrap">
+        <div class="section-head">
+          <h2>Quick connect</h2>
+          <p class="muted">Copy an address, launch telnet, or use the browser terminal.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card connect-card">
+            <span class="badge mint">Flagship UltiNode</span>
+            <h3>UltiLexicon</h3>
+            <p>Commodore 64 Ultimate · UltiNet hub · PETSCII / ASCII / ANSI</p>
+            <div class="addr">
+              <code>lexiconbbs.com:6444</code>
+              <button class="btn" type="button" data-copy="lexiconbbs.com:6444">Copy address</button>
+            </div>
+            <div class="btn-row">
+              <a class="btn primary" href="telnet://lexiconbbs.com:6444">telnet://</a>
+              <a class="btn" href="terminal.html?board=ultilexicon">Browser Terminal</a>
+            </div>
+          </article>
+          <article class="card connect-card">
+            <span class="badge">Original Image 3.0</span>
+            <h3>Lexicon BBS</h3>
+            <p>VICE + TCPSER · the board that inspired UltiNode</p>
+            <div class="addr">
+              <code>lexiconbbs.com:6400</code>
+              <button class="btn" type="button" data-copy="lexiconbbs.com:6400">Copy address</button>
+            </div>
+            <div class="btn-row">
+              <a class="btn primary" href="telnet://lexiconbbs.com:6400">telnet://</a>
+              <a class="btn" href="terminal.html?board=lexicon">Browser Terminal</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="section-head">
+          <h2>The stack</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="badge">v0.28.11 · build 229</span>
+            <h3>UltiNode</h3>
+            <p>A 100% 6502 assembly BBS for the Commodore 64 Ultimate. Reimagines Image BBS 3.0 with message boards, mail, doors, file transfers, and a mouse-driven sysop console.</p>
+            <p><a href="ultinode.html">UltiNode details</a></p>
+          </article>
+          <article class="card">
+            <span class="badge cyan">C64 · macOS · iOS soon</span>
+            <h3>UltiLink</h3>
+            <p>PETSCII and ANSI terminals for calling boards. C64 UltiLink v1.0.2 is ready now; macOS is an unsigned beta; iOS is coming soon.</p>
+            <p><a href="ultilink.html">UltiLink details</a></p>
+          </article>
+          <article class="card">
+            <span class="badge yellow">Directory</span>
+            <h3>UltiNode boards</h3>
+            <p>UltiLexicon and the original Lexicon BBS are listed today. Other UltiNode sysops can submit a board for the directory.</p>
+            <p><a href="boards.html">Browse boards</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="section-head">
+          <h2>Screenshot showcase</h2>
+          <p class="muted">Click any screen to enlarge.</p>
+        </div>
+        <div class="grid grid-3">
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultilexicon-login-preview.png" data-caption="UltiLexicon custom login art">
+              <img src="assets/screenshots/ultilexicon-login-preview.png" alt="UltiLexicon custom login art">
+            </button>
+            <figcaption>UltiLexicon login art</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-sysop-console.png" data-caption="UltiNode mouse-driven sysop console">
+              <img src="assets/screenshots/ultinode-sysop-console.png" alt="UltiNode mouse-driven sysop console">
+            </button>
+            <figcaption>UltiNode sysop console</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultilink-c64-menu.png" data-caption="C64 UltiLink terminal menu">
+              <img src="assets/screenshots/ultilink-c64-menu.png" alt="C64 UltiLink terminal menu">
+            </button>
+            <figcaption>C64 UltiLink menu</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-login.png" data-caption="UltiNode sample login screen">
+              <img src="assets/screenshots/ultinode-login.png" alt="UltiNode sample login screen">
+            </button>
+            <figcaption>UltiNode login screen</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-message-boards.png" data-caption="UltiNode message boards">
+              <img src="assets/screenshots/ultinode-message-boards.png" alt="UltiNode message boards">
+            </button>
+            <figcaption>UltiNode message boards</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultilink-mac-zmodem.png" data-caption="macOS UltiLink with ZMODEM download progress">
+              <img src="assets/screenshots/ultilink-mac-zmodem.png" alt="macOS UltiLink terminal with ZMODEM download progress">
+            </button>
+            <figcaption>macOS UltiLink ZMODEM</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com</p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="btn close" type="button">Close</button>
+      <figure>
+        <img id="lightbox-image" alt="" hidden>
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+    <script src="js/site.js"></script>
+  </body>
+</html>

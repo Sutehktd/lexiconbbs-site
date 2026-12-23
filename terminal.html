@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Terminal — Lexicon BBS</title>
+    <meta name="description" content="C64-styled browser terminal for UltiLexicon and Lexicon BBS. Connect through a WebSocket-to-Telnet bridge, or preview a local demo banner.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="term-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html" aria-current="page">Terminal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">WebSocket terminal</p>
+        <h1>Browser Terminal</h1>
+        <p class="lede">A C64-styled viewport ready to connect once a WebSocket-to-Telnet bridge such as websockify is configured. Preview Demo shows the look without a live bridge.</p>
+      </section>
+
+      <section class="section wrap">
+        <div class="term-shell">
+          <aside class="card term-controls">
+            <label for="board-select">Board</label>
+            <select id="board-select">
+              <option value="ultilexicon">UltiLexicon · lexiconbbs.com:6444</option>
+              <option value="lexicon">Original Lexicon BBS · lexiconbbs.com:6400</option>
+              <option value="custom">Custom host/port</option>
+            </select>
+
+            <div id="custom-fields" class="hidden">
+              <label for="custom-host">Host</label>
+              <input id="custom-host" type="text" autocomplete="off" placeholder="bbs.example.com">
+              <label for="custom-port">Port</label>
+              <input id="custom-port" type="number" min="1" max="65535" value="6400">
+            </div>
+
+            <label for="ws-url">WebSocket bridge URL</label>
+            <input id="ws-url" type="url" placeholder="wss://bridge.example.com/telnet" autocomplete="off">
+
+            <div class="term-toggles" role="group" aria-label="Columns">
+              <button class="btn" id="cols-40" type="button" aria-pressed="true">40 col</button>
+              <button class="btn" id="cols-80" type="button" aria-pressed="false">80 col</button>
+            </div>
+            <div class="term-toggles" role="group" aria-label="Display mode">
+              <button class="btn" id="mode-petscii" type="button" aria-pressed="true">PETSCII</button>
+              <button class="btn" id="mode-ansi" type="button" aria-pressed="false">ANSI</button>
+            </div>
+
+            <div class="btn-row" style="margin-top:16px">
+              <button class="btn primary" id="connect-btn" type="button">Connect</button>
+              <button class="btn" id="demo-btn" type="button">Preview Demo</button>
+            </div>
+          </aside>
+
+          <div>
+            <div class="term-bezel">
+              <div class="term-viewport cols-40" id="term-viewport" tabindex="0" role="textbox" aria-label="Terminal viewport">
+                <div class="term-screen" id="term-screen"></div>
+              </div>
+              <div class="term-status">
+                <span id="term-target">UltiLexicon · lexiconbbs.com:6444</span>
+                <span id="term-status">Idle</span>
+              </div>
+            </div>
+
+            <details class="setup card">
+              <summary>Bridge setup note</summary>
+              <p>Browsers cannot open raw Telnet sockets. Point this terminal at a WebSocket-to-Telnet bridge, for example <code>websockify</code>:</p>
+              <p><code>websockify --web=. 0.0.0.0:6080 lexiconbbs.com:6444</code></p>
+              <p>Then enter the bridge URL here as <code>wss://your-host/...</code> (or <code>ws://</code> on a local test network). The URL is saved in <code>localStorage</code>. If the bridge accepts <code>host</code> and <code>port</code> query parameters, this page appends the selected board automatically.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com</p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+    <script src="js/terminal.js"></script>
+  </body>
+</html>

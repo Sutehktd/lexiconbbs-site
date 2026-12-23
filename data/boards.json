@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-23",
+  "boards": [
+    {
+      "id": "ultilexicon",
+      "name": "UltiLexicon",
+      "host": "lexiconbbs.com",
+      "port": 6444,
+      "software": "UltiNode",
+      "sysop": "SUTEHK",
+      "flagship": true,
+      "status": "online",
+      "summary": "Flagship UltiNode board on a Commodore 64 Ultimate, central hub of the UltiNet network, PETSCII/ASCII/ANSI, door games, file transfers.",
+      "features": ["PETSCII", "ASCII", "ANSI", "UltiNet hub", "Door games", "XMODEM/YMODEM/ZMODEM"],
+      "screenshot": "assets/screenshots/ultilexicon-login-preview.png",
+      "screenshotAlt": "UltiLexicon custom login art on a Commodore 64 Ultimate",
+      "terminal": "ultilexicon"
+    },
+    {
+      "id": "lexicon",
+      "name": "Lexicon BBS (Original)",
+      "host": "lexiconbbs.com",
+      "port": 6400,
+      "software": "Image 3.0 on VICE",
+      "sysop": "SUTEHK",
+      "flagship": false,
+      "status": "online",
+      "summary": "The original Lexicon BBS running Image 3.0 on VICE (Windows + TCPSER), and the inspiration behind building UltiNode for the Commodore 64 Ultimate.",
+      "features": ["Image 3.0", "VICE + TCPSER", "PETSCII", "Inspiration for UltiNode"],
+      "screenshot": null,
+      "screenshotAlt": null,
+      "terminal": "lexicon"
+    }
+  ]
+}
