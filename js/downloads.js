@@ -4,21 +4,27 @@
   if (!root) return;
 
   const RELEASES_URL = "https://api.github.com/repos/Sutehktd/lexiconbbs-site/releases";
+  const DL = "https://github.com/Sutehktd/lexiconbbs-site/releases/download/";
+
+  // Friendly labels for documentation PDFs (shown instead of the raw file name).
+  const MANUAL_LABELS = {
+    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.28.12)",
+    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.12)",
+    "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
+    "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
+  };
 
   const FALLBACK = [
     {
-      tag_name: "ultinode-v0.28.11",
-      name: "UltiNode v0.28.11 (Build 229)",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.28.11",
-      published_at: "2026-12-23T14:04:47Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. Adds yellow INC <n> upload badge in the wait screen STATS box, Incoming (<n> waiting) in Maintenance > Files, and the v0.28.10 Telnet BINARY transfer fix.",
+      tag_name: "ultinode-v0.28.12",
+      name: "UltiNode v0.28.12 (Build 230)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.28.12",
+      published_at: "2026-12-23T17:25:00Z",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. Fixes the ZMODEM upload end-of-transfer (ZFIN / \"OO\") handling and refreshes the English and German installation manuals for v0.28.12.",
       assets: [
-        {
-          name: "ultinode-v0.28.11.d81",
-          size: 819200,
-          browser_download_url:
-            "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultinode-v0.28.11/ultinode-v0.28.11.d81",
-        },
+        { name: "ultinode-v0.28.12.d81", size: 819200, browser_download_url: DL + "ultinode-v0.28.12/ultinode-v0.28.12.d81" },
+        { name: "UltiNode-Installation-Manual.pdf", size: 169848, browser_download_url: DL + "ultinode-v0.28.12/UltiNode-Installation-Manual.pdf" },
+        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 207439, browser_download_url: DL + "ultinode-v0.28.12/UltiNode-Installationshandbuch-DE.pdf" },
       ],
     },
     {
@@ -28,18 +34,20 @@
       published_at: "2026-12-23T14:04:49Z",
       body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.",
       assets: [
-        {
-          name: "ultilink-v1.0.2.d64",
-          size: 174848,
-          browser_download_url:
-            "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-c64-v1.0.2/ultilink-v1.0.2.d64",
-        },
-        {
-          name: "ultilink-v1.0.2.zip",
-          size: 49890,
-          browser_download_url:
-            "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-c64-v1.0.2/ultilink-v1.0.2.zip",
-        },
+        { name: "ultilink-v1.0.2.d64", size: 174848, browser_download_url: DL + "ultilink-c64-v1.0.2/ultilink-v1.0.2.d64" },
+        { name: "ultilink-v1.0.2.zip", size: 49890, browser_download_url: DL + "ultilink-c64-v1.0.2/ultilink-v1.0.2.zip" },
+        { name: "UltiLink-C64-v1.0.2-User-Guide.pdf", size: 83077, browser_download_url: DL + "ultilink-c64-v1.0.2/UltiLink-C64-v1.0.2-User-Guide.pdf" },
+      ],
+    },
+    {
+      tag_name: "ultilink-mac-v0.4.1",
+      name: "UltiLink for macOS v0.4.1 (Unsigned Beta) — User Guide",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-mac-v0.4.1",
+      published_at: "2026-12-23T17:25:00Z",
+      body: "Native macOS terminal sharing UltiLinkCore with the upcoming iOS app. The unsigned beta app build is not published yet; this release provides the User Guide PDF only.",
+      prerelease: true,
+      assets: [
+        { name: "UltiLink-Mac-v0.4.1-User-Guide.pdf", size: 72108, browser_download_url: DL + "ultilink-mac-v0.4.1/UltiLink-Mac-v0.4.1-User-Guide.pdf" },
       ],
     },
   ];
@@ -94,8 +102,14 @@
     });
   }
 
+  function isPdf(asset) {
+    return /\.pdf$/i.test(String(asset && asset.name || ""));
+  }
+
   function versionFromTag(tag, prefix) {
-    return String(tag || "").slice(prefix.length) || tag;
+    const v = String(tag || "").slice(prefix.length) || tag;
+    const m = /^(v?\d+(?:\.\d+)*)/.exec(v);
+    return m ? m[1] : v;
   }
 
   function latestFor(releases, prefix) {
@@ -104,33 +118,42 @@
     });
   }
 
+  function renderAsset(asset) {
+    const pdf = isPdf(asset);
+    const label = MANUAL_LABELS[asset.name] || asset.name;
+    return (
+      '<div class="asset' + (pdf ? " asset-manual" : "") + '"><span>' +
+      (pdf ? '<span class="badge cyan" style="margin-right:8px">PDF</span>' : "") +
+      escapeHtml(label) +
+      " · " +
+      escapeHtml(formatSize(asset.size)) +
+      '</span><a class="btn' + (pdf ? "" : " primary") + '" href="' +
+      escapeHtml(asset.browser_download_url) +
+      '">' + (pdf ? "Download PDF" : "Download") + "</a></div>"
+    );
+  }
+
   function renderReleaseCard(product, release, source) {
     const version = versionFromTag(release.tag_name, product.prefix);
-    const assets = (release.assets || [])
-      .map(function (asset) {
-        return (
-          '<div class="asset"><span>' +
-          escapeHtml(asset.name) +
-          " · " +
-          escapeHtml(formatSize(asset.size)) +
-          '</span><a class="btn primary" href="' +
-          escapeHtml(asset.browser_download_url) +
-          '">Download</a></div>'
-        );
-      })
-      .join("");
+    const list = release.assets || [];
+    const programs = list.filter(function (a) { return !isPdf(a); });
+    const manuals = list.filter(isPdf);
+    const isMac = product.key === "ultilink-mac";
+    const macBuildPending = isMac && programs.length === 0;
+    const assets = programs.concat(manuals).map(renderAsset).join("");
 
     return (
       '<article class="card" id="' +
       escapeHtml(product.key) +
       '">' +
       '<div class="btn-row" style="margin-bottom:10px">' +
-      '<span class="badge mint">' +
+      '<span class="badge ' + (isMac ? "warn" : "mint") + '">' +
       escapeHtml(version) +
       "</span>" +
-      '<span class="badge">' +
+      '<span class="badge' + (isMac ? " yellow" : "") + '">' +
       escapeHtml(product.subtitle) +
       "</span>" +
+      (macBuildPending ? '<span class="badge">Build upload pending</span>' : "") +
       (source === "fallback" ? '<span class="badge yellow">Offline fallback</span>' : "") +
       "</div>" +
       "<h3>" +
@@ -140,9 +163,12 @@
       escapeHtml(release.name || release.tag_name) +
       (release.published_at ? " · " + escapeHtml(formatDate(release.published_at)) : "") +
       "</p>" +
-      '<p class="release-notes">' +
-      escapeHtml(release.body || "No release notes provided.") +
-      "</p>" +
+      (macBuildPending
+        ? "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>" +
+          escapeHtml(version) +
+          "</strong> is an unsigned beta; the GitHub release build is not published yet. The User Guide is available below.</p>" +
+          '<div class="callout"><strong>Gatekeeper:</strong> when a build is available, right-click the app and choose Open the first time you launch it.</div>'
+        : '<p class="release-notes">' + escapeHtml(release.body || "No release notes provided.") + "</p>") +
       '<div class="asset-list">' +
       (assets || '<p class="muted">No files attached to this release yet.</p>') +
       "</div>" +
@@ -165,6 +191,9 @@
       "</div>" +
       "<h3>UltiLink for macOS</h3>" +
       "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>v0.4.1</strong> is an unsigned beta; the GitHub release build is not published yet.</p>" +
+      '<div class="asset-list"><div class="asset asset-manual"><span><span class="badge cyan" style="margin-right:8px">PDF</span>User Guide (PDF, v0.4.1) · 70.4 KB</span><a class="btn" href="' +
+      DL +
+      'ultilink-mac-v0.4.1/UltiLink-Mac-v0.4.1-User-Guide.pdf">Download PDF</a></div></div>' +
       '<div class="callout"><strong>Gatekeeper:</strong> when a build is available, right-click the app and choose Open the first time you launch it.</div>' +
       '<p style="margin-top:12px"><a href="ultilink.html">UltiLink details</a></p>' +
       "</article>"
