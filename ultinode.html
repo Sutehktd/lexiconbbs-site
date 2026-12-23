@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.28.11, build 229.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html" aria-current="page">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">100% 6502 assembly</p>
+        <h1>UltiNode</h1>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.28.11</strong> (build 229).</p>
+        <div class="btn-row">
+          <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
+          <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
+        </div>
+      </section>
+
+      <section class="section wrap split">
+        <article class="card">
+          <h2>Caller features</h2>
+          <ul class="feature-list">
+            <li>PETSCII, ASCII, and ANSI support</li>
+            <li>Message boards: General, Commodore, and private Sysop</li>
+            <li>Private mail and Netwall</li>
+            <li>File area with XMODEM, YMODEM, ZMODEM, and experimental Punter</li>
+            <li>Download credits: 100 KB start, 3× validated upload credit, 50 KB weekly</li>
+            <li>Incoming upload validation queue</li>
+            <li>Custom login, logoff, info, and graphic-menu art (<code>.PRG</code> / <code>.ANS</code>)</li>
+            <li><strong>UltiNet</strong> inter-BBS message network — UltiLexicon is the central hub</li>
+            <li>Door games: Super Ultimate Lotto, Blackjack, Battleship, Dragon’s Reach, Oil Domination, Ultimate Murder Mansion</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Sysop features</h2>
+          <ul class="feature-list">
+            <li>Mouse-driven pull-down console</li>
+            <li>Live modem status, stats, and log</li>
+            <li>Yellow <code>INC &lt;n&gt;</code> waiting-upload badge on the wait screen</li>
+            <li>Remote sysop</li>
+            <li>Email notices</li>
+            <li>Live vs Test data</li>
+            <li>Boot-time upgrade</li>
+            <li>USB installer</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <h2>Requirements</h2>
+          <table class="req-table">
+            <tbody>
+              <tr><th>Hardware</th><td>Commodore 64 Ultimate. Cartridge Ultimates are likely supported, unconfirmed.</td></tr>
+              <tr><th>Memory</th><td>16 MB REU enabled</td></tr>
+              <tr><th>Command Interface</th><td>Enabled</td></tr>
+              <tr><th>Turbo Control</th><td>Set to “U64 Turbo Registers”</td></tr>
+              <tr><th>Network</th><td>Built-in Ethernet/Wi-Fi with IP and DNS</td></tr>
+              <tr><th>Storage</th><td>FAT32 USB stick in USB 0</td></tr>
+              <tr><th>Firmware</th><td>1.2+ for palette</td></tr>
+              <tr><th>Modem</th><td>SwiftLink ACIA at <code>$DE00</code> (default port 6400)</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <h2>Quick install</h2>
+          <ol class="steps">
+            <li>Copy the <code>.d81</code> to the USB root.</li>
+            <li>Mount and run <code>ultinode</code>.</li>
+            <li>Press <kbd>I</kbd>.</li>
+            <li>Create the sysop account.</li>
+            <li>Install to USB.</li>
+            <li>Afterwards launch <code>/USB0/ULTINODE/ultinode.prg</code>.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="section wrap">
+        <div class="section-head">
+          <h2>Screenshots</h2>
+          <p class="muted">Click to enlarge.</p>
+        </div>
+        <div class="grid grid-2">
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-login.png" data-caption="UltiNode sample login screen">
+              <img src="assets/screenshots/ultinode-login.png" alt="UltiNode sample login screen">
+            </button>
+            <figcaption>Sample login art — press a key to log in.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-sysop-console.png" data-caption="UltiNode mouse-driven sysop console">
+              <img src="assets/screenshots/ultinode-sysop-console.png" alt="UltiNode mouse-driven sysop console">
+            </button>
+            <figcaption>Mouse-driven sysop console with live modem status and stats.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-message-boards.png" data-caption="UltiNode message boards in the sysop console">
+              <img src="assets/screenshots/ultinode-message-boards.png" alt="UltiNode message boards">
+            </button>
+            <figcaption>Message boards: General, Commodore, and private Sysop.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultinode-logoff-cyberspace.png" data-caption="UltiNode custom logoff screen">
+              <img src="assets/screenshots/ultinode-logoff-cyberspace.png" alt="UltiNode logoff screen">
+            </button>
+            <figcaption>Custom logoff art — see you in cyberspace.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com</p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="btn close" type="button">Close</button>
+      <figure>
+        <img id="lightbox-image" alt="" hidden>
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+    <script src="js/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UltiLink — C64, macOS, and iOS terminals</title>
+    <meta name="description" content="UltiLink terminals for Commodore 64, macOS, and upcoming iOS. PETSCII, ANSI, phonebook, and XMODEM/YMODEM/ZMODEM/Punter.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html" aria-current="page">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">PETSCII · ANSI · file transfer</p>
+        <h1>UltiLink</h1>
+        <p class="lede">Terminals for calling Commodore boards from a C64, a Mac, and soon an iPhone. The default look is the Purple/Black theme used across this site.</p>
+      </section>
+
+      <section class="section wrap split">
+        <article class="card">
+          <div class="btn-row" style="margin-bottom:10px">
+            <span class="badge mint">v1.0.2</span>
+            <span class="badge">C64</span>
+          </div>
+          <h2>C64 UltiLink</h2>
+          <p>6502 terminal for the C64 Ultimate (direct TCP) and a standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem.</p>
+          <ul class="feature-list">
+            <li>40/80-column PETSCII and ASCII/ANSI (F8 toggle)</li>
+            <li>30-entry phonebook with auto-redial</li>
+            <li>Quick-send User ID / Password</li>
+            <li>2 macros</li>
+            <li>REU-backed scrollback and capture</li>
+            <li>Snapshots</li>
+            <li>5 color themes (default Purple/Black)</li>
+            <li>Built-in Help</li>
+            <li>Scrollable upload file picker</li>
+            <li>XMODEM / YMODEM / ZMODEM / Punter</li>
+          </ul>
+          <p><a class="btn primary" href="downloads.html#ultilink-c64">Download C64 UltiLink</a></p>
+        </article>
+        <figure class="shot">
+          <button type="button" data-lightbox="assets/screenshots/ultilink-c64-menu.png" data-caption="C64 UltiLink main menu, version 1.0.2">
+            <img src="assets/screenshots/ultilink-c64-menu.png" alt="C64 UltiLink terminal menu">
+          </button>
+          <figcaption>C64 UltiLink v1.0.2 main menu.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section wrap split">
+        <article class="card">
+          <div class="btn-row" style="margin-bottom:10px">
+            <span class="badge warn">v0.4.1</span>
+            <span class="badge yellow">Unsigned Beta</span>
+          </div>
+          <h2>UltiLink for macOS</h2>
+          <p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app.</p>
+          <ul class="feature-list">
+            <li>40/80-column PETSCII and ASCII/ANSI</li>
+            <li>Telnet and raw TCP</li>
+            <li>Keychain phonebook with UltiLexicon built in</li>
+            <li>Quick-send, scrollback, capture, macros, and snapshots</li>
+            <li>Purple/Black theme</li>
+            <li>XMODEM / YMODEM / ZMODEM / Punter</li>
+          </ul>
+          <div class="callout">
+            <strong>Unsigned Beta.</strong> macOS Gatekeeper may block the first launch. Right-click the app and choose Open.
+          </div>
+          <p style="margin-top:12px"><a href="downloads.html#ultilink-mac">macOS download status</a></p>
+        </article>
+        <figure class="shot">
+          <button type="button" data-lightbox="assets/screenshots/ultilink-mac-zmodem.png" data-caption="macOS UltiLink terminal with ZMODEM download progress">
+            <img src="assets/screenshots/ultilink-mac-zmodem.png" alt="macOS UltiLink terminal with ZMODEM download progress">
+          </button>
+          <figcaption>UltiLink for macOS receiving a ZMODEM download.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <div class="btn-row" style="margin-bottom:10px">
+            <span class="badge cyan">Coming Soon</span>
+          </div>
+          <h2>UltiLink for iOS</h2>
+          <p>Native iPhone terminal sharing <code>UltiLinkCore</code> with the macOS app. A public build is not available yet.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com</p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="btn close" type="button">Close</button>
+      <figure>
+        <img id="lightbox-image" alt="" hidden>
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+    <script src="js/site.js"></script>
+  </body>
+</html>
