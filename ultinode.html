@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.28.12, build 230.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.28.18, build 236.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.28.12</strong> (build 230).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.28.18</strong> (build 236).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -51,7 +51,11 @@
           <ul class="feature-list">
             <li>PETSCII, ASCII, and ANSI support</li>
             <li>Message boards: General, Commodore, and private Sysop</li>
+            <li>Networked message boards shared across UltiNet by tag</li>
             <li>Private mail and Netwall</li>
+            <li>UltiNet Netwall sync: wall posts travel between linked boards through the hub, tagged with their origin</li>
+            <li>Inter-BBS mail: send, forward, and reply to <code>HANDLE@BOARDID</code>, with a linked-board picker at the To: prompt</li>
+            <li>Colored text in the message editor for Netwall, Mail, and Boards: C64 color keys, <code>^</code> codes, and a <code>/C</code> color chart; PETSCII, ANSI, and plain ASCII callers handled</li>
             <li>File area with XMODEM, YMODEM, ZMODEM, and experimental Punter</li>
             <li>Download credits: 100 KB start, 3× validated upload credit, 50 KB weekly</li>
             <li>Incoming upload validation queue</li>
@@ -71,8 +75,17 @@
             <li>Live vs Test data</li>
             <li>Boot-time upgrade</li>
             <li>USB installer</li>
+            <li>Per-board and per-member sync controls for networked message boards</li>
+            <li>F4 Sync plus automatic idle sync for UltiNet</li>
+            <li>Join and network setup polish: auto-save, approval confirmation, and a pending-join badge</li>
           </ul>
         </article>
+      </section>
+
+      <section class="section wrap">
+        <div class="callout">
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”.
+        </div>
       </section>
 
       <section class="section wrap">
