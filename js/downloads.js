@@ -12,6 +12,7 @@
     "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.12)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
+    "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
   };
 
   const FALLBACK = [
@@ -40,14 +41,14 @@
       ],
     },
     {
-      tag_name: "ultilink-mac-v0.4.1",
-      name: "UltiLink for macOS v0.4.1 (Unsigned Beta) — User Guide",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-mac-v0.4.1",
-      published_at: "2026-12-23T17:25:00Z",
-      body: "Native macOS terminal sharing UltiLinkCore with the upcoming iOS app. The unsigned beta app build is not published yet; this release provides the User Guide PDF only.",
+      tag_name: "ultilink-mac-v0.4.3",
+      name: "UltiLink for macOS v0.4.3 (Unsigned Beta) — User Guide",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-mac-v0.4.3",
+      published_at: "2026-12-24T00:36:34Z",
+      body: "Native Swift/SwiftUI terminal for Apple Silicon Macs. v0.4.3 adds smooth full-window scaling with a slim purple C64 border, tall 8x16 80-column cells, and crisp nearest-neighbor scaling. 40/80-column PETSCII and ASCII/ANSI, raw TCP and Telnet (including BINARY), XMODEM/YMODEM/ZMODEM/Punter transfers verified live on UltiLexicon, Keychain phonebook, macros, scrollback, capture, snapshots, and sound effects. The unsigned beta app build is pending upload; this release provides the User Guide PDF only.",
       prerelease: true,
       assets: [
-        { name: "UltiLink-Mac-v0.4.1-User-Guide.pdf", size: 72108, browser_download_url: DL + "ultilink-mac-v0.4.1/UltiLink-Mac-v0.4.1-User-Guide.pdf" },
+        { name: "UltiLink-Mac-v0.4.3-User-Guide.pdf", size: 75207, browser_download_url: DL + "ultilink-mac-v0.4.3/UltiLink-Mac-v0.4.3-User-Guide.pdf" },
       ],
     },
   ];
@@ -185,15 +186,15 @@
     return (
       '<article class="card" id="ultilink-mac">' +
       '<div class="btn-row" style="margin-bottom:10px">' +
-      '<span class="badge warn">v0.4.1</span>' +
+      '<span class="badge warn">v0.4.3</span>' +
       '<span class="badge yellow">Unsigned Beta</span>' +
       '<span class="badge">Build upload pending</span>' +
       "</div>" +
       "<h3>UltiLink for macOS</h3>" +
-      "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>v0.4.1</strong> is an unsigned beta; the GitHub release build is not published yet.</p>" +
-      '<div class="asset-list"><div class="asset asset-manual"><span><span class="badge cyan" style="margin-right:8px">PDF</span>User Guide (PDF, v0.4.1) · 70.4 KB</span><a class="btn" href="' +
+      "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>v0.4.3</strong> is an unsigned beta; the GitHub release build is not published yet.</p>" +
+      '<div class="asset-list"><div class="asset asset-manual"><span><span class="badge cyan" style="margin-right:8px">PDF</span>User Guide (PDF, v0.4.3) · 73.4 KB</span><a class="btn" href="' +
       DL +
-      'ultilink-mac-v0.4.1/UltiLink-Mac-v0.4.1-User-Guide.pdf">Download PDF</a></div></div>' +
+      'ultilink-mac-v0.4.3/UltiLink-Mac-v0.4.3-User-Guide.pdf">Download PDF</a></div></div>' +
       '<div class="callout"><strong>Gatekeeper:</strong> when a build is available, right-click the app and choose Open the first time you launch it.</div>' +
       '<p style="margin-top:12px"><a href="ultilink.html">UltiLink details</a></p>' +
       "</article>"
