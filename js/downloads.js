@@ -10,6 +10,7 @@
   const MANUAL_LABELS = {
     "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.28.18)",
     "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.18)",
+    "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
     "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
@@ -21,11 +22,12 @@
       name: "UltiNode v0.28.18 (Build 236)",
       html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.28.18",
       published_at: "2026-12-24T14:22:36Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.28.18 (build 236)\n\nNew since v0.28.12:\n- UltiNet Netwall sync: wall posts travel between linked boards through the hub, tagged with their origin (F4 Sync plus automatic idle sync).\n- Inter-BBS mail: send, forward and reply to HANDLE@BOARDID, with a linked-board picker at the To: prompt.\n- Networked message boards: share a board across UltiNet by tag, with per-board and per-member sysop sync controls.\n- Colored text in the message editor for Netwall, Mail and Boards: C64 color keys, ^ codes for every terminal, and a /C color chart.\n- Join and network setup polish (auto-save, approval confirmation, pending-join badge).\n\nUltiNet note: update the hub first. Boards on v0.28.17 or older show received color codes as \"?\".\n\nDownloads:\n- ultinode-v0.28.18.d81: distribution disk\n- Installation Manual (English, 18 pages) and Installationshandbuch (Deutsch, 19 pages): both installation manuals are updated for v0.28.18 and cover the features above.",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.28.18 (build 236)\n\nNew since v0.28.12:\n- UltiNet Netwall sync: wall posts travel between linked boards through the hub, tagged with their origin (F4 Sync plus automatic idle sync).\n- Inter-BBS mail: send, forward and reply to HANDLE@BOARDID, with a linked-board picker at the To: prompt.\n- Networked message boards: share a board across UltiNet by tag, with per-board and per-member sysop sync controls.\n- Colored text in the message editor for Netwall, Mail and Boards: C64 color keys, ^ codes for every terminal, and a /C color chart.\n- Join and network setup polish (auto-save, approval confirmation, pending-join badge).\n\nUltiNet note: update the hub first. Boards on v0.28.17 or older show received color codes as \"?\".\n\nDownloads:\n- ultinode-v0.28.18.d81: distribution disk\n- Installation Manual (English, 18 pages) and Installationshandbuch (Deutsch, 19 pages): both installation manuals are updated for v0.28.18 and cover the features above.\n- Email Notices Setup Guide (PDF, 5 pages): step-by-step sysop guide to email notifications, covering SMTP2GO/SMTP setup, the dedicated SMTP user, From address and Sysop email, new-user alerts, user \"you have mail\" opt-in notices, F3 Test SMTP / F5 Send test email, and troubleshooting.",
       assets: [
         { name: "ultinode-v0.28.18.d81", size: 819200, browser_download_url: DL + "ultinode-v0.28.18/ultinode-v0.28.18.d81" },
         { name: "UltiNode-Installation-Manual.pdf", size: 194379, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Installation-Manual.pdf" },
         { name: "UltiNode-Installationshandbuch-DE.pdf", size: 233095, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Installationshandbuch-DE.pdf" },
+        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 76128, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Email-Notices-Setup-Guide.pdf" },
       ],
     },
     {
