@@ -12,6 +12,7 @@
     "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.18)",
     "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
+    "UltiLink-C64-v1.0.3-User-Guide.pdf": "User Guide (PDF, v1.0.3)",
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
     "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
   };
@@ -28,6 +29,18 @@
         { name: "UltiNode-Installation-Manual.pdf", size: 194379, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Installation-Manual.pdf" },
         { name: "UltiNode-Installationshandbuch-DE.pdf", size: 233095, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Installationshandbuch-DE.pdf" },
         { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.28.18/UltiNode-Email-Notices-Setup-Guide.pdf" },
+      ],
+    },
+    {
+      tag_name: "ultilink-c64-v1.0.3",
+      name: "UltiLink for C64 v1.0.3",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-c64-v1.0.3",
+      published_at: "2026-12-25T14:00:00Z",
+      body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.\n\nNew in v1.0.3:\n- ZMODEM uploads: fixes extra retries caused by stale ready signals left in the receive buffer while you were choosing a file. The file header is now sent once.\n- Transfer log: the saved XFERLOG.SEQ header now shows the correct version, ULTILINK 1.0.3 TRANSFER LOG.\n\nSHA-256:\n- ultilink-v1.0.3.d64: b3132ed53c4fe9b63608844410aa2c2dfdfeb0011324a0389ab561b7da76cc85\n- ultilink-v1.0.3.zip: 7e7dd1e89dcc50e8078bb0603d7c1e08230f8073ee85a5e0a27d1e33c39797b1\n\nDocumentation:\n- UltiLink-C64-v1.0.3-User-Guide.pdf: User Guide (PDF, v1.0.3)",
+      assets: [
+        { name: "ultilink-v1.0.3.d64", size: 174848, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.d64" },
+        { name: "ultilink-v1.0.3.zip", size: 50357, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.zip" },
+        { name: "UltiLink-C64-v1.0.3-User-Guide.pdf", size: 340964, browser_download_url: DL + "ultilink-c64-v1.0.3/UltiLink-C64-v1.0.3-User-Guide.pdf" },
       ],
     },
     {
