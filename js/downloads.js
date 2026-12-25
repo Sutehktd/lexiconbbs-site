@@ -8,8 +8,8 @@
 
   // Friendly labels for documentation PDFs (shown instead of the raw file name).
   const MANUAL_LABELS = {
-    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.28.18)",
-    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.18)",
+    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.28.24)",
+    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.28.24)",
     "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-C64-v1.0.3-User-Guide.pdf": "User Guide (PDF, v1.0.3)",
@@ -23,11 +23,11 @@
       name: "UltiNode v0.28.24 (Build 242)",
       html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.28.24",
       published_at: "2026-12-25T14:19:13Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.28.24 (build 242)\n\nNew since v0.28.18:\n- Ultimate Murder Mansion over UltiNet: linked boards can play a shared round run by the hub, with a shared roster, high scores and Gazette (players shown as HANDLE@BOARDID). The sysop chooses Local, Member or Hub mode.\n- Mail: read a message by typing its number in the list, with Reply / Forward / Delete / List / Save actions after reading.\n- Message editor: /L, /E #, /D # and /I # line commands for Netwall, Mail and Boards.\n- Console: Maintenance > Boards now shows which boards are on UltiNet.\n\nUltiNet note: update the hub first. For the shared Murder Mansion round, the hub and member boards should all run this version.\n\nDownloads:\n- ultinode-v0.28.24.d81: distribution disk\n- Installation Manual (English), Installationshandbuch (Deutsch) and Email Notices Setup Guide: these PDFs are the v0.28.18 editions.\n\nSHA-256:\n- ultinode-v0.28.24.d81: 70016086ee34e7870d5be73059deb3724e8ed7e45a53fbc176cd38272de09b03",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.28.24 (build 242)\n\nNew since v0.28.18:\n- Ultimate Murder Mansion over UltiNet: linked boards can play a shared round run by the hub, with a shared roster, high scores and Gazette (players shown as HANDLE@BOARDID). The sysop chooses Local, Member or Hub mode.\n- Mail: read a message by typing its number in the list, with Reply / Forward / Delete / List / Save actions after reading.\n- Message editor: /L, /E #, /D # and /I # line commands for Netwall, Mail and Boards.\n- Console: Maintenance > Boards now shows which boards are on UltiNet.\n\nUltiNet note: update the hub first. For the shared Murder Mansion round, the hub and member boards should all run this version.\n\nDownloads:\n- ultinode-v0.28.24.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 22 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 22 pages) are updated for v0.28.24 and cover the features above.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.28.24.\n\nSHA-256:\n- ultinode-v0.28.24.d81: 70016086ee34e7870d5be73059deb3724e8ed7e45a53fbc176cd38272de09b03",
       assets: [
         { name: "ultinode-v0.28.24.d81", size: 819200, browser_download_url: DL + "ultinode-v0.28.24/ultinode-v0.28.24.d81" },
-        { name: "UltiNode-Installation-Manual.pdf", size: 194379, browser_download_url: DL + "ultinode-v0.28.24/UltiNode-Installation-Manual.pdf" },
-        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 233095, browser_download_url: DL + "ultinode-v0.28.24/UltiNode-Installationshandbuch-DE.pdf" },
+        { name: "UltiNode-Installation-Manual.pdf", size: 214944, browser_download_url: DL + "ultinode-v0.28.24/UltiNode-Installation-Manual.pdf" },
+        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 254452, browser_download_url: DL + "ultinode-v0.28.24/UltiNode-Installationshandbuch-DE.pdf" },
         { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.28.24/UltiNode-Email-Notices-Setup-Guide.pdf" },
       ],
     },
