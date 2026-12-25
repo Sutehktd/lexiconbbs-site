@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.28.18, build 236.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.28.24, build 242.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.28.18</strong> (build 236).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.28.24</strong> (build 242).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -53,15 +53,18 @@
             <li>Message boards: General, Commodore, and private Sysop</li>
             <li>Networked message boards shared across UltiNet by tag</li>
             <li>Private mail and Netwall</li>
+            <li>Mail list: type a message number to read it, then Reply, Forward, Delete, List, or Save</li>
             <li>UltiNet Netwall sync: wall posts travel between linked boards through the hub, tagged with their origin</li>
             <li>Inter-BBS mail: send, forward, and reply to <code>HANDLE@BOARDID</code>, with a linked-board picker at the To: prompt</li>
             <li>Colored text in the message editor for Netwall, Mail, and Boards: C64 color keys, <code>^</code> codes, and a <code>/C</code> color chart; PETSCII, ANSI, and plain ASCII callers handled</li>
+            <li>Message editor line commands for Netwall, Mail, and Boards: <code>/L</code>, <code>/E #</code>, <code>/D #</code>, and <code>/I #</code></li>
             <li>File area with XMODEM, YMODEM, ZMODEM, and experimental Punter</li>
             <li>Download credits: 100 KB start, 3× validated upload credit, 50 KB weekly</li>
             <li>Incoming upload validation queue</li>
             <li>Custom login, logoff, info, and graphic-menu art (<code>.PRG</code> / <code>.ANS</code>)</li>
             <li><strong>UltiNet</strong> inter-BBS message network — UltiLexicon is the central hub</li>
             <li>Door games: Super Ultimate Lotto, Blackjack, Battleship, Dragon’s Reach, Oil Domination, Ultimate Murder Mansion</li>
+            <li>Ultimate Murder Mansion over UltiNet: linked boards can play a shared round run by the hub, with a shared roster, high scores, and Gazette (players shown as <code>HANDLE@BOARDID</code>)</li>
           </ul>
         </article>
         <article class="card">
@@ -78,13 +81,15 @@
             <li>Per-board and per-member sync controls for networked message boards</li>
             <li>F4 Sync plus automatic idle sync for UltiNet</li>
             <li>Join and network setup polish: auto-save, approval confirmation, and a pending-join badge</li>
+            <li>Maintenance &gt; Boards shows which boards are on UltiNet</li>
+            <li>Ultimate Murder Mansion mode: Local, Member, or Hub</li>
           </ul>
         </article>
       </section>
 
       <section class="section wrap">
         <div class="callout">
-          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”.
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.28.24.
         </div>
       </section>
 
