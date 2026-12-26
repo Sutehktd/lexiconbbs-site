@@ -36,10 +36,10 @@
       name: "UltiLink for C64 v1.0.3",
       html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-c64-v1.0.3",
       published_at: "2026-12-25T14:00:00Z",
-      body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.\n\nNew in v1.0.3:\n- ZMODEM uploads: fixes extra retries caused by stale ready signals left in the receive buffer while you were choosing a file. The file header is now sent once.\n- Transfer log: the saved XFERLOG.SEQ header now shows the correct version, ULTILINK 1.0.3 TRANSFER LOG.\n\nSHA-256:\n- ultilink-v1.0.3.d64: b3132ed53c4fe9b63608844410aa2c2dfdfeb0011324a0389ab561b7da76cc85\n- ultilink-v1.0.3.zip: 7e7dd1e89dcc50e8078bb0603d7c1e08230f8073ee85a5e0a27d1e33c39797b1\n\nDocumentation:\n- UltiLink-C64-v1.0.3-User-Guide.pdf: User Guide (PDF, v1.0.3)",
+      body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.\n\nNew in v1.0.3:\n- ZMODEM uploads: fixes extra retries caused by stale ready signals left in the receive buffer while you were choosing a file. The file header is now sent once.\n- Transfer log: the saved XFERLOG.SEQ header now shows the correct version, ULTILINK 1.0.3 TRANSFER LOG.\n\nSHA-256:\n- ultilink-v1.0.3.d64: 1611b174841c66457f98455d5e4e55943e5350ae5977b2e9b607f2da0e657f85\n- ultilink-v1.0.3.zip: b94b5b62f43c11b7c786eb26f11d4becf84001a354d0e2ab9f992c3a00a9844e\n\nDocumentation:\n- UltiLink-C64-v1.0.3-User-Guide.pdf: User Guide (PDF, v1.0.3)",
       assets: [
         { name: "ultilink-v1.0.3.d64", size: 174848, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.d64" },
-        { name: "ultilink-v1.0.3.zip", size: 50357, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.zip" },
+        { name: "ultilink-v1.0.3.zip", size: 50355, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.zip" },
         { name: "UltiLink-C64-v1.0.3-User-Guide.pdf", size: 340964, browser_download_url: DL + "ultilink-c64-v1.0.3/UltiLink-C64-v1.0.3-User-Guide.pdf" },
       ],
     },
