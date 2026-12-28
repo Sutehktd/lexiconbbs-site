@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PETSCII Banner Maker — UltiNode login and logoff art</title>
+    <meta name="description" content="Make UltiNode login and logoff banners in your browser: a 40x25 PETSCII editor with the real C64 font, a quick banner generator, the Starter Art Pack, and .PRG / .petmate / .PNG export.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/banner-maker.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+          <a href="banner-maker.html" aria-current="page">Banner Maker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="bm-page">
+      <section class="page-hero wrap">
+        <p class="kicker">UltiNode personalization</p>
+        <h1>PETSCII Banner Maker</h1>
+        <p class="lede">Make login and logoff art for your UltiNode board in the browser. You get a 40&nbsp;×&nbsp;25 C64 screen drawn with the real Commodore 64 character ROM, a quick banner generator, and eight ready-made Starter Art Pack screens. Download the result as an UltiNode <code>.PRG</code>, a Petmate <code>.petmate</code> or a <code>.PNG</code>.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="downloads/ultinode-starter-art-pack.zip" download>Download Starter Art Pack (.zip)</a>
+          <a class="btn" href="#gallery">Browse the 8 screens</a>
+          <a class="btn ghost" href="#how-to">How to install</a>
+        </div>
+        <noscript><p class="callout"><strong>JavaScript needed:</strong> the Banner Maker runs in your browser. You can still <a href="downloads/ultinode-starter-art-pack.zip">download the Starter Art Pack</a>.</p></noscript>
+      </section>
+
+      <section class="section wrap" id="editor" aria-label="Banner editor">
+        <div class="bm-layout">
+          <article class="card bm-editor">
+            <div class="bm-toolbar" role="toolbar" aria-label="Editor tools">
+              <div class="bm-seg" role="group" aria-label="Tool">
+                <button class="btn bm-tool" type="button" data-tool="draw" aria-pressed="true" title="Draw: click or drag to stamp the selected character and colour. Right-click erases.">Draw</button>
+                <button class="btn bm-tool" type="button" data-tool="text" aria-pressed="false" title="Type text: click a cell, then type. Backspace, Enter and arrow keys work.">Type text</button>
+                <button class="btn bm-tool" type="button" data-tool="pick" aria-pressed="false" title="Pick: click a cell to pick up its character and colour.">Pick</button>
+              </div>
+              <button class="btn" type="button" id="bm-reverse" aria-pressed="false" title="Reverse video: stamp and type characters inverted">Reverse: Off</button>
+              <div class="bm-seg" role="group" aria-label="History">
+                <button class="btn" type="button" id="bm-undo" title="Undo (Ctrl+Z)">Undo</button>
+                <button class="btn" type="button" id="bm-redo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)">Redo</button>
+              </div>
+              <button class="btn" type="button" id="bm-grid" aria-pressed="false">Grid: Off</button>
+              <button class="btn" type="button" id="bm-charset" title="Switch between the Upper/Graphics and Lower/Upper character sets">Upper/Graphics</button>
+              <button class="btn" type="button" id="bm-clear" title="Clear the screen (undo can bring it back)">Clear</button>
+            </div>
+
+            <div class="bm-stage" id="bm-stage" tabindex="0" aria-label="40 by 25 C64 screen. Choose Type text, click a cell, then type.">
+              <canvas id="bm-canvas" width="384" height="272" aria-hidden="true"></canvas>
+              <canvas id="bm-overlay" class="bm-overlay" width="1152" height="816" aria-hidden="true"></canvas>
+            </div>
+            <div class="bm-status" id="bm-status">
+              <span id="bm-pos">Row -- · Col --</span>
+              <span id="bm-cell">Char -- · Colour --</span>
+              <span id="bm-toolname">Tool: Draw</span>
+            </div>
+            <p class="bm-msg" id="bm-msg" role="status" aria-live="polite"></p>
+
+            <div class="bm-colors">
+              <div class="bm-color-row">
+                <span class="bm-label">Foreground</span>
+                <div class="bm-swatches" id="bm-fg" role="radiogroup" aria-label="Foreground colour"></div>
+              </div>
+              <div class="bm-color-row">
+                <span class="bm-label">Border</span>
+                <div class="bm-swatches small" id="bm-border" role="radiogroup" aria-label="Border colour"></div>
+              </div>
+              <div class="bm-color-row">
+                <span class="bm-label">Background</span>
+                <div class="bm-swatches small" id="bm-bg" role="radiogroup" aria-label="Background colour"></div>
+              </div>
+            </div>
+
+            <div class="bm-charpal">
+              <div class="bm-tabs" role="tablist" aria-label="Character groups">
+                <button type="button" role="tab" class="bm-tab" data-tab="letters" aria-selected="true" aria-controls="bm-palette">Letters &amp; Numbers</button>
+                <button type="button" role="tab" class="bm-tab" data-tab="box" aria-selected="false" aria-controls="bm-palette">Box &amp; Lines</button>
+                <button type="button" role="tab" class="bm-tab" data-tab="blocks" aria-selected="false" aria-controls="bm-palette">Blocks &amp; Shading</button>
+                <button type="button" role="tab" class="bm-tab" data-tab="symbols" aria-selected="false" aria-controls="bm-palette">Symbols</button>
+                <button type="button" role="tab" class="bm-tab" data-tab="all" aria-selected="false" aria-controls="bm-palette">Full 256</button>
+              </div>
+              <div class="bm-charpal-body">
+                <canvas id="bm-palette" role="tabpanel" aria-label="Character palette: click a character to select it"></canvas>
+                <div class="bm-current">
+                  <canvas id="bm-current" width="40" height="40" aria-hidden="true"></canvas>
+                  <span id="bm-current-label">$20</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="bm-side">
+            <article class="card bm-panel" id="generator">
+              <h2>Quick banner generator</h2>
+              <p class="muted bm-small">Type your board's details and pick a style. The preview updates as you type. Press <strong>Apply to editor</strong> to fine-tune it (you can undo this).</p>
+              <form id="gen-form" class="bm-form" autocomplete="off">
+                <div class="bm-field">
+                  <label for="gen-name">Board name</label>
+                  <input id="gen-name" type="text" maxlength="36" value="ULTINODE BBS">
+                </div>
+                <div class="bm-field">
+                  <label for="gen-tagline">Tagline / subtitle</label>
+                  <input id="gen-tagline" type="text" maxlength="36" value="A COMMODORE 64 ULTIMATE BBS">
+                </div>
+                <div class="bm-field">
+                  <label for="gen-line3">Optional 3rd line</label>
+                  <input id="gen-line3" type="text" maxlength="36" placeholder="e.g. bbs.example.com:6400">
+                </div>
+                <fieldset class="bm-field bm-radios">
+                  <legend>Screen</legend>
+                  <label><input type="radio" name="gen-mode" value="login" checked> Login</label>
+                  <label><input type="radio" name="gen-mode" value="logoff"> Logoff</label>
+                </fieldset>
+                <div class="bm-field-row">
+                  <div class="bm-field">
+                    <label for="gen-frame">Frame style</label>
+                    <select id="gen-frame"></select>
+                  </div>
+                  <div class="bm-field">
+                    <label for="gen-theme">Colour theme</label>
+                    <select id="gen-theme"></select>
+                  </div>
+                </div>
+                <details class="bm-custom">
+                  <summary>Custom colours</summary>
+                  <div class="bm-custom-grid" id="gen-custom"></div>
+                </details>
+              </form>
+              <div class="bm-preview">
+                <canvas id="gen-preview" width="384" height="272" aria-label="Live preview of the generated banner"></canvas>
+              </div>
+              <div class="btn-row">
+                <button class="btn primary" type="button" id="gen-apply">Apply to editor</button>
+              </div>
+            </article>
+
+            <article class="card bm-panel">
+              <h2>Templates &amp; import</h2>
+              <div class="bm-field">
+                <label for="tpl-select">Starter Art Pack template</label>
+                <div class="bm-inline">
+                  <select id="tpl-select"></select>
+                  <button class="btn" type="button" id="tpl-load">Load</button>
+                </div>
+              </div>
+              <div class="bm-field">
+                <label for="import-file">Import .PRG / .petmate</label>
+                <input id="import-file" type="file" accept=".prg,.PRG,.petmate,.json">
+                <p class="muted bm-small">Reads UltiNode .PRG files of any supported size (1000, 1024, 2000, 2002 or 2048 bytes after the <code>$0400</code> load address) and Petmate files.</p>
+              </div>
+            </article>
+
+            <article class="card bm-panel">
+              <h2>Export &amp; download</h2>
+              <div class="bm-field">
+                <label for="export-name">File name</label>
+                <input id="export-name" type="text" maxlength="40" value="LOGIN.PRG" spellcheck="false">
+                <p class="bm-small muted" id="export-hint">UltiNode lists names up to 16 characters, including <code>.PRG</code>.</p>
+              </div>
+              <div class="btn-row bm-export">
+                <button class="btn primary" type="button" id="dl-prg">Download .PRG</button>
+                <button class="btn" type="button" id="dl-petmate">Download .petmate</button>
+                <button class="btn" type="button" id="dl-png">Download .PNG</button>
+              </div>
+              <p class="muted bm-small">.PRG = the 2004-byte UltiNode format: screen, colours, border and background. Keep the bottom row empty so a caller's screen doesn't scroll and there's room for NO CARRIER.</p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section wrap" id="how-to">
+        <article class="card">
+          <h2>Put your banner on the BBS in 3 steps</h2>
+          <ol class="steps">
+            <li><strong>Download your .PRG.</strong> Press <em>Download .PRG</em> above. Keep the name short, for example <code>LOGIN.PRG</code> or <code>LOGOFF.PRG</code>.</li>
+            <li><strong>Copy it to the USB stick.</strong> Put the file in the folder <code>/USB0/ULTINODE/ART</code> on your C64 Ultimate's USB stick.</li>
+            <li><strong>Turn it on in UltiNode.</strong> In the sysop console open <em>System &gt; Login art</em> (or <em>Logoff art</em>). Press <kbd>I</kbd> to import your file, <kbd>V</kbd> to preview it and <kbd>E</kbd> to enable it.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="section wrap" id="gallery">
+        <div class="section-head bm-gallery-head">
+          <div>
+            <h2>Starter Art Pack</h2>
+            <p class="muted">Eight finished screens: six logins and two logoffs. Each one comes as an UltiNode <code>.PRG</code>, a Petmate <code>.petmate</code> and a PNG preview. The previews below are drawn live with the real C64 font.</p>
+          </div>
+          <a class="btn primary" href="downloads/ultinode-starter-art-pack.zip" download>Download ZIP</a>
+        </div>
+        <div class="bm-gallery" id="bm-gallery"></div>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <h2>Credits</h2>
+          <ul class="feature-list">
+            <li>UltiNode reimagines <strong>Image BBS 3.0</strong> for the Commodore 64 Ultimate. Thanks to the Image BBS 3.0 authors and community for the inspiration.</li>
+            <li>The Banner Maker and the Starter Art Pack were made with <strong>AI assistance</strong>. Sutehk designs the features, makes every decision, and tests on real hardware.</li>
+            <li>Characters come from the original C64 character ROM. Colours use the Colodore palette. <code>.petmate</code> files open in <a href="https://nurpax.github.io/petmate/" target="_blank" rel="noopener noreferrer">Petmate</a>.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com · <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a></p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+    <script src="js/c64-chargen.js"></script>
+    <script src="js/starter-art-pack.js"></script>
+    <script src="js/banner-maker.js"></script>
+  </body>
+</html>

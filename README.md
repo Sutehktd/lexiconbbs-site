@@ -12,6 +12,21 @@ GitHub Pages serves this repository from `main`. There is no build step.
 - `boards.html` — directory loaded from `data/boards.json`
 - `downloads.html` — latest GitHub Releases, with offline fallback
 - `terminal.html` — browser terminal and local preview demo
+- `banner-maker.html` — PETSCII Banner Maker for UltiNode login/logoff art (`js/banner-maker.js`, `css/banner-maker.css`)
+
+## Starter Art Pack
+
+`tools/build_art_pack.py` (Python 3, standard library only) builds the eight UltiNode Starter Art Pack screens and writes:
+
+- `downloads/ultinode-starter-art-pack.zip` — `.PRG` (2004-byte UltiNode format), `.petmate`, PNG previews, README.txt
+- `js/starter-art-pack.js` — the same screens, palette and big-title font for the Banner Maker
+- `js/c64-chargen.js` — the C64 character ROM (901225-01) as base64
+
+```bash
+python3 tools/build_art_pack.py --chargen /path/to/chargen-901225-01.bin
+```
+
+The generated files are committed; re-run the tool after changing any screen. Output is reproducible.
 
 ## Custom domain
 

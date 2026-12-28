@@ -734,6 +734,17 @@ details.setup summary {
   color: var(--cyan);
 }
 
+.art-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.art-callout p {
+  margin: 6px 0 0;
+}
+
 .hidden {
   display: none !important;
 }
@@ -753,7 +764,8 @@ details.setup summary {
   .grid-2,
   .grid-3,
   .split,
-  .term-shell {
+  .term-shell,
+  .art-callout {
     grid-template-columns: 1fr;
   }
 
