@@ -515,3 +515,12 @@ details.bm-custom summary {
     align-items: flex-start;
   }
 }
+
+/* How to Use the Banner Maker: give each step heading room above it */
+#how-to-use h3 {
+  margin-top: 22px;
+}
+#how-to-use ul,
+#how-to-use ol {
+  margin-bottom: 6px;
+}

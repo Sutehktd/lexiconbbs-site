@@ -641,8 +641,13 @@ INSTALL A SCREEN ON YOUR BBS
 EDIT A SCREEN
 -------------
 - In Petmate (a free PETSCII editor for Windows, macOS and Linux):
-  open a file from the PETMATE folder, change it, then use
-  File > Export to save a new .PRG, or open it in the web Banner Maker.
+  open a file from the PETMATE folder, change it, and use File > Save
+  to save it as a .petmate file. Then open the web Banner Maker at
+  www.lexiconbbs.com/banner-maker.html, use Import .PRG / .petmate to
+  open that file, and press Download .PRG. That gives you the exact
+  2,004-byte $0400 .PRG that UltiNode wants. Do not use Petmate's own
+  executable .PRG export: it makes a self-running program that loads
+  at $0801, and UltiNode rejects those files.
 
 - In your web browser, with nothing to install:
   www.lexiconbbs.com/banner-maker.html

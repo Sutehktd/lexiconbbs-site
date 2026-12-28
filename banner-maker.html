@@ -44,6 +44,7 @@
         <div class="btn-row">
           <a class="btn primary" href="downloads/ultinode-starter-art-pack.zip" download>Download Starter Art Pack (.zip)</a>
           <a class="btn" href="#gallery">Browse the 8 screens</a>
+          <a class="btn ghost" href="#how-to-use">How to use it</a>
           <a class="btn ghost" href="#how-to">How to install</a>
           <a class="btn ghost" href="customize.html">Customization Guide</a>
         </div>
@@ -190,6 +191,46 @@
             </article>
           </aside>
         </div>
+      </section>
+
+      <section class="section wrap" id="how-to-use">
+        <article class="card">
+          <h2>How to Use the Banner Maker</h2>
+          <p>New to PETSCII art? Follow these four steps. Nothing you do here can harm your BBS: the Banner Maker only works in your browser, and you choose when to download a file.</p>
+
+          <h3>1. Pick a starting point</h3>
+          <p>There are three easy ways to begin. Whichever you choose, the screen in the editor is replaced, and <strong>Undo</strong> brings your previous screen back.</p>
+          <ul class="feature-list">
+            <li><strong>Quick banner generator</strong> (the panel beside the screen, or below it on a phone): type your <em>Board name</em>, a <em>Tagline / subtitle</em> and, if you like, an <em>Optional 3rd line</em>. Choose <em>Login</em> or <em>Logoff</em>, a <em>Frame style</em> and a <em>Colour theme</em>, watch the live preview, then press <strong>Apply to editor</strong>.</li>
+            <li><strong>A Starter Art Pack template:</strong> under <em>Templates &amp; import</em>, pick one of the eight screens from the <em>Starter Art Pack template</em> list and press <strong>Load</strong>. You can also scroll down to the <a href="#gallery">Starter Art Pack</a> gallery and press <strong>Edit in Banner Maker</strong> under any screen.</li>
+            <li><strong>Your own file:</strong> under <em>Import .PRG / .petmate</em>, choose an existing UltiNode <code>.PRG</code> or a Petmate <code>.petmate</code> file from your computer.</li>
+          </ul>
+
+          <h3>2. Edit the 40 &times; 25 C64 screen</h3>
+          <p>The big screen in the middle is exactly what a caller will see: 40 columns by 25 rows, drawn with the real Commodore 64 characters.</p>
+          <ul class="feature-list">
+            <li><strong>Draw:</strong> click a character in the palette, then click or drag on the screen to stamp it in the current foreground colour. Right-click (or drag with the right mouse button) to erase.</li>
+            <li><strong>Type text:</strong> choose <em>Type text</em>, click where the text should start, and type on your keyboard. Backspace, Enter and the arrow keys work as usual.</li>
+            <li><strong>Pick</strong> (the eyedropper): click any cell on the screen to pick up its character and colour, then switch back to <em>Draw</em> to use them somewhere else.</li>
+            <li><strong>Reverse: Off / On:</strong> turn it on to stamp or type characters inverted (the colours swapped), the same as reverse video on a real C64.</li>
+            <li><strong>Foreground, Border and Background:</strong> click a colour swatch to choose the colour you draw with (<em>Foreground</em>), the colour of the frame around the screen (<em>Border</em>) and the screen's <em>Background</em> colour.</li>
+            <li><strong>The character palette</strong> has five tabs: <em>Letters &amp; Numbers</em>, <em>Box &amp; Lines</em>, <em>Blocks &amp; Shading</em>, <em>Symbols</em> and <em>Full 256</em>. Click a character to select it; the box beside the palette shows the one you have selected.</li>
+            <li><strong>Upper/Graphics vs Lower/Upper:</strong> the <em>Upper/Graphics</em> button switches the character set. <em>Upper/Graphics</em> gives capital letters plus the graphics characters; <em>Lower/Upper</em> gives lowercase and capital letters. The palette changes to match.</li>
+            <li><strong>Undo</strong> and <strong>Redo</strong> step back and forward through your changes (Ctrl+Z, and Ctrl+Y or Ctrl+Shift+Z). <strong>Grid</strong> shows or hides the cell grid, and <strong>Clear</strong> empties the screen (Undo can bring it back).</li>
+            <li><strong>Why row 24 stays empty:</strong> the bottom row is marked <em>ROW 24: KEEP EMPTY</em>. If something is printed on the last row, a caller's screen scrolls up when the banner is shown at login, and there is no room left for <code>NO CARRIER</code> at logoff. Leave that row blank.</li>
+          </ul>
+
+          <h3>3. Save and export</h3>
+          <ol class="steps">
+            <li><strong>Choose a file name</strong> under <em>Export &amp; download</em>. Keep it to <strong>16 characters or fewer, including <code>.PRG</code></strong>, for example <code>LOGIN.PRG</code> or <code>LOGOFF.PRG</code>. UltiNode's file picker only lists names up to 16 characters, and the hint under the box warns you if the name is too long.</li>
+            <li><strong>Download .PRG</strong> to get the 2,004-byte file UltiNode uses (screen, colours, border and background). This is the file you put on your BBS.</li>
+            <li><strong>Download .petmate</strong> if you want to keep editing the screen later in Petmate.</li>
+            <li><strong>Download .PNG</strong> to get a picture of the screen that you can share.</li>
+          </ol>
+
+          <h3>4. Install it on your C64 Ultimate</h3>
+          <p>Copy the <code>.PRG</code> to <code>/USB0/ULTINODE/ART</code> on your USB stick, then turn it on in <em>System &gt; Login art</em> or <em>System &gt; Logoff art</em>. The three steps are just below. For the full walk-through, including Petmate, themes, the Message of the Day and email notices, see the <a href="customize.html">Make Your Board Yours guide</a>.</p>
+        </article>
       </section>
 
       <section class="section wrap" id="how-to">
