@@ -8,39 +8,41 @@
 
   // Friendly labels for documentation PDFs (shown instead of the raw file name).
   const MANUAL_LABELS = {
-    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.30.1)",
-    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.30.1)",
+    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.31.1)",
+    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.31.1)",
+    "UltiNode-Customization-Guide.pdf": "Make Your Board Yours: Customization & Email Notices Guide (PDF, v0.31.1)",
     "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-C64-v1.0.3-User-Guide.pdf": "User Guide (PDF, v1.0.3)",
+    "UltiLink-C64-v1.1.0-User-Guide.pdf": "User Guide (PDF, v1.1.0)",
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
     "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
   };
 
   const FALLBACK = [
     {
-      tag_name: "ultinode-v0.30.1",
-      name: "UltiNode v0.30.1 (Build 245)",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.30.1",
-      published_at: "2026-12-28T00:54:52Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.30.1 (build 245)\n\nv0.30.1 adds installer diagnostics on top of v0.30.0. It was tested live on UltiLexicon and TestBBS1 on December 27, 2026.\n\nNew since v0.29.0:\n- Firmware 3.16 timeouts: UltiNet linking and email notices now time their waits by the C64 clock instead of counting empty READ_SOCKET replies, which Firmware 3.16 returns at once.\n- Mail CC, local and over UltiNet: after writing a Send, Reply or Forward, \"CC (RETURN = none):\" takes up to 5 recipients, mixing local handles and HANDLE@BOARD. Each copy shows a CC: line. Remote copies travel with the UltiNet mail sync and work with boards still on v0.29.0.\n- Local mail file attachments: after the CC prompt of a Send or Reply, \"Attach a file? (Y/N):\" lets the caller upload with XMODEM, YMODEM, ZMODEM or Punter. The reader sees \"Attachment: NAME (size B)\" and downloads it with G=Get file. The stored file is removed when the last local copy is deleted or purged. Copies sent over UltiNet carry the text plus \"(Attachment stayed on the home board.)\".\n- Personal Workspace: K on the Main Menu opens up to 40 saved items per user (mail, board posts, Netwall posts and file bookmarks). W saves the item being read. The list can read, download, filter, delete and clear items, and C jumps to the Calendar.\n- Calendar: \"View calendar? (Y/N):\" after login, C on the Main Menu or in the Personal Workspace. Up to 60 public board events (sysop and co-sysops) and 40 private personal items per user, with an Upcoming list, a 40-column monthly grid, and weekly or monthly repeats.\n- v0.30.1 installer swap diagnostics: if the final SYSTEM swap fails (\"Could not swap in the new SYSTEM folder.\"), the installer prints which step failed, the Ultimate DOS status (or \"(no UCI reply)\") and the path involved.\n\nUltiNet note: update the hub first. Mail CC works with boards on v0.29.0.\n\nDownloads:\n- ultinode-v0.30.1.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 25 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 25 pages) are updated for v0.30.1 and cover the features above.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.30.1.\n\nSHA-256:\n- ultinode-v0.30.1.d81: 6ad1a15f9a0d70c4bbe06e7548f32b09faea09fb4b78857212a3abc96fdd58d7\n- UltiNode-Installation-Manual.pdf: 9b9f3b41de5d5afe8bd69f9efba3f315d01bb22266c66088b7ab0041030bd6f2\n- UltiNode-Installationshandbuch-DE.pdf: f311f80cb9919cb0101cab60e30de160075e3ed1ce827fc8316c7ee87fd05499\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72\n\nCredits:\n- UltiNode is original 6502 code for the Commodore 64 Ultimate, inspired by Image BBS 3.0.\n- The software is written with an AI assistant. Sutehk designs the features, makes every decision and tests every build on real hardware.",
+      tag_name: "ultinode-v0.31.1",
+      name: "UltiNode v0.31.1 (Build 249)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.31.1",
+      published_at: "2026-12-28T23:22:56Z",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.31.1 (build 249)\n\nNew since v0.30.3:\n- Calendar login prompt: after login, \"View calendar? (Y/N):\" starts on a cleared screen, so it no longer prints onto the end of the Lotto or Netwall prompt line (v0.30.2).\n- Calendar month view: the month grid draws a box around each day, with the weekday names Su-Sa in their own boxed row (v0.30.3).\n- Caller color themes: six presets plus Custom.\n- UltiNode > About now lists the website, Facebook group, and GitHub links.\n- Built-in PETSCII Banner Generator for login and logoff art.\n- Automatic new-user Welcome Mail and a multi-line Message of the Day.\n- First-run Quick Setup: Maint > 9 Quick Setup checklist.\n- Console IP display: at boot the status bar uses the first Ultimate network interface that has an address, and while the board is idle it checks again every few seconds until a real IP arrives, so it no longer stays on 0.0.0.0 while DHCP finishes.\n- UltiLink sound effects (ULSFX): Dragon's Reach, Ultimate Murder Mansion, Battleship, and Oil Domination send invisible sound tags (IAC SB $55 <id> IAC SE). Callers using UltiLink hear the matching sound effects. Other terminals ignore the tags. Each of those games shows a short tip that UltiLink gives the best sound effects.\n\nDownloads:\n- ultinode-v0.31.1.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 28 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 27 pages) are updated for v0.31.1.\n- UltiNode-Customization-Guide.pdf (14 pages): Make Your Board Yours, the customization and email notices guide for v0.31.1.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.31.1.\n\nSHA-256:\n- ultinode-v0.31.1.d81: 56b15a4e27a47fd3a3c937ba6ff653de525c78962f9ebb9355e75580d0d12a1c\n- UltiNode-Installation-Manual.pdf: 6711efb933fd6e48543c5fb03c0bf0e638e4eb26fd0b1f7430a0be27fb67d35c\n- UltiNode-Installationshandbuch-DE.pdf: 75c86d772cec411e2878efcb65fd8e3d44b67ed49bb71f324e7420f553760b6a\n- UltiNode-Customization-Guide.pdf: 0d7330a113301a038aab126611b660c4ea2e70bf583e9c3fe8911a31daf45918\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72\n\nCredits:\n- UltiNode is original 6502 code for the Commodore 64 Ultimate, inspired by Image BBS 3.0.\n- Developed with an AI assistant \u2014 Sutehk designs the features, makes every decision, and tests every build on real hardware.",
       assets: [
-        { name: "ultinode-v0.30.1.d81", size: 819200, browser_download_url: DL + "ultinode-v0.30.1/ultinode-v0.30.1.d81" },
-        { name: "UltiNode-Installation-Manual.pdf", size: 238926, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Installation-Manual.pdf" },
-        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 279674, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Installationshandbuch-DE.pdf" },
-        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Email-Notices-Setup-Guide.pdf" },
+        { name: "ultinode-v0.31.1.d81", size: 819200, browser_download_url: DL + "ultinode-v0.31.1/ultinode-v0.31.1.d81" },
+        { name: "UltiNode-Installation-Manual.pdf", size: 264208, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Installation-Manual.pdf" },
+        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 311157, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Installationshandbuch-DE.pdf" },
+        { name: "UltiNode-Customization-Guide.pdf", size: 133832, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Customization-Guide.pdf" },
+        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Email-Notices-Setup-Guide.pdf" },
       ],
     },
     {
-      tag_name: "ultilink-c64-v1.0.3",
-      name: "UltiLink for C64 v1.0.3",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-c64-v1.0.3",
-      published_at: "2026-12-25T14:00:00Z",
-      body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.\n\nNew in v1.0.3:\n- ZMODEM uploads: fixes extra retries caused by stale ready signals left in the receive buffer while you were choosing a file. The file header is now sent once.\n- Transfer log: the saved XFERLOG.SEQ header now shows the correct version, ULTILINK 1.0.3 TRANSFER LOG.\n\nSHA-256:\n- ultilink-v1.0.3.d64: 1611b174841c66457f98455d5e4e55943e5350ae5977b2e9b607f2da0e657f85\n- ultilink-v1.0.3.zip: b94b5b62f43c11b7c786eb26f11d4becf84001a354d0e2ab9f992c3a00a9844e\n\nDocumentation:\n- UltiLink-C64-v1.0.3-User-Guide.pdf: User Guide (PDF, v1.0.3)",
+      tag_name: "ultilink-c64-v1.1.0",
+      name: "UltiLink for C64 v1.1.0",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-c64-v1.1.0",
+      published_at: "2026-12-28T23:22:54Z",
+      body: "6502 PETSCII & ASCII/ANSI terminal for the Commodore 64 Ultimate (direct TCP) and standard C64 with SwiftLink/Turbo232, User Port, or UP9600 modem. 40/80-column, 30-entry phonebook, REU scrollback/capture, XMODEM/YMODEM/ZMODEM/Punter.\n\nNew in v1.1.0 (build 13):\n- UltiLink sound effects (ULSFX): a 16-effect C64 SID sound engine plays when an UltiNode board sends an invisible IAC SB $55 <id> IAC SE sound tag. The effects cover Dragon's Reach, Ultimate Murder Mansion, Battleship, and Oil Domination.\n- Settings: SOUND FX: ON/OFF (S=SOUND). Press W to save the setting to disk.\n- UltiLexicon is pre-loaded in phonebook slot 1.\n- Terminals that do not know these tags ignore them, with no screen garbage.\n\nSHA-256:\n- ultilink-v1.1.0.d64: 4f1681f10bd5e5d846dc71814f3c14b8a6972b68e4f0f850b5785415db59ec17\n- UltiLink-C64-v1.1.0-User-Guide.pdf: d6fe47c0cf3024ed15aa7d694ea0ed1da3b35bc98560eee7074b8d5bb422f542\n\nDocumentation:\n- UltiLink-C64-v1.1.0-User-Guide.pdf: User Guide (PDF, v1.1.0)\n\nCredits:\n- UltiLink is a companion terminal inspired by CCGMS.\n- Developed with an AI assistant \u2014 Sutehk designs the features, makes every decision, and tests every build on real hardware.",
       assets: [
-        { name: "ultilink-v1.0.3.d64", size: 174848, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.d64" },
-        { name: "ultilink-v1.0.3.zip", size: 50355, browser_download_url: DL + "ultilink-c64-v1.0.3/ultilink-v1.0.3.zip" },
-        { name: "UltiLink-C64-v1.0.3-User-Guide.pdf", size: 340964, browser_download_url: DL + "ultilink-c64-v1.0.3/UltiLink-C64-v1.0.3-User-Guide.pdf" },
+        { name: "ultilink-v1.1.0.d64", size: 174848, browser_download_url: DL + "ultilink-c64-v1.1.0/ultilink-v1.1.0.d64" },
+        { name: "UltiLink-C64-v1.1.0-User-Guide.pdf", size: 95624, browser_download_url: DL + "ultilink-c64-v1.1.0/UltiLink-C64-v1.1.0-User-Guide.pdf" },
       ],
     },
     {

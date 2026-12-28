@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.30.1, build 245.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.1, build 249.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.30.1</strong> (build 245).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.1</strong> (build 249).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -66,6 +66,14 @@
             <li><strong>UltiNet</strong> inter-BBS message network — UltiLexicon is the central hub</li>
             <li>Door games: Super Ultimate Lotto, Blackjack, Battleship, Dragon’s Reach, Oil Domination, Ultimate Murder Mansion</li>
             <li>Ultimate Murder Mansion over UltiNet: linked boards can play a shared round run by the hub, with a shared roster, high scores, and Gazette (players shown as <code>HANDLE@BOARDID</code>)</li>
+            <li>BBS and personal Calendar: “View calendar? (Y/N):” after login, or <code>C</code> on the Main Menu or in the Personal Workspace</li>
+            <li>v0.30.3 Calendar login prompt starts on a cleared screen, so it no longer prints onto the end of the Lotto or Netwall prompt line</li>
+            <li>v0.30.3 Calendar month grid draws a box around each day, with weekday names Su-Sa in their own boxed row. PETSCII callers get C64 line-drawing boxes; ASCII/ANSI callers get <code>+</code> <code>-</code> <code>|</code> boxes</li>
+            <li>Caller color themes: six presets plus Custom</li>
+            <li>Built-in PETSCII Banner Generator for login and logoff art, plus the <a href="banner-maker.html">web Banner Maker</a> and Starter Art Pack</li>
+            <li>Automatic new-user Welcome Mail and a multi-line Message of the Day</li>
+            <li>First-run Quick Setup: <em>Maint &gt; 9 Quick Setup</em></li>
+            <li>UltiLink sound effects in Dragon’s Reach, Ultimate Murder Mansion, Battleship, and Oil Domination. Callers using UltiLink hear them; other terminals ignore the invisible sound tags</li>
           </ul>
         </article>
         <article class="card">
@@ -116,7 +124,7 @@
 
       <section class="section wrap">
         <div class="callout">
-          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.30.1.
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.1.
         </div>
       </section>
 
