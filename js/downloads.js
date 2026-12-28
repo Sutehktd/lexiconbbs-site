@@ -8,8 +8,8 @@
 
   // Friendly labels for documentation PDFs (shown instead of the raw file name).
   const MANUAL_LABELS = {
-    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.29.0)",
-    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.29.0)",
+    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.30.1)",
+    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.30.1)",
     "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-C64-v1.0.3-User-Guide.pdf": "User Guide (PDF, v1.0.3)",
@@ -19,16 +19,16 @@
 
   const FALLBACK = [
     {
-      tag_name: "ultinode-v0.29.0",
-      name: "UltiNode v0.29.0 (Build 243)",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.29.0",
-      published_at: "2026-12-26T20:48:51Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.29.0 (build 243)\n\nv0.29.0 is the milestone release of UltiNode. It has the same program as v0.28.24 (build 242); only the version number changed. The banner, the launcher and the disk name show v0.29.0.\n\nIncluded since v0.28.18:\n- Ultimate Murder Mansion over UltiNet: linked boards can play a shared round run by the hub, with a shared roster, high scores and Gazette (players shown as HANDLE@BOARDID). The sysop chooses Local, Member or Hub mode.\n- Mail: read a message by typing its number in the list, with Reply / Forward / Delete / List / Save actions after reading.\n- Message editor: /L, /E #, /D # and /I # line commands for Netwall, Mail and Boards.\n- Console: Maintenance > Boards now shows which boards are on UltiNet.\n\nUltiNet note: update the hub first. For the shared Murder Mansion round, the hub and member boards should all run this version. If a board still has a local Murder Mansion round with players in it, switching that board to Hub or Member waits until the round ends, or until the sysop resets the round with R.\n\nDownloads:\n- ultinode-v0.29.0.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 22 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 22 pages) are updated for v0.29.0 and cover the features above.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.29.0.\n\nSHA-256:\n- ultinode-v0.29.0.d81: a0972b924d5157e9069083ee6f2ce60c321282156bf8f6d2cb97f18192180352\n- UltiNode-Installation-Manual.pdf: 936dafa4174e7ef002649c987657e41856f99ebf619ca85570ca3ec0ac0f5583\n- UltiNode-Installationshandbuch-DE.pdf: 53e1bd3fd46fa66fa024ac160d2a0f33157807cb1d191d0dac073545ba170705\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72",
+      tag_name: "ultinode-v0.30.1",
+      name: "UltiNode v0.30.1 (Build 245)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.30.1",
+      published_at: "2026-12-28T00:54:52Z",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.30.1 (build 245)\n\nv0.30.1 adds installer diagnostics on top of v0.30.0. It was tested live on UltiLexicon and TestBBS1 on December 27, 2026.\n\nNew since v0.29.0:\n- Firmware 3.16 timeouts: UltiNet linking and email notices now time their waits by the C64 clock instead of counting empty READ_SOCKET replies, which Firmware 3.16 returns at once.\n- Mail CC, local and over UltiNet: after writing a Send, Reply or Forward, \"CC (RETURN = none):\" takes up to 5 recipients, mixing local handles and HANDLE@BOARD. Each copy shows a CC: line. Remote copies travel with the UltiNet mail sync and work with boards still on v0.29.0.\n- Local mail file attachments: after the CC prompt of a Send or Reply, \"Attach a file? (Y/N):\" lets the caller upload with XMODEM, YMODEM, ZMODEM or Punter. The reader sees \"Attachment: NAME (size B)\" and downloads it with G=Get file. The stored file is removed when the last local copy is deleted or purged. Copies sent over UltiNet carry the text plus \"(Attachment stayed on the home board.)\".\n- Personal Workspace: K on the Main Menu opens up to 40 saved items per user (mail, board posts, Netwall posts and file bookmarks). W saves the item being read. The list can read, download, filter, delete and clear items, and C jumps to the Calendar.\n- Calendar: \"View calendar? (Y/N):\" after login, C on the Main Menu or in the Personal Workspace. Up to 60 public board events (sysop and co-sysops) and 40 private personal items per user, with an Upcoming list, a 40-column monthly grid, and weekly or monthly repeats.\n- v0.30.1 installer swap diagnostics: if the final SYSTEM swap fails (\"Could not swap in the new SYSTEM folder.\"), the installer prints which step failed, the Ultimate DOS status (or \"(no UCI reply)\") and the path involved.\n\nUltiNet note: update the hub first. Mail CC works with boards on v0.29.0.\n\nDownloads:\n- ultinode-v0.30.1.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 25 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 25 pages) are updated for v0.30.1 and cover the features above.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.30.1.\n\nSHA-256:\n- ultinode-v0.30.1.d81: 6ad1a15f9a0d70c4bbe06e7548f32b09faea09fb4b78857212a3abc96fdd58d7\n- UltiNode-Installation-Manual.pdf: 9b9f3b41de5d5afe8bd69f9efba3f315d01bb22266c66088b7ab0041030bd6f2\n- UltiNode-Installationshandbuch-DE.pdf: f311f80cb9919cb0101cab60e30de160075e3ed1ce827fc8316c7ee87fd05499\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72\n\nCredits:\n- UltiNode is original 6502 code for the Commodore 64 Ultimate, inspired by Image BBS 3.0.\n- The software is written with an AI assistant. Sutehk designs the features, makes every decision and tests every build on real hardware.",
       assets: [
-        { name: "ultinode-v0.29.0.d81", size: 819200, browser_download_url: DL + "ultinode-v0.29.0/ultinode-v0.29.0.d81" },
-        { name: "UltiNode-Installation-Manual.pdf", size: 215556, browser_download_url: DL + "ultinode-v0.29.0/UltiNode-Installation-Manual.pdf" },
-        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 255486, browser_download_url: DL + "ultinode-v0.29.0/UltiNode-Installationshandbuch-DE.pdf" },
-        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.29.0/UltiNode-Email-Notices-Setup-Guide.pdf" },
+        { name: "ultinode-v0.30.1.d81", size: 819200, browser_download_url: DL + "ultinode-v0.30.1/ultinode-v0.30.1.d81" },
+        { name: "UltiNode-Installation-Manual.pdf", size: 238926, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Installation-Manual.pdf" },
+        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 279674, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Installationshandbuch-DE.pdf" },
+        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.30.1/UltiNode-Email-Notices-Setup-Guide.pdf" },
       ],
     },
     {
