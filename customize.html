@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Make Your Board Yours — UltiNode Customization &amp; Email Notices Guide</title>
+    <meta name="description" content="A plain-English guide for UltiNode sysops: Quick Setup, caller color themes, the PETSCII banner generator, Welcome Mail and MOTD, custom login art, and step-by-step email notices with a free SMTP2GO account.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/customize.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+          <a href="banner-maker.html">Banner Maker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">UltiNode personalization guide</p>
+        <h1>Make Your Board Yours</h1>
+        <p class="lede">A friendly, step-by-step guide for a Commodore&nbsp;64 sysop setting up a first board. Give your board a name, pick its colors, add your own PETSCII welcome art, greet new callers, and have the board email you when something happens. No jargon, and no mail server needed.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="downloads/UltiNode-Customization-Guide.pdf" download>Download PDF Guide</a>
+          <a class="btn" href="#quick-start">Start with Quick Setup</a>
+          <a class="btn" href="#email-notices">Set up email notices</a>
+        </div>
+        <p class="muted">For UltiNode v0.31.0 (build 248) and newer. Every menu name, key and field label below was checked against the UltiNode source code.</p>
+      </section>
+
+      <section class="section wrap guide-layout">
+        <nav class="card guide-toc" aria-label="Guide contents">
+          <h2>Jump to a section</h2>
+          <ol>
+            <li><a href="#quick-start">Quick Start: 5 Minutes to Your Own Board</a></li>
+            <li><a href="#color-themes">Caller Color Themes</a></li>
+            <li><a href="#banner-generator">Built-in PETSCII Banner Generator</a></li>
+            <li><a href="#welcome-motd">Welcome Mail &amp; Message of the Day</a></li>
+            <li><a href="#art">Web Banner Maker, Art Pack &amp; Petmate</a></li>
+            <li><a href="#email-notices">Email Notices (SMTP2GO)</a></li>
+            <li><a href="#about">About UltiNode</a></li>
+          </ol>
+          <a class="btn primary" href="downloads/UltiNode-Customization-Guide.pdf" download>Download PDF Guide</a>
+        </nav>
+
+        <div class="guide-body">
+          <article class="card">
+            <h2>Before you start</h2>
+            <ul>
+              <li><strong>Console</strong> = the sysop screen on your C64 Ultimate itself. Press <kbd>F1</kbd> to open its menu bar. “<em>System &gt; Settings</em>” means: open the <strong>System</strong> menu, then pick <strong>Settings</strong>.</li>
+              <li><strong>Maint</strong> = the Maintenance item on the menu bar. “<em>Maint &gt; 9 Quick Setup</em>” means: open Maint, then press <kbd>9</kbd>.</li>
+              <li><strong>Caller</strong> = anyone (including you) who calls in to the board over the internet.</li>
+              <li>Text in <code>this style</code> is exactly what you see on the screen or what you type.</li>
+            </ul>
+            <div class="callout"><strong>One rule to remember:</strong> UltiNode never changes your board’s settings while somebody is online. If a screen says <code>Not while a caller is online.</code> or <code>Caller online: view only</code>, you can still look around. Just wait until the caller hangs up, then make your change.</div>
+          </article>
+
+          <!-- 1 -->
+          <article class="card guide-section" id="quick-start">
+            <h2><span class="num">1</span> Quick Start: 5 Minutes to Your Own Board</h2>
+            <p>The fastest way to make a new board yours is the <strong>Quick Setup</strong> checklist. It gathers the five things most sysops change first onto one screen.</p>
+            <h3>Open Quick Setup</h3>
+            <ol>
+              <li>On the console, open <strong>Maint</strong>.</li>
+              <li>Press <kbd>9</kbd> (<code>9  Quick Setup   personalize</code>).</li>
+            </ol>
+<pre class="c64-screen" aria-label="Quick Setup screen"> Quick Setup
+  Make your board yours, step by step:
+
+  1  Board Name &amp; Port
+  2  Caller Color Theme
+  3  Login Banner
+  4  Welcome Mail &amp; MOTD
+  5  Games
+
+  1-5 / RETURN open, G guided, &lt;- done
+  [Open] [Guided] [Done]</pre>
+            <p>Next to each step, Quick Setup shows how it is set up right now (for example, which color theme is in use, and whether your login and logoff banners are on). When you finish a step you come back to this list, and the status is up to date.</p>
+            <h3>Two ways to work through it</h3>
+            <ul>
+              <li><strong>Press <kbd>G</kbd> for the guided walk-through.</strong> UltiNode opens step 1, then step 2, and so on up to step 5. At the end you see <code>Guided setup finished.</code></li>
+              <li><strong>Press <kbd>1</kbd> to <kbd>5</kbd> to jump straight to one step.</strong> You can also use cursor up/down and <kbd>RETURN</kbd>, or click with the mouse.</li>
+            </ul>
+            <p>Press <kbd>&lt;-</kbd> (the left-arrow key), <kbd>RUN/STOP</kbd>, or click <strong>[Done]</strong> to leave.</p>
+            <div class="callout tip"><strong>The new-board hint:</strong> as long as your board still has the factory name <code>UltiNode BBS</code>, UltiNode prints <code>New board? Maint &gt; 9 Quick Setup</code> in the console log every time it starts. Once you give the board its own name, the hint goes away.</div>
+            <h3>The five steps</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Step</th><th>What it does</th><th>Keys</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1&nbsp; Board Name &amp; Port</strong></td><td>The name callers see when they log in (up to 20 characters), and the call-in port. The port must match the listening port set in your C64 Ultimate.</td><td><kbd>N</kbd> name, <kbd>P</kbd> port, <kbd>RETURN</kbd> save</td></tr>
+                  <tr><td><strong>2&nbsp; Caller Color Theme</strong></td><td>The colors callers see on menus. Pick one of six themes or Custom (<a href="#color-themes">section 2</a>).</td><td><kbd>0</kbd>–<kbd>6</kbd> or up/down, <kbd>RETURN</kbd> save</td></tr>
+                  <tr><td><strong>3&nbsp; Login &amp; Logoff Banner</strong></td><td>Make a PETSCII banner from your board’s name with the built-in generator (<a href="#banner-generator">section 3</a>).</td><td><kbd>1</kbd> login banner, <kbd>2</kbd> logoff banner</td></tr>
+                  <tr><td><strong>4&nbsp; Welcome Mail &amp; MOTD</strong></td><td>A Message of the Day after every login, and a welcome letter for each new user (<a href="#welcome-motd">section 4</a>).</td><td><kbd>1</kbd> Message of the Day, <kbd>2</kbd> Welcome Mail</td></tr>
+                  <tr><td><strong>5&nbsp; Games</strong></td><td>Turn each optional door game on or off: Super Ultimate Lotto, Blackjack, Battleship, Dragon’s Reach, Oil Domination and Ultimate Murder Mansion.</td><td><kbd>1</kbd>–<kbd>6</kbd> toggle (saved at once)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Each step confirms with a short message such as <code>Name and port saved.</code>, <code>Color theme saved.</code>, <code>Banner saved and turned on.</code> or <code>Game setting saved.</code> Press <kbd>&lt;-</kbd> to go back to the checklist.</p>
+            <div class="callout info"><strong>Name and port rules:</strong> the name cannot be empty and the port must be a number from 1 to 65535. If you change the port, set the same number as the listening port in your C64 Ultimate’s menu.</div>
+          </article>
+
+          <!-- 2 -->
+          <article class="card guide-section" id="color-themes">
+            <h2><span class="num">2</span> Caller Color Themes</h2>
+            <p>A color theme decides the colors callers see on your board’s menus: the lines and borders, the headers, the prompts and the normal text. Pick one in Quick Setup step 2, or in <em>System &gt; Settings</em>.</p>
+            <h3>Open the theme page</h3>
+            <ol>
+              <li>On the console, open <strong>System &gt; Settings</strong>.</li>
+              <li>Press <kbd>T</kbd> or <kbd>F6</kbd>. The bottom of the Settings window shows <code>T/F6 Theme:</code> with the current theme’s name.</li>
+            </ol>
+            <div class="callout tip"><strong>Why doesn’t T work?</strong> When the cursor is in the <strong>BBS name</strong> field, <kbd>T</kbd> just types the letter T. Use <kbd>F6</kbd> there, or move to another field first.</div>
+            <h3>The six built-in themes and Custom</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Key</th><th>Theme</th><th>The feel</th></tr></thead>
+                <tbody>
+                  <tr><td><kbd>0</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#8E3C97"></i><i style="background:#75CEC8"></i><i style="background:#75CEC8"></i><i style="background:#B2B2B2"></i><i style="background:#FFFFFF"></i></span><code>Purple / Cyan</code></td><td>UltiNode’s own look.</td></tr>
+                  <tr><td><kbd>1</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#706DEB"></i><i style="background:#FFFFFF"></i><i style="background:#75CEC8"></i><i style="background:#B2B2B2"></i><i style="background:#706DEB"></i></span><code>Classic C64 Blue</code></td><td>The light-blue colors of a freshly switched-on Commodore 64.</td></tr>
+                  <tr><td><kbd>2</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#56AC4D"></i><i style="background:#A9FF9F"></i><i style="background:#A9FF9F"></i><i style="background:#56AC4D"></i><i style="background:#A9FF9F"></i></span><code>Green Phosphor</code></td><td>Greens, like an old green-screen monitor.</td></tr>
+                  <tr><td><kbd>3</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#8E5029"></i><i style="background:#EDF171"></i><i style="background:#EDF171"></i><i style="background:#8E5029"></i><i style="background:#FFFFFF"></i></span><code>Amber / Gold</code></td><td>Warm orange and yellow, like an amber monitor.</td></tr>
+                  <tr><td><kbd>4</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#813338"></i><i style="background:#C46C71"></i><i style="background:#EDF171"></i><i style="background:#C46C71"></i><i style="background:#FFFFFF"></i></span><code>Crimson / Dark</code></td><td>Reds on a dark screen.</td></tr>
+                  <tr><td><kbd>5</kbd></td><td><span class="theme-swatches" aria-hidden="true"><i style="background:#706DEB"></i><i style="background:#75CEC8"></i><i style="background:#A9FF9F"></i><i style="background:#75CEC8"></i><i style="background:#FFFFFF"></i></span><code>Ocean / Teal</code></td><td>Cool blues and cyan.</td></tr>
+                  <tr><td><kbd>6</kbd></td><td><code>Custom</code></td><td>Your own mix of colors (see below).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Make your own Custom palette</h3>
+            <p>On the theme page, four keys step through readable colors for each part of the screen:</p>
+            <ul>
+              <li><kbd>R</kbd> Rules/borders</li>
+              <li><kbd>H</kbd> Headers</li>
+              <li><kbd>P</kbd> Prompts</li>
+              <li><kbd>B</kbd> Body/labels</li>
+            </ul>
+            <p>If you start from one of the six themes and press R, H, P or B, UltiNode first copies that theme into <strong>Custom</strong>, so you begin from the colors you were already looking at.</p>
+            <h3>Save it</h3>
+            <p>Press <kbd>RETURN</kbd> to save (<code>Caller theme saved (verified)</code>), or <kbd>RUN/STOP</kbd> to go back without changing anything. Callers get the new colors right away; there is nothing to restart.</p>
+            <div class="callout info"><strong>Screen colors are different:</strong> in the same Settings window, <kbd>F7</kbd> (Background) and <kbd>F8</kbd> (Border) change the colors of <em>your</em> console screen, not your callers’. Click <strong>OK</strong> to keep them.</div>
+          </article>
+
+          <!-- 3 -->
+          <article class="card guide-section" id="banner-generator">
+            <h2><span class="num">3</span> Built-in PETSCII Banner Generator</h2>
+            <p>The banner generator makes a full-screen PETSCII banner from your board’s name, right on the C64. No other computer needed. It works for the <strong>login</strong> screen (what callers see when they connect) and the <strong>logoff</strong> screen (what they see when they hang up).</p>
+            <h3>Open the generator</h3>
+            <ul>
+              <li>Login screen: <strong>System &gt; Login art</strong>, then press <kbd>G</kbd> (<code>G  generate banner</code>).</li>
+              <li>Logoff screen: <strong>System &gt; Logoff art</strong>, then press <kbd>G</kbd>.</li>
+              <li>Or use Quick Setup step 3: <kbd>1</kbd> login banner, <kbd>2</kbd> logoff banner.</li>
+            </ul>
+            <h3>What you can change</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Key</th><th>Setting</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><kbd>N</kbd></td><td><code>Title text</code></td><td>The big title, up to 20 characters. It starts as your board’s name.</td></tr>
+                  <tr><td><kbd>E</kbd></td><td><code>Tagline</code></td><td>A line under the title, up to 34 characters. Login starts with <code>Commodore 64 Ultimate BBS</code>, logoff with <code>Thanks for calling!</code></td></tr>
+                  <tr><td><kbd>S</kbd></td><td><code>Style</code></td><td>Steps through the four styles below.</td></tr>
+                  <tr><td><kbd>B</kbd></td><td><code>Frame</code></td><td>The color of the frame and lines.</td></tr>
+                  <tr><td><kbd>T</kbd></td><td><code>Title</code></td><td>The color of the title.</td></tr>
+                  <tr><td><kbd>L</kbd></td><td><code>Tagline</code></td><td>The color of the tagline.</td></tr>
+                  <tr><td><kbd>K</kbd></td><td><code>Background</code></td><td>The background color.</td></tr>
+                  <tr><td><kbd>V</kbd></td><td><code>preview</code></td><td>Shows the whole banner, just as a caller sees it.</td></tr>
+                  <tr><td><kbd>RETURN</kbd> / <kbd>W</kbd></td><td><code>save &amp; enable</code></td><td>Saves the banner and switches it on for callers.</td></tr>
+                  <tr><td><kbd>RUN/STOP</kbd> / <kbd>&lt;-</kbd></td><td><code>cancel</code></td><td>Leaves without touching your old art.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>When typing a title or tagline: type, <kbd>DEL</kbd> rubs out, <kbd>RETURN</kbd> keeps it, <kbd>RUN/STOP</kbd> undoes it.</p>
+            <h3>The four styles</h3>
+            <ol>
+              <li><strong>Classic Box</strong>: an outer frame, an inner box with a divider line, and your title on a solid plaque.</li>
+              <li><strong>Stars</strong>: a starfield around a boxed title.</li>
+              <li><strong>Retro Blocks</strong>: solid and checkered bars at the top and bottom, with a title bar.</li>
+              <li><strong>Clean Minimal</strong>: simple lines, the title, the tagline and a small footer.</li>
+            </ol>
+            <h3>The colors</h3>
+            <ul>
+              <li><strong>Title, tagline and frame:</strong> any of eleven easy-to-read colors: White, Cyan, Light Blue, Yellow, Light Green, Light Red, Purple, Green, Orange, Light Gray and Medium Gray.</li>
+              <li><strong>Background:</strong> Black, Blue, Dark Gray or Purple.</li>
+            </ul>
+            <h3>Save &amp; Enable</h3>
+            <p>Press <kbd>V</kbd> to check your banner, then <kbd>RETURN</kbd> (or <kbd>W</kbd>). UltiNode saves it, reads it back to make sure it was stored correctly, and switches it on: <code>Banner saved and turned on.</code> If anything goes wrong, your old art is put back.</p>
+            <div class="callout tip"><strong>Good to know:</strong> the generator always leaves the bottom row (row 24) empty, so the caller’s screen does not scroll at login and there is room for <code>NO CARRIER</code> at logoff. If you once imported a separate <code>.ANS</code> file for ANSI callers, they keep seeing it until you press <kbd>X</kbd> (<code>X  drop .ANS art</code>) in Login art or Logoff art.</div>
+          </article>
+
+          <!-- 4 -->
+          <article class="card guide-section" id="welcome-motd">
+            <h2><span class="num">4</span> Welcome Mail &amp; Message of the Day</h2>
+            <p>Two friendly touches that make a board feel alive:</p>
+            <ul>
+              <li><strong>Message of the Day (MOTD)</strong>: a short framed message every caller sees right after logging in. Great for news, events or a hello.</li>
+              <li><strong>Welcome Mail</strong>: a letter that lands automatically in every new user’s mailbox as soon as they create an account.</li>
+            </ul>
+            <h3>Open Welcome &amp; MOTD</h3>
+            <p>On the console, open <strong>Maint</strong> and press <kbd>8</kbd> (<code>8  Welcome &amp; MOTD</code>), or use Quick Setup step 4. The screen shows whether each one is <code>ON</code> or <code>OFF</code>.</p>
+<pre class="c64-screen" aria-label="Welcome and MOTD screen"> Welcome &amp; MOTD
+
+     1  Message of the Day          OFF
+     2  Welcome Mail                OFF
+
+  MOTD after login, mail to new users
+
+  Up/Down or 1-2, then RETURN
+  [Open] [&lt;- Back]</pre>
+            <h3>Write the Message of the Day</h3>
+            <ol>
+              <li>Press <kbd>1</kbd>. The editor says <code>After every login, 10 x 38:</code>, so you have <strong>10 lines</strong> of up to <strong>38 characters</strong>.</li>
+              <li>Press <kbd>1</kbd>–<kbd>9</kbd> to edit lines 1 to 9, and <kbd>0</kbd> for line 10. Type, then <kbd>RETURN</kbd> keeps the line (<kbd>&lt;-</kbd> undoes it).</li>
+              <li><kbd>C</kbd> and a line number clears one line. <kbd>V</kbd> previews.</li>
+              <li>Press <kbd>RETURN</kbd> (or <kbd>W</kbd> or <kbd>F7</kbd>) to save: <code>Saved: it is on.</code></li>
+            </ol>
+            <p>Callers now see your message right after login, in a frame titled <code>Message of the Day</code>, drawn in your caller color theme, with <code>[ RETURN to continue ]</code> at the bottom.</p>
+            <h3>Write the Welcome Mail</h3>
+            <ol>
+              <li>Press <kbd>2</kbd> (<code>2  Welcome Mail</code>).</li>
+              <li>Press <kbd>S</kbd> to type the <strong>subject</strong> (up to 30 characters), for example <code>Welcome to the board!</code></li>
+              <li>Write the letter the same way: <code>Letter to new users, 10 x 38:</code>, with <kbd>1</kbd>–<kbd>9</kbd> and <kbd>0</kbd> for the lines.</li>
+              <li><kbd>V</kbd> shows it as the new user will see it (with <code>From:</code>, <code>To:</code> and <code>Subject:</code>).</li>
+              <li><kbd>RETURN</kbd> (or <kbd>W</kbd>) saves.</li>
+            </ol>
+            <p>From now on, every new user finds your letter in their mailbox right after <code>Account created.</code> It comes from your sysop account (user number 1).</p>
+            <div class="callout tip"><strong>Turning one off again:</strong> press <kbd>X</kbd> (<code>X clear+off</code>) and answer <kbd>Y</kbd>. The message is cleared and switched off (<code>Saved empty: it is off.</code>).</div>
+          </article>
+
+          <!-- 5 -->
+          <article class="card guide-section" id="art">
+            <h2><span class="num">5</span> Web Banner Maker, Starter Art Pack &amp; Petmate</h2>
+            <p>Want more than the built-in generator? Draw full-screen PETSCII art on a modern computer and bring it to your board.</p>
+            <div class="option-grid">
+              <div class="card">
+                <h3>Web PETSCII Banner Maker</h3>
+                <p>Open <a href="banner-maker.html">www.lexiconbbs.com/banner-maker.html</a> in any browser. Type your board’s name and pick a frame and colors, or draw by hand on a 40&nbsp;×&nbsp;25 screen with the real C64 character set. Then click <strong>Download .PRG</strong>: the file is ready for UltiNode as it is.</p>
+                <div class="btn-row"><a class="btn primary" href="banner-maker.html">Open the Banner Maker</a></div>
+              </div>
+              <div class="card">
+                <h3>Starter Art Pack</h3>
+                <p>Eight ready-made screens: six logins (Classic, Neon, Starfield, Phosphor, Amber, Cyber) and two logoffs. Each one comes as an UltiNode <code>.PRG</code>, a Petmate <code>.petmate</code> and a PNG picture, with a plain-English README.</p>
+                <div class="btn-row"><a class="btn" href="downloads/ultinode-starter-art-pack.zip" download>Download Art Pack (.zip)</a></div>
+              </div>
+            </div>
+            <h3>Making art in Petmate</h3>
+            <p><a href="https://nurpax.github.io/petmate/" target="_blank" rel="noopener noreferrer">Petmate</a> is a free PETSCII drawing program for Windows, macOS and Linux. These are the rules for art UltiNode accepts:</p>
+            <ol class="steps">
+              <li><strong>Use a 40 × 25 C64 screen</strong> (Petmate’s normal screen size).</li>
+              <li><strong>Keep row 24 empty</strong>, the very bottom row. Otherwise callers’ screens scroll, and the logoff screen needs that row for <code>NO CARRIER</code>.</li>
+              <li><strong>Make a <code>.PRG</code> that loads at <code>$0400</code>.</strong> UltiNode’s screen file is <strong>2,004 bytes</strong>: a 2-byte load address (<code>$0400</code>), 1,000 screen codes, 1,000 color bytes, the border color and the background color. (UltiNode also accepts 1,000, 1,024, 2,000 and 2,048 bytes after the load address.)</li>
+              <li><strong>Keep the file name to 16 characters or fewer, including <code>.PRG</code></strong> (for example <code>MYLOGIN.PRG</code>). UltiNode’s file picker only lists names up to 16 characters.</li>
+            </ol>
+            <div class="callout warn"><strong>The easy, safe way to get that .PRG from Petmate:</strong> in Petmate use <em>File &gt; Save</em> to save a <code>.petmate</code> file. Open the <a href="banner-maker.html">Web Banner Maker</a>, use <em>Import .PRG / .petmate</em> to open it, and click <strong>Download .PRG</strong>. That gives you the exact 2,004-byte <code>$0400</code> file. Petmate’s own <em>executable</em> PRG export makes a self-running program that loads at <code>$0801</code>, and UltiNode refuses those on purpose (<code>$0801 program: rejected.</code>).</div>
+            <h3>Put your art on the board</h3>
+            <ol class="steps">
+              <li>Copy the <code>.PRG</code> to <code>/USB0/ULTINODE/ART</code> on your C64 Ultimate’s USB stick.</li>
+              <li>On the console, open <strong>System &gt; Login art</strong> (or <strong>System &gt; Logoff art</strong>).</li>
+              <li>Press <kbd>I</kbd> (<code>I  import PRG art</code>) and pick your file.</li>
+              <li>Press <kbd>V</kbd> to preview it.</li>
+              <li>Press <kbd>E</kbd> to switch it on for callers (<code>Login art: ON</code>).</li>
+            </ol>
+            <p class="muted">If UltiNode says <code>Not load $0400: rejected.</code> or <code>Wrong size: rejected.</code>, the file is not a C64 screen file: open it in the Banner Maker and download a fresh <code>.PRG</code>. <kbd>R</kbd> (<code>R  restore bundled art</code>) brings back the art that came with UltiNode.</p>
+          </article>
+
+          <!-- 6 -->
+          <article class="card guide-section" id="email-notices">
+            <h2><span class="num">6</span> Email Notices: Step by Step (No Mail Server Needed)</h2>
+            <p>UltiNode can send real emails:</p>
+            <ul>
+              <li>to <strong>you</strong>, when a new user signs up (<strong>New-user alert</strong>) or a caller uploads a file (<strong>Upload alert</strong>);</li>
+              <li>to <strong>your users</strong>, when someone sends them mail on the BBS (<strong>User notices</strong>). It only says mail is waiting; it never includes the message.</li>
+            </ul>
+            <p>Emails are never sent during a call. UltiNode remembers them and sends them right after the caller hangs up, so nobody is kept waiting.</p>
+
+            <h3>Why you need a “relay”</h3>
+            <p>Gmail, iCloud, Outlook and almost every other modern mail service only accept mail over an <strong>encrypted</strong> connection (called TLS). That encryption needs far more computing power than a 1&nbsp;MHz Commodore&nbsp;64 has, so UltiNode cannot do it, and neither can any other C64 Ultimate program.</p>
+            <p>The answer is a free <strong>SMTP relay</strong>. Think of it as a friendly post office: your C64 hands it the letter over a plain (unencrypted) connection on a special port, and the relay delivers it securely to Gmail, iCloud or Outlook for you. <strong>SMTP2GO</strong> does exactly this, and its free plan gives you <strong>1,000 emails a month with no credit card needed</strong>.</p>
+            <div class="callout warn"><strong>Use a separate password for the BBS:</strong> on a plain connection the SMTP user name and password travel unencrypted. In Step&nbsp;3 you create a separate SMTP login just for the BBS. Never type your personal email password into UltiNode.</div>
+
+            <h3>Step 1: Create a free SMTP2GO account</h3>
+            <ol>
+              <li>Go to <a href="https://www.smtp2go.com/" target="_blank" rel="noopener noreferrer">smtp2go.com</a> and sign up for the <strong>Free</strong> plan.</li>
+              <li>Open the email SMTP2GO sends you and click the link to activate your account.</li>
+            </ol>
+
+            <h3>Step 2: Tell SMTP2GO who the emails come from</h3>
+            <p>SMTP2GO only sends mail from an address you have proved is yours. Pick <strong>one</strong> of these two options:</p>
+            <div class="option-grid">
+              <div class="card">
+                <span class="badge mint">Option A · Easiest</span>
+                <h3>No domain needed: verify a single sender email</h3>
+                <ol>
+                  <li>In SMTP2GO, go to <strong>Sending &gt; Verified Senders</strong>.</li>
+                  <li>Add a <strong>single sender email</strong>: your own email address (for example the Gmail or iCloud address you already use).</li>
+                  <li>SMTP2GO emails that address. Click the confirmation link.</li>
+                  <li>Done. Use this address as the <strong>From addr</strong> in Step 4.</li>
+                </ol>
+              </div>
+              <div class="card">
+                <span class="badge cyan">Option B · Own domain</span>
+                <h3>Send from noreply@yourdomain.com</h3>
+                <ol>
+                  <li>In <strong>Sending &gt; Verified Senders</strong>, add your <strong>domain</strong> (for example <code>mybbs.com</code>).</li>
+                  <li>SMTP2GO shows a few <strong>CNAME records</strong>. They are different for every account, so copy yours exactly.</li>
+                  <li>At your DNS provider (for example <strong>No-IP</strong>, <strong>Cloudflare</strong> or <strong>Namecheap</strong>), add each one as type <strong>CNAME</strong>, with the name and value exactly as shown.</li>
+                  <li>Back in SMTP2GO, click <strong>Verify</strong>. DNS can take minutes to hours, so if it fails, wait and try again.</li>
+                  <li>Use an address on that domain, such as <code>noreply@mybbs.com</code>, as the <strong>From addr</strong>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <h3>Step 3: Create an SMTP User for the BBS</h3>
+            <ol>
+              <li>In SMTP2GO, go to <strong>Sending &gt; SMTP Users</strong> and add a user (for example <code>bbs-notify</code>).</li>
+              <li>Give it a strong password.</li>
+              <li>Write down the <strong>SMTP Username</strong> and <strong>SMTP Password</strong>. You type them into UltiNode once.</li>
+            </ol>
+
+            <h3>Step 4: Enter the settings in UltiNode</h3>
+            <p>On the console, open <strong>System &gt; Mail notify</strong>. This is roughly what you see:</p>
+<pre class="c64-screen" aria-label="Mail Notify screen"> Mail Notify
+  SMTP host
+  <span class="typed">mail.smtp2go.com</span>
+  SMTP port  <span class="typed">2525</span>
+  SMTP user
+  <span class="typed">bbs-notify</span>
+  Password   <span class="typed">********</span>
+  From addr
+  <span class="typed">you@example.com</span>
+  Sysop email
+  <span class="typed">you@example.com</span>
+
+  User notices        <span class="typed">On</span>
+  New-user alert      <span class="typed">On</span>
+  Upload alert        <span class="typed">On</span>
+
+  F3=Test SMTP  F5=Send test email
+  Password hidden. Blank=keep saved.
+  [ OK ]  [ Cancel ]</pre>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Field on screen</th><th>What to type</th></tr></thead>
+                <tbody>
+                  <tr><td><code>SMTP host</code></td><td><code>mail.smtp2go.com</code></td></tr>
+                  <tr><td><code>SMTP port</code></td><td><code>2525</code> (recommended: many internet providers block port 25). <code>8025</code>, <code>587</code> and <code>25</code> are other plain SMTP2GO ports to try.</td></tr>
+                  <tr><td><code>SMTP user</code></td><td>The <strong>SMTP Username</strong> from Step 3.</td></tr>
+                  <tr><td><code>Password</code></td><td>The <strong>SMTP Password</strong> from Step 3. It shows as <code>*</code> while you type and is never shown again. Leave it <strong>blank</strong> later to keep the saved password.</td></tr>
+                  <tr><td><code>From addr</code></td><td>The address you verified in Step 2 (Option A: your own email; Option B: for example <code>noreply@mybbs.com</code>).</td></tr>
+                  <tr><td><code>Sysop email</code></td><td>Where your alerts and the test email go: your own email address.</td></tr>
+                  <tr><td><code>User notices</code></td><td><strong>On</strong> to offer your users “you have new mail” emails.</td></tr>
+                  <tr><td><code>New-user alert</code></td><td><strong>On</strong> to get an email when someone signs up.</td></tr>
+                  <tr><td><code>Upload alert</code></td><td><strong>On</strong> to get an email when a caller uploads a file.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Moving around:</strong> cursor up/down (or <kbd>RETURN</kbd>) moves to the next field. On the On/Off switches, <kbd>SPACE</kbd> or <kbd>RETURN</kbd> flips them, <kbd>+</kbd> turns on, <kbd>-</kbd> turns off, or just click.</p>
+            <p><strong>Saving:</strong> go to <strong>[ OK ]</strong> and press <kbd>RETURN</kbd> (or click it). UltiNode saves, reads the settings back to check them, and logs <code>Mail notify saved (verified)</code>. <kbd>RUN/STOP</kbd> cancels without saving.</p>
+
+            <h3>Step 5: Test it right on the C64</h3>
+            <p>The test keys always use your <strong>saved</strong> settings, so click <strong>[ OK ]</strong> first, then open <strong>System &gt; Mail notify</strong> again.</p>
+            <ol class="steps">
+              <li><strong>Press <kbd>F3</kbd> (Test SMTP).</strong> UltiNode connects to SMTP2GO, shows its greeting and says hello. Look for <code>5 QUIT. SMTP test OK</code>. This proves your C64 Ultimate can reach the relay (it does not log in yet).</li>
+              <li><strong>Press <kbd>F5</kbd> (Send test email).</strong> Now UltiNode logs in with your SMTP user and password (<code>5 Login (AUTH LOGIN): accepted</code>) and sends a real email called <code>UltiNode test email</code> to your <strong>Sysop email</strong>. Look for <code>6 Sent to</code> and your address.</li>
+            </ol>
+            <p>An <code>SMTP Result</code> window lists each step. Cursor up/down scrolls; any key goes back. Then check your inbox!</p>
+
+            <h3>Step 6: Troubleshooting checklist</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+                <tbody>
+                  <tr><td>F5 says sent, but no email arrives</td><td>It went to spam</td><td>Look in your <strong>spam / junk</strong> folder and mark it “not spam”. Also check the Activity page in SMTP2GO.</td></tr>
+                  <tr><td>SMTP2GO refuses the email, or nothing is delivered</td><td>Sender not verified yet</td><td>Make sure the address or domain from Step 2 shows as <strong>verified</strong>, and that <code>From addr</code> is exactly that address (or on that domain).</td></tr>
+                  <tr><td><code>CONNECT FAILED: host found, but no TCP connection (port blocked or wrong?)</code></td><td>Your internet provider blocks the port</td><td>Change <code>SMTP port</code> to <code>2525</code>, then try <code>8025</code>. Click OK and press F3 again.</td></tr>
+                  <tr><td><code>FAILED at password: 535 ...</code></td><td>Password or user name typo</td><td>Type the SMTP user and password from Step 3 again (the password box is always empty; typing replaces the saved one). Click OK, press F5.</td></tr>
+                  <tr><td><code>DNS FAILED: the Ultimate could not look up the host name.</code></td><td>The C64 Ultimate has no working DNS</td><td>In the Ultimate’s network settings, check the IP address, <strong>gateway</strong> and <strong>DNS server</strong> (DHCP usually sets them). Or type SMTP2GO’s IP address in <code>SMTP host</code>.</td></tr>
+                  <tr><td><code>TIMEOUT: the Ultimate gave no answer within 30 s.</code></td><td>The network is not ready</td><td>Check the cable or Wi-Fi, then try again.</td></tr>
+                  <tr><td><code>FAILED: no email address to send to</code></td><td>Sysop email is empty</td><td>Fill in <code>Sysop email</code>, click OK, press F5.</td></tr>
+                  <tr><td><code>Not while a caller is on</code></td><td>Someone is online</td><td>Wait until the caller hangs up, then test.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout tip"><strong>Where to look later:</strong> <em>System &gt; Log</em> shows one line for every email UltiNode sends or skips, for example <code>Mail alert new user BOB: sent</code>. If something fails, the line names the step that failed.</div>
+          </article>
+
+          <!-- 7 -->
+          <article class="card origin guide-section" id="about">
+            <h2><span class="num">7</span> About UltiNode</h2>
+            <p>UltiNode is a bulletin board system for the <strong>Commodore 64 Ultimate</strong>, written in <strong>100% 6502 assembly language</strong>. It is original code, inspired by <strong>Image BBS 3.0</strong>, with credit and thanks to the Image BBS authors and community.</p>
+            <p>UltiNode is developed with the help of an <strong>AI assistant</strong>. Sutehk designs the features, makes every decision, and tests every build on real hardware.</p>
+            <div class="btn-row">
+              <a class="btn primary" href="downloads/UltiNode-Customization-Guide.pdf" download>Download PDF Guide</a>
+              <a class="btn" href="ultinode.html">About UltiNode</a>
+              <a class="btn" href="downloads.html#manuals">All manuals</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="callout">
+          <strong>Follow updates:</strong> New builds, previews, and updates for UltiNode and UltiLink are posted in the <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a>.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com · <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a></p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+  </body>
+</html>
