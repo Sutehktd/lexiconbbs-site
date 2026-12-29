@@ -8,9 +8,9 @@
 
   // Friendly labels for documentation PDFs (shown instead of the raw file name).
   const MANUAL_LABELS = {
-    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.31.1)",
-    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.31.1)",
-    "UltiNode-Customization-Guide.pdf": "Make Your Board Yours: Customization & Email Notices Guide (PDF, v0.31.1)",
+    "UltiNode-Installation-Manual.pdf": "Installation Manual (English PDF, v0.31.3)",
+    "UltiNode-Installationshandbuch-DE.pdf": "Installationshandbuch (German PDF, v0.31.3)",
+    "UltiNode-Customization-Guide.pdf": "Make Your Board Yours: Customization & Email Notices Guide (PDF, v0.31.3)",
     "UltiNode-Email-Notices-Setup-Guide.pdf": "Email Notices Setup Guide (PDF, v0.28.18)",
     "UltiLink-C64-v1.0.2-User-Guide.pdf": "User Guide (PDF, v1.0.2)",
     "UltiLink-C64-v1.0.3-User-Guide.pdf": "User Guide (PDF, v1.0.3)",
@@ -21,17 +21,17 @@
 
   const FALLBACK = [
     {
-      tag_name: "ultinode-v0.31.1",
-      name: "UltiNode v0.31.1 (Build 249)",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.31.1",
-      published_at: "2026-12-28T23:22:56Z",
-      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.31.1 (build 249)\n\nNew since v0.30.3:\n- Calendar login prompt: after login, \"View calendar? (Y/N):\" starts on a cleared screen, so it no longer prints onto the end of the Lotto or Netwall prompt line (v0.30.2).\n- Calendar month view: the month grid draws a box around each day, with the weekday names Su-Sa in their own boxed row (v0.30.3).\n- Caller color themes: six presets plus Custom.\n- UltiNode > About now lists the website, Facebook group, and GitHub links.\n- Built-in PETSCII Banner Generator for login and logoff art.\n- Automatic new-user Welcome Mail and a multi-line Message of the Day.\n- First-run Quick Setup: Maint > 9 Quick Setup checklist.\n- Console IP display: at boot the status bar uses the first Ultimate network interface that has an address, and while the board is idle it checks again every few seconds until a real IP arrives, so it no longer stays on 0.0.0.0 while DHCP finishes.\n- UltiLink sound effects (ULSFX): Dragon's Reach, Ultimate Murder Mansion, Battleship, and Oil Domination send invisible sound tags (IAC SB $55 <id> IAC SE). Callers using UltiLink hear the matching sound effects. Other terminals ignore the tags. Each of those games shows a short tip that UltiLink gives the best sound effects.\n\nDownloads:\n- ultinode-v0.31.1.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 28 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 27 pages) are updated for v0.31.1.\n- UltiNode-Customization-Guide.pdf (14 pages): Make Your Board Yours, the customization and email notices guide for v0.31.1.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.31.1.\n\nSHA-256:\n- ultinode-v0.31.1.d81: 56b15a4e27a47fd3a3c937ba6ff653de525c78962f9ebb9355e75580d0d12a1c\n- UltiNode-Installation-Manual.pdf: 6711efb933fd6e48543c5fb03c0bf0e638e4eb26fd0b1f7430a0be27fb67d35c\n- UltiNode-Installationshandbuch-DE.pdf: 75c86d772cec411e2878efcb65fd8e3d44b67ed49bb71f324e7420f553760b6a\n- UltiNode-Customization-Guide.pdf: 0d7330a113301a038aab126611b660c4ea2e70bf583e9c3fe8911a31daf45918\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72\n\nCredits:\n- UltiNode is original 6502 code for the Commodore 64 Ultimate, inspired by Image BBS 3.0.\n- Developed with an AI assistant \u2014 Sutehk designs the features, makes every decision, and tests every build on real hardware.",
+      tag_name: "ultinode-v0.31.3",
+      name: "UltiNode v0.31.3 (Build 251)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultinode-v0.31.3",
+      published_at: "2026-12-29T16:52:56Z",
+      body: "100% 6502 assembly BBS for the Commodore 64 Ultimate. v0.31.3 (build 251)\n\nNew since v0.31.1:\n- Wait-screen screensaver: System > Settings has a new Screensaver min field at the top of page 2 (0 = off, 1-60 minutes, default off). After that many idle minutes, with no key, mouse movement, click, open menu or window, and no caller, the console goes dark and a small \"ULTINODE\" colour band with the board name moves to a new place every 5 seconds, so nothing burns into the monitor. Any key, mouse movement, click, console log line, or incoming call brings the wait screen back exactly as it was. The key or click that wakes it is ignored, so it does not also open a menu. The screen is back before a call is answered. The setting is saved in CONFIG, and it works on any C64 or in VICE.\n- System > Settings is now two pages, because the window had become too crowded. Page 1: Max posts, DEL wait, Idle min, Min/call, Call-in port, BBS name, Mail per box. Page 2: Screensaver min, the four chimes, Screen colors (F7/F8), and the caller theme line (T/F6). Press F3 or click the page button to flip. Edits are kept when flipping. OK on either page saves both pages; Cancel or STOP discards both.\n- Fix (v0.31.3): in v0.31.2 the sysop console could ignore every key and every mouse click after starting, while the mouse pointer still moved. This is fixed in v0.31.3. v0.31.2 is superseded; please use v0.31.3.\n\nDownloads:\n- ultinode-v0.31.3.d81: distribution disk\n- UltiNode-Installation-Manual.pdf (English, 30 pages) and UltiNode-Installationshandbuch-DE.pdf (Deutsch, 28 pages) are updated for v0.31.3, including the screensaver and the two-page Settings.\n- UltiNode-Customization-Guide.pdf (14 pages): Make Your Board Yours, the customization and email notices guide for v0.31.3.\n- UltiNode-Email-Notices-Setup-Guide.pdf (6 pages) is unchanged since v0.28.18 and remains current for v0.31.3.\n\nSHA-256:\n- ultinode-v0.31.3.d81: 60d4d14da0f23263ac9bb0e72549c111d06a0ae75f64585dc785000f3adca7ae\n- UltiNode-Installation-Manual.pdf: 2120bc1ad5df040f573d353b3690306829fe0e4d8b072ce3fd6aa069b6c1d95d\n- UltiNode-Installationshandbuch-DE.pdf: c84e49cfd828ff8e65830ba300a487274ceb54a1a956348aad998348a5b255c2\n- UltiNode-Customization-Guide.pdf: bfc45a80c2141ec547a818295f09f231bac4bf83f8bbef788a36bdd8548554c5\n- UltiNode-Email-Notices-Setup-Guide.pdf: 5af4e069a58610b07ae994a67399272fcc57e033183f90f7a4c170314eb23e72\n\nCredits:\n- UltiNode is original 6502 code for the Commodore 64 Ultimate, inspired by Image BBS 3.0.\n- Developed with an AI assistant — Sutehk designs the features, makes every decision, and tests every build on real hardware.",
       assets: [
-        { name: "ultinode-v0.31.1.d81", size: 819200, browser_download_url: DL + "ultinode-v0.31.1/ultinode-v0.31.1.d81" },
-        { name: "UltiNode-Installation-Manual.pdf", size: 264208, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Installation-Manual.pdf" },
-        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 311157, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Installationshandbuch-DE.pdf" },
-        { name: "UltiNode-Customization-Guide.pdf", size: 133832, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Customization-Guide.pdf" },
-        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.31.1/UltiNode-Email-Notices-Setup-Guide.pdf" },
+        { name: "ultinode-v0.31.3.d81", size: 819200, browser_download_url: DL + "ultinode-v0.31.3/ultinode-v0.31.3.d81" },
+        { name: "UltiNode-Installation-Manual.pdf", size: 272600, browser_download_url: DL + "ultinode-v0.31.3/UltiNode-Installation-Manual.pdf" },
+        { name: "UltiNode-Installationshandbuch-DE.pdf", size: 319757, browser_download_url: DL + "ultinode-v0.31.3/UltiNode-Installationshandbuch-DE.pdf" },
+        { name: "UltiNode-Customization-Guide.pdf", size: 135138, browser_download_url: DL + "ultinode-v0.31.3/UltiNode-Customization-Guide.pdf" },
+        { name: "UltiNode-Email-Notices-Setup-Guide.pdf", size: 78283, browser_download_url: DL + "ultinode-v0.31.3/UltiNode-Email-Notices-Setup-Guide.pdf" },
       ],
     },
     {

@@ -46,7 +46,7 @@
           <a class="btn" href="#quick-start">Start with Quick Setup</a>
           <a class="btn" href="#email-notices">Set up email notices</a>
         </div>
-        <p class="muted">For UltiNode v0.31.1 (build 249) and newer. Every menu name, key and field label below was checked against the UltiNode source code.</p>
+        <p class="muted">For UltiNode v0.31.3 (build 251) and newer. Every menu name, key and field label below was checked against the UltiNode source code.</p>
       </section>
 
       <section class="section wrap">
@@ -133,7 +133,7 @@
             <h3>Open the theme page</h3>
             <ol>
               <li>On the console, open <strong>System &gt; Settings</strong>.</li>
-              <li>Press <kbd>T</kbd> or <kbd>F6</kbd>. The bottom of the Settings window shows <code>T/F6 Theme:</code> with the current theme’s name.</li>
+              <li>Press <kbd>T</kbd> or <kbd>F6</kbd>. Since v0.31.2, Settings has two pages; press <kbd>F3</kbd> or click the page button to flip. The bottom of page 2 shows <code>T/F6 Theme:</code> with the current theme’s name. <kbd>F6</kbd> works from either page; <kbd>T</kbd> works from either page too, except in the <strong>BBS name</strong> field.</li>
             </ol>
             <div class="callout tip"><strong>Why doesn’t T work?</strong> When the cursor is in the <strong>BBS name</strong> field, <kbd>T</kbd> just types the letter T. Use <kbd>F6</kbd> there, or move to another field first.</div>
             <h3>The six built-in themes and Custom</h3>
@@ -162,7 +162,8 @@
             <p>If you start from one of the six themes and press R, H, P or B, UltiNode first copies that theme into <strong>Custom</strong>, so you begin from the colors you were already looking at.</p>
             <h3>Save it</h3>
             <p>Press <kbd>RETURN</kbd> to save (<code>Caller theme saved (verified)</code>), or <kbd>RUN/STOP</kbd> to go back without changing anything. Callers get the new colors right away; there is nothing to restart.</p>
-            <div class="callout info"><strong>Screen colors are different:</strong> in the same Settings window, <kbd>F7</kbd> (Background) and <kbd>F8</kbd> (Border) change the colors of <em>your</em> console screen, not your callers’. Click <strong>OK</strong> to keep them.</div>
+            <div class="callout info"><strong>Screen colors are different:</strong> in the same Settings window, on page 2, <kbd>F7</kbd> (Background) and <kbd>F8</kbd> (Border) change the colors of <em>your</em> console screen, not your callers’. Click <strong>OK</strong> to keep them.</div>
+            <div class="callout info"><strong>Screensaver (v0.31.2, fixed in v0.31.3):</strong> page 2 of <em>System &gt; Settings</em> starts with <code>Screensaver min</code> (<code>0=off 1-60</code>). It is off by default. Set it to 1–60 minutes, and after that long with no key, mouse movement, click, open menu or caller, the console goes dark and shows a small <code>ULTINODE</code> color band with your board name, which moves every 5 seconds. Any key, mouse movement, click or incoming call brings the wait screen back; the key or click that wakes it does nothing else. Use v0.31.3 or newer: v0.31.2 could ignore console keys and clicks after starting.</div>
           </article>
 
           <!-- 3 -->
