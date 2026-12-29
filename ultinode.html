@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.1, build 249.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.2, build 250.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.1</strong> (build 249).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.2</strong> (build 250).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -92,6 +92,8 @@
             <li>Join and network setup polish: auto-save, approval confirmation, and a pending-join badge</li>
             <li>Maintenance &gt; Boards shows which boards are on UltiNet</li>
             <li>Ultimate Murder Mansion mode: Local, Member, or Hub</li>
+            <li>Wait-screen screensaver: <em>System &gt; Settings</em> has a <strong>Screensaver min</strong> field (0 = off, 1–60 minutes, default off). After that many idle minutes, with no key, mouse movement, click, open menu, or caller, the console goes dark and a small “ULTINODE” colour band with the board name moves to a new place every 5 seconds. Any key, mouse movement, click, console log line, or incoming call restores the wait screen. The waking key or click is dropped so it does not also open a menu. A change takes effect immediately</li>
+            <li><em>System &gt; Settings</em> is two pages. Page 1: Max posts, DEL wait, Idle min, Min/call, Call-in port, BBS name, Mail per box. Page 2: Screensaver min, the four chimes, Screen colors, and the caller theme line. <kbd>F3</kbd> or the page button flips pages. Edits are kept when flipping. OK on either page saves both; Cancel or STOP discards both</li>
           </ul>
         </article>
       </section>
@@ -138,7 +140,7 @@
 
       <section class="section wrap">
         <div class="callout">
-          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.1.
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.2.
         </div>
       </section>
 
