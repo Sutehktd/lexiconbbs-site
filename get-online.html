@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get Your BBS Online — UltiNode Modem, Router &amp; Domain Guide (Step 1)</title>
+    <meta name="description" content="Step 1 of the UltiNode Sysop Series: a plain-English guide to the C64 Ultimate modem settings, locking the local IP, forwarding a port on any home router, getting a free or inexpensive address with DuckDNS, No-IP or your own domain, and testing your BBS from outside your house.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/customize.css">
+    <link rel="stylesheet" href="css/get-online.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+          <a href="banner-maker.html">Banner Maker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">UltiNode Sysop Series · Step 1</p>
+        <h1>Get Your BBS Online</h1>
+        <p class="lede">A friendly, step-by-step guide for a Commodore&nbsp;64 Ultimate owner who has never forwarded a router port or set up a domain. Set up the modem, open one door on your router, give your board an easy address, and take your first call from the internet. About 15 minutes, and you only do it once.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Download PDF Guide</a>
+          <a class="btn" href="#big-picture">See the big picture</a>
+          <a class="btn" href="#test">Test your board</a>
+        </div>
+        <p class="muted">For UltiNode v0.31.1 (build 249) and newer. Every C64 Ultimate setting below comes from the UltiNode Installation Manual. Router and DNS screens differ by brand, so they are described in general terms.</p>
+      </section>
+
+      <section class="section wrap guide-layout">
+        <nav class="card guide-toc toc-from-zero" aria-label="Guide contents">
+          <h2>Jump to a section</h2>
+          <ol>
+            <li><a href="#big-picture">Before You Start: The Big Picture</a></li>
+            <li><a href="#modem">Set Up the Modem &amp; Lock the Local IP</a></li>
+            <li><a href="#router">Forward the Port on Your Router</a></li>
+            <li><a href="#address">Get an Easy Address</a></li>
+            <li><a href="#test">Test from Outside Your House</a></li>
+            <li><a href="#about">About UltiNode</a></li>
+          </ol>
+          <a class="btn primary" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Download PDF Guide</a>
+        </nav>
+
+        <div class="guide-body">
+          <article class="card">
+            <h2>How to use this guide</h2>
+            <p>This is <strong>Step 1</strong> of the Sysop Series. It takes a C64 Ultimate that already runs UltiNode and makes it reachable from anywhere in the world. Work through the sections in order. Each one is short.</p>
+            <ul>
+              <li><strong>C64U Menu</strong> = the Ultimate’s own menu. Open it by pressing the <strong>Multi Function Switch</strong> upward.</li>
+              <li><strong>Console</strong> = UltiNode’s sysop screen on the C64 Ultimate itself. Press <kbd>F1</kbd> to open its menu bar (<strong>UltiNode</strong>, <strong>Board</strong>, <strong>Maint</strong>, <strong>System</strong>). “<em>System &gt; Settings</em>” means: open the <strong>System</strong> menu, then pick <strong>Settings</strong>.</li>
+              <li><strong>Caller</strong> = anyone (including you) who calls in to the board.</li>
+              <li>Text in <code>this style</code> is exactly what you see on the screen or what you type.</li>
+              <li><code>yourbbs.duckdns.org</code>, <code>192.168.1.50</code> and <code>6400</code> are <strong>examples</strong>. Use your own values.</li>
+            </ul>
+            <div class="callout"><strong>Not installed yet?</strong> First install UltiNode with the <a href="downloads.html#manuals">UltiNode Installation Manual</a>. Its Chapter 3 lists the C64 Ultimate settings that must be set <strong>before the first boot</strong>: RAM Expansion Unit <strong>Enabled</strong>, REU Size <strong>16 MB</strong>, Command Interface <strong>Enabled</strong> (required for the network) and Turbo Control <strong>U64 Turbo Registers</strong>.</div>
+          </article>
+
+          <!-- 0 -->
+          <article class="card guide-section" id="big-picture">
+            <h2><span class="num">0</span> Before You Start: The Big Picture in 30 Seconds</h2>
+            <p>When someone calls your BBS from the internet, their call travels through five stops:</p>
+            <div class="flow" role="img" aria-label="Caller's terminal, to the Internet, to your home router, to your C64 Ultimate, to UltiNode BBS">
+              <div class="flow-step"><span class="flow-num">1</span><b>Caller’s Terminal</b><span>dials <code>yourbbs.<wbr>duckdns.org<wbr>:6400</code></span></div>
+              <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+              <div class="flow-step"><span class="flow-num">2</span><b>Internet</b><span>finds your home by its name</span></div>
+              <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+              <div class="flow-step"><span class="flow-num">3</span><b>Your Home Router</b><span>Port Forward <code>TCP 6400</code></span></div>
+              <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+              <div class="flow-step"><span class="flow-num">4</span><b>Your C64 Ultimate</b><span>Local IP <code>192.168.1.50</code><br>Listening Port <code>6400</code></span></div>
+              <div class="flow-arrow" aria-hidden="true">&#8594;</div>
+              <div class="flow-step flow-end"><span class="flow-num">5</span><b>UltiNode BBS</b><span>answers the call</span></div>
+            </div>
+            <p>Your job is to make each stop pass the call along to the next one. Sections 1 to 4 do exactly that, in order.</p>
+            <div class="callout tip"><strong>Good news: you only do this once.</strong> It takes about <strong>15 minutes</strong>. After that the board just stays online, even after a power outage.</div>
+            <h3>Words you will see</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Word</th><th>What it means, in plain English</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Router</strong></td><td>The box that connects your home to the internet (often from your internet provider, or your own Wi-Fi system).</td></tr>
+                  <tr><td><strong>IP address</strong></td><td>A device’s number on a network, like a street address. It looks like <code>192.168.1.50</code>.</td></tr>
+                  <tr><td><strong>Local IP</strong></td><td>The address your router gives each device <strong>inside</strong> your home, for example <code>192.168.1.50</code>. It only works inside your house.</td></tr>
+                  <tr><td><strong>Public IP</strong></td><td>The one address the <strong>internet</strong> sees for your whole home, for example <code>73.142.88.19</code>. Your internet provider (ISP) gives it to you.</td></tr>
+                  <tr><td><strong>Port</strong></td><td>A numbered door on a device. Your BBS waits behind one door, for example <code>6400</code>.</td></tr>
+                  <tr><td><strong>Port forwarding</strong></td><td>A rule on your router: “when a call comes in from the internet on door 6400, send it to the C64 Ultimate.”</td></tr>
+                  <tr><td><strong>DNS</strong></td><td>The internet’s phone book. It turns a name like <code>yourbbs.duckdns.org</code> into an IP address.</td></tr>
+                  <tr><td><strong>Hostname / domain</strong></td><td>An easy name for your home’s public IP, like <code>yourbbs.duckdns.org</code> or <code>yourbbs.com</code>.</td></tr>
+                  <tr><td><strong>Dynamic DNS</strong></td><td>A service that keeps your hostname pointing at your home, even when your public IP changes.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 1 -->
+          <article class="card guide-section" id="modem">
+            <h2><span class="num">1</span> Set Up the Modem Inside Your C64 Ultimate (and Lock Its Local IP)</h2>
+            <p>Callers reach UltiNode through the Ultimate’s built-in <strong>modem emulation</strong>. You turn it on once in the C64U Menu.</p>
+            <h3>Change the modem settings</h3>
+            <ol class="steps">
+              <li>Open the <strong>C64U Menu</strong>: press the <strong>Multi Function Switch</strong> upward.</li>
+              <li>Go to the configuration pages and find the modem page. The UltiNode docs call it <strong>Modem settings</strong>; the C64U guide calls it <strong>Modems</strong>.</li>
+              <li>Change each value to match the table below.</li>
+              <li>Leave the menu. When it asks to save the settings to flash, press <kbd>Y</kbd>.</li>
+            </ol>
+            <div class="callout info"><strong>Can’t find a page?</strong> Menu <em>page</em> names differ between firmware versions (firmware 1.2.0 regrouped the settings into sections such as <em>System Setup</em>, <em>Peripherals</em> and <em>Network</em>). Look for the <strong>setting names</strong> below; they are what matter.</div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Hardware Mode</strong> / modem interface</td><td><strong>SwiftLink</strong> (ACIA / SwiftLink)</td><td>The modem type UltiNode talks to.</td></tr>
+                  <tr><td><strong>ACIA (6551) Mapping</strong></td><td><strong>DE00/IRQ</strong> (or DE00/NMI)</td><td>Both work. The firmware default is off.</td></tr>
+                  <tr><td><strong>Automatic Rx Pushback</strong></td><td><strong>Enabled</strong></td><td>The default, Disabled, can lose callers’ keystrokes.</td></tr>
+                  <tr><td><strong>RTS Handshake (Rx)</strong></td><td><strong>Enabled</strong></td><td>The safer setting for fast incoming data.</td></tr>
+                  <tr><td><strong>Listening Port</strong></td><td><strong>your port</strong>, e.g. <code>6400</code></td><td>The door the Ultimate listens on inside your home. The firmware default is <code>3000</code>. <strong>Write this number down.</strong></td></tr>
+                  <tr><td><strong>Do RING sequence</strong> (incoming)</td><td><strong>Enabled</strong></td><td>UltiNode answers each RING with <code>ATA</code>.</td></tr>
+                  <tr><td><strong>Drop connection on DTR low</strong></td><td><strong>Enabled</strong></td><td><strong>Critical:</strong> this is how UltiNode hangs up.</td></tr>
+                  <tr><td><strong>DCD Behavior</strong></td><td><strong>Active when connected</strong></td><td>Lets UltiNode notice a caller hanging up.</td></tr>
+                  <tr><td><strong>DSR Behavior</strong></td><td><strong>Active when connected</strong> (preferred)</td><td></td></tr>
+                  <tr><td><strong>CTS</strong></td><td><strong>Active (Low)</strong></td><td>As in the tested setup.</td></tr>
+                  <tr><td><strong>Modem Connect Text</strong></td><td>optional</td><td>The Ultimate’s own welcome (<code>/flash/welcome.txt</code>). Blank it to hide it; UltiNode does not need it.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn"><strong>“Drop connection on DTR low” = Enabled. Do not skip this.</strong> It is how UltiNode hangs up. If it is disabled, the caller stays connected after logoff, may see <code>ATZ</code> / <code>ATE0V1S0=1</code> printed on the screen, and the next caller can be refused as busy.</div>
+            <p>The Ultimate also needs a <strong>network</strong>: Ethernet (or Wi-Fi) with an IP address (from your router automatically, called DHCP, or typed in by hand, called static) <strong>and a DNS server</strong>.</p>
+
+            <h3>Match the port in UltiNode</h3>
+            <p>UltiNode has its own <strong>Call-in port</strong> setting (default <code>6400</code>). It is <strong>display only</strong>: it opens nothing and changes nothing on the network. It is simply the number UltiNode shows as “the port callers dial”. The real door is the Ultimate’s <strong>Listening Port</strong> from the table above.</p>
+            <p>Set the Call-in port to the port your callers should dial. If your router forwards a different outside port (see <a href="#router">section 2</a>), use the <strong>outside</strong> port. Two ways to set it:</p>
+            <ul>
+              <li><strong>F1 &gt; System &gt; Settings</strong>, field <code>Call-in port</code>. Finish on <strong>[ OK ]</strong>; the log says <code>Settings saved to CONFIG (verified)</code>.</li>
+              <li><strong>Maint &gt; 9 Quick Setup</strong>, step <code>1  Board Name &amp; Port</code>. Press <kbd>P</kbd> for the port and <kbd>RETURN</kbd> to save (<code>Name and port saved.</code>).</li>
+            </ul>
+            <p>The port must be a number from 1 to 65535.</p>
+
+            <h3>Find the Ultimate’s local IP</h3>
+            <p>You need the Ultimate’s local IP address for the next steps. You can see it in two places:</p>
+            <ul>
+              <li>the <strong>C64U Disk File Browser</strong>, and</li>
+              <li>UltiNode’s <strong>boot screen</strong>, on the <code>IP:</code> line.</li>
+            </ul>
+            <p>Write it down, for example <code>192.168.1.50</code>.</p>
+            <div class="callout tip"><strong>Seeing <code>0.0.0.0</code>?</strong> The network was not ready yet. While no caller is on, UltiNode quietly checks again every few seconds and updates the screen as soon as a real address arrives. If it stays at <code>0.0.0.0</code>, check the network cable or Wi-Fi.</div>
+
+            <h3>Lock the local IP (so it never moves)</h3>
+            <p><strong>Why:</strong> your router hands out local addresses like a coat check hands out tickets. After a power outage or a router restart, the Ultimate could get a <strong>different</strong> local address. Your port forward (<a href="#router">section 2</a>) would then point at the wrong device, or at nothing, and callers could not get in. Locking the address stops that.</p>
+            <p><strong>How (the easy way: a DHCP reservation on the router):</strong></p>
+            <ol>
+              <li>Log in to your router (<a href="#router">section 2</a> shows how).</li>
+              <li>Open the router’s list of connected devices. Find the one whose IP matches the Ultimate’s local IP (for example <code>192.168.1.50</code>). Next to it is its <strong>MAC address</strong>, the hardware address of the Ultimate’s network port. It looks like <code>00:1A:2B:3C:4D:5E</code>.</li>
+              <li>Find the router’s <strong>DHCP Reservation</strong> or <strong>Address Reservation</strong> screen. Other brands call it <strong>Reserved IP</strong>, <strong>Static Lease</strong> or <strong>Fixed IP</strong>; the name varies by brand.</li>
+              <li>Reserve the Ultimate’s <strong>current</strong> local IP for that MAC address, and save.</li>
+            </ol>
+            <p>Because you reserved the address it already has, nothing else changes. From now on the Ultimate gets the same local IP every time.</p>
+            <div class="callout info"><strong>Prefer a static IP?</strong> Setting a fixed (static) IP on the Ultimate itself also works, if you know how. Pick an address outside the range your router hands out, and remember to fill in the <strong>DNS server</strong> too.</div>
+
+            <h3>Optional: a quick test inside your home</h3>
+            <p>Before you touch the router, check that the board answers inside your home:</p>
+            <ol class="steps">
+              <li>On the console, check the log shows <code>Waiting for call (modem emulation)</code>.</li>
+              <li>On a computer on the <strong>same home network</strong>, open a terminal (for example <strong>MuffinTerm</strong> or <a href="ultilink.html">UltiLink</a>) and call the Ultimate’s local IP and its <strong>Listening Port</strong>, for example <code>192.168.1.50</code> port <code>6400</code>. With a plain telnet client: <code>telnet 192.168.1.50 6400</code>.</li>
+              <li>You should see <code>PRESS DEL / BACKSPACE TO CONTINUE</code>. Press <kbd>DEL</kbd> (C64 terminal) or <kbd>BACKSPACE</kbd> (plain telnet).</li>
+            </ol>
+            <p>If that works, the C64 Ultimate side is done.</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="card guide-section" id="router">
+            <h2><span class="num">2</span> Forward the Port on Your Home Router</h2>
+            <p>Right now your router blocks calls from the internet. That is good: it protects your home. You will open <strong>one</strong> door, just for the BBS.</p>
+            <h3>Log in to your router</h3>
+            <p>These steps work for almost any home router or Wi-Fi system: Eero, Netgear, Asus, TP-Link, Xfinity, Verizon Fios and others.</p>
+            <ol class="steps">
+              <li><strong>Open the router’s app or web admin page.</strong> Many Wi-Fi systems (Eero, for example) use a phone app. Others use a web page; its address and login are often <strong>printed on a label on the router</strong>, for example <code>192.168.1.1</code>.</li>
+              <li><strong>Find Port Forwarding.</strong> It is sometimes under <strong>Advanced</strong>, <strong>NAT</strong> or <strong>Gaming</strong>. Some routers call it <em>Port Mapping</em> or <em>Virtual Server</em>.</li>
+              <li><strong>Add one rule</strong> with the values below, then <strong>save</strong> or <strong>apply</strong> it.</li>
+            </ol>
+            <h3>The one rule you add</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Field (names vary)</th><th>What to enter</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Name / Description</strong></td><td>anything you like</td><td><code>UltiNode BBS</code></td></tr>
+                  <tr><td><strong>Protocol</strong></td><td><strong>TCP</strong> only (no UDP needed)</td><td><code>TCP</code></td></tr>
+                  <tr><td><strong>External / Public Port</strong></td><td>the port <strong>callers type</strong></td><td><code>6400</code></td></tr>
+                  <tr><td><strong>Internal / Local IP</strong></td><td>the Ultimate’s <strong>reserved local IP</strong> (section 1)</td><td><code>192.168.1.50</code></td></tr>
+                  <tr><td><strong>Internal / Local Port</strong></td><td>the Ultimate’s <strong>Listening Port</strong> (section 1)</td><td><code>6400</code> (or <code>3000</code>, if you kept the firmware default)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>If the router asks for a port <strong>range</strong>, type the same number in both boxes (for example <code>6400</code> to <code>6400</code>).</p>
+            <h3>The two ports do not have to match</h3>
+            <p>The outside port (what callers type) and the inside port (the Ultimate’s Listening Port) can be different numbers. The router translates between them. This makes a second BBS easy: each board gets its own outside port.</p>
+            <div class="callout info"><strong>A real example:</strong> UltiLexicon, the flagship UltiNode board, runs next to the original Lexicon BBS this way: callers dial outside port <code>6444</code>, and the router sends that to inside port <code>3000</code> on the C64 Ultimate. The original board keeps <code>6400</code>. <strong>Remember:</strong> set UltiNode’s <strong>Call-in port</strong> to the <strong>outside</strong> port (here <code>6444</code>), because that is the number your callers dial.</div>
+            <div class="callout warn">
+              <p><strong>Watch out for CGNAT (shared internet addresses).</strong> Some internet providers share <strong>one public address among many customers</strong>. This is common on 5G home internet (such as T-Mobile Home Internet) and Starlink. With a shared address, a normal port forward cannot reach your house, no matter how you set it up.</p>
+              <p><strong>How to tell:</strong> look at the <strong>WAN</strong> or <strong>Internet</strong> IP on your router’s status page. If it starts with any number from <code>100.64.</code> through <code>100.127.</code>, or it does <strong>not</strong> match the address shown at <a href="https://whatismyipaddress.com/" target="_blank" rel="noopener noreferrer">whatismyipaddress.com</a>, you are probably behind CGNAT.</p>
+              <p><strong>What to do:</strong> ask your provider for a <strong>public IP address</strong> (some offer it, sometimes for a fee), or use a tunnel or VPN service that gives you a public port and passes calls through to your BBS.</p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="card guide-section" id="address">
+            <h2><span class="num">3</span> Get an Easy Address (Free &amp; Inexpensive Ways)</h2>
+            <p><strong>Why:</strong> your home’s public IP can change whenever your provider refreshes it. And nobody wants to type <code>73.142.88.19:6400</code>. A <strong>hostname</strong> is a name that always points to your <strong>current</strong> public IP, like <code>yourbbs.duckdns.org</code>.</p>
+            <h3>Free ($0 a year)</h3>
+            <div class="option-grid">
+              <div class="card">
+                <span class="badge mint">Option A · Recommended Free</span>
+                <h3>DuckDNS <code>yourbbs.duckdns.org</code></h3>
+                <ul>
+                  <li>Free, with <strong>no</strong> 30-day confirmation emails.</li>
+                  <li>Quick sign-in with an account you already have.</li>
+                  <li>Pick a name, and DuckDNS fills in your current public IP.</li>
+                  <li>Keep it updated with a small updater on a Mac, Windows PC, Linux or Raspberry Pi, or with your router’s Dynamic DNS feature if it accepts a custom update URL.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <span class="badge cyan">Option B · Built into most routers</span>
+                <h3>No-IP Free <code>yourbbs.ddns.net</code></h3>
+                <ul>
+                  <li>Free, and listed in almost every home router’s <strong>Dynamic DNS</strong> dropdown.</li>
+                  <li>Sign up at noip.com and create a hostname.</li>
+                  <li><strong>Catch:</strong> No-IP emails you about <strong>every 30 days</strong>. Click the confirmation link in that email, or the free hostname stops working.</li>
+                </ul>
+              </div>
+            </div>
+            <h3>Keep the address updated automatically</h3>
+            <p>When your public IP changes, the hostname has to learn the new one. Something in your home must tell it.</p>
+            <ol class="steps">
+              <li><strong>Check your router first.</strong> Look for a <strong>Dynamic DNS</strong> or <strong>DDNS</strong> page. Many routers update No-IP (and some DuckDNS) by themselves, with <strong>no computer needed</strong>. Choose the provider, type your account details and hostname, and save.</li>
+              <li><strong>Otherwise, run the provider’s free updater</strong> on a computer that stays on: a Mac, PC, NAS or Raspberry Pi. It checks your public IP every few minutes and updates the hostname for you.</li>
+            </ol>
+            <h3>Inexpensive (about $10–$12 a year): your own .com</h3>
+            <p>Want a name like <code>yourbbs.com</code>? Register a domain for <strong>about $10–$12 a year</strong> at a registrar such as <strong>Cloudflare Registrar</strong>, <strong>Porkbun</strong>, <strong>Namecheap</strong> or <strong>No-IP</strong>. Then point it at your BBS with a <strong>DNS record</strong> in the domain’s settings:</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>You want callers to type</th><th>Add this record</th><th>Points to</th></tr></thead>
+                <tbody>
+                  <tr><td><code>yourbbs.com</code> (the root, written <code>@</code>)</td><td><strong>A</strong> record, name <code>@</code></td><td>your home’s <strong>public IP</strong>, e.g. <code>73.142.88.19</code></td></tr>
+                  <tr><td><code>bbs.yourdomain.com</code> (a subdomain)</td><td><strong>CNAME</strong> record, name <code>bbs</code></td><td>your dynamic name, e.g. <code>yourbbs.duckdns.org</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout tip"><strong>The easy choice: a CNAME to your dynamic name.</strong> A plain <strong>A record does not update itself</strong> when your public IP changes; you would have to fix it by hand. A <strong>CNAME</strong> to your DuckDNS or No-IP hostname follows your home IP automatically. (Or use a DNS provider that has its own dynamic DNS updater.) New records can take a few minutes, sometimes a few hours, to work everywhere.</div>
+            <h3>Callers always add the port</h3>
+            <p>Your address is the name <strong>plus the port</strong>, for example <code>yourbbs.com:6400</code> or <code>yourbbs.duckdns.org:6400</code>. The only exception is port <code>23</code>, the standard telnet port, which terminals use when no port is given. Some terminals have separate <strong>Host</strong> and <strong>Port</strong> boxes; put the name in one and the number in the other.</p>
+          </article>
+
+          <!-- 4 -->
+          <article class="card guide-section" id="test">
+            <h2><span class="num">4</span> Test Your BBS from Outside Your House</h2>
+            <h3>Why a test at home can fool you</h3>
+            <p>Many home routers <strong>cannot connect to your own public address from inside the house</strong>. This is called <strong>NAT loopback</strong> (or <em>hairpinning</em>) and many routers do not support it. So if a call to <code>yourbbs.duckdns.org:6400</code> <strong>times out on your home Wi-Fi</strong>, that does <strong>not</strong> mean anything is broken. Test from outside instead.</p>
+            <h3>Two real tests</h3>
+            <ol class="steps">
+              <li><strong>Use your phone’s cellular data.</strong> Turn <strong>Wi-Fi OFF</strong> on your phone, so it uses the mobile network (that is “outside your house”). Open <a href="ultilink.html">UltiLink</a> or <strong>MuffinTerm</strong> and call <code>yourbbs.duckdns.org:6400</code> (your own address). You should see <code>PRESS DEL / BACKSPACE TO CONTINUE</code>.</li>
+              <li><strong>Use a port checker.</strong> With UltiNode booted and <strong>waiting for a call</strong>, open <a href="https://canyouseeme.org/" target="_blank" rel="noopener noreferrer">canyouseeme.org</a> in a browser at home. Type <code>6400</code> (your outside port) and click <strong>Check Port</strong>. <strong>Success</strong> means the world can reach your BBS.</li>
+            </ol>
+            <div class="callout tip"><strong>It works!</strong> Share your address with your callers. You can also submit your board for the <a href="boards.html">UltiNode boards directory</a>.</div>
+            <h3>Troubleshooting</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Connection refused</strong></td><td>The call reached a device, but nothing is listening there: wrong internal port or wrong internal IP.</td><td>Check the Ultimate’s <strong>Listening Port</strong>, that UltiNode is running and the console shows <code>Waiting for call (modem emulation)</code>, and the router rule’s <strong>internal IP</strong>.</td></tr>
+                  <tr><td><strong>Timed out</strong> (nothing happens)</td><td>Port forward missing or wrong, CGNAT, the provider blocks the port, or you are testing from inside your home Wi-Fi (loopback).</td><td>Re-check the rule in <a href="#router">section 2</a> (TCP, correct ports and IP). Check for CGNAT. Test with cellular data. Try a different outside port.</td></tr>
+                  <tr><td><strong>Connected, then dropped</strong></td><td>Modem settings, or the caller hung up.</td><td>Check the modem settings in <a href="#modem">section 1</a>, especially <strong>Drop connection on DTR low</strong> = Enabled and <strong>DCD Behavior</strong> = Active when connected.</td></tr>
+                  <tr><td>Caller sees <code>Modem Software is currently not running...</code></td><td>UltiNode is not running, the listener was stopped, or the ACIA is not mapped.</td><td>Start UltiNode; check <strong>ACIA (6551) Mapping</strong> = DE00; do not use <strong>Board &gt; Stop listener</strong>.</td></tr>
+                  <tr><td>Works on the <strong>local IP</strong>, but not on the hostname or public address</td><td>A router, port forward, CGNAT or DNS problem.</td><td>Check the port forward and CGNAT (<a href="#router">section 2</a>). Check that your hostname points to your <strong>current</strong> public IP (compare it with whatismyipaddress.com).</td></tr>
+                  <tr><td>Worked before, <strong>stopped after a power outage</strong></td><td>The Ultimate’s local IP changed, so the port forward points at the wrong place.</td><td>Add the <strong>DHCP reservation</strong> from <a href="#modem">section 1</a> and update the rule’s internal IP.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Your setup card</h3>
+            <p>Fill this in and keep it next to your C64 Ultimate.</p>
+            <ul class="setup-card">
+              <li>Ultimate’s local IP (reserved): ______________</li>
+              <li>Ultimate’s Listening Port: ______________</li>
+              <li>Router: TCP outside port ______ to inside port ______</li>
+              <li>UltiNode Call-in port (= the outside port): ______</li>
+              <li>Hostname / domain: ______________</li>
+              <li>Tested from cellular data or canyouseeme.org</li>
+            </ul>
+            <div class="callout tip"><strong>Next: Step 2: Make Your Board Yours.</strong> Your board is online. Now give it a name, colors, PETSCII welcome art, welcome mail, and email notices.</div>
+            <div class="btn-row">
+              <a class="btn primary" href="customize.html">Step 2: Make Your Board Yours</a>
+            </div>
+          </article>
+
+          <!-- about -->
+          <article class="card origin guide-section" id="about">
+            <h2><span class="num">5</span> About UltiNode</h2>
+            <p>UltiNode is a bulletin board system for the <strong>Commodore 64 Ultimate</strong>, written in <strong>100% 6502 assembly language</strong>. It is original code, inspired by <strong>Image BBS 3.0</strong>, with credit and thanks to the Image BBS authors and community.</p>
+            <p>UltiNode is developed with the help of an <strong>AI assistant</strong>. Sutehk designs the features, makes every decision, and tests every build on real hardware.</p>
+            <div class="btn-row">
+              <a class="btn primary" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Download PDF Guide</a>
+              <a class="btn" href="ultinode.html">About UltiNode</a>
+              <a class="btn" href="downloads.html#manuals">All manuals</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <div class="callout">
+          <strong>Follow updates:</strong> New builds, previews, and updates for UltiNode and UltiLink are posted in the <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a>.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com · <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a></p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+  </body>
+</html>
