@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.3, build 251.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.4, build 252.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.3</strong> (build 251).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.4</strong> (build 252).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -94,6 +94,7 @@
             <li>Ultimate Murder Mansion mode: Local, Member, or Hub</li>
             <li>Wait-screen screensaver (v0.31.2, fixed in v0.31.3): after a sysop-set idle time with no caller, the console goes dark and shows a small ULTINODE colour band with the board name, moving every 5 seconds. A key, the mouse, or an incoming call brings the wait screen back. Set it in <em>System &gt; Settings</em>, page 2 (<code>Screensaver min</code>, 0 = off)</li>
             <li>System &gt; Settings is now two pages: press <code>F3</code> or click the page button to flip; OK saves both pages</li>
+            <li>File download fix (v0.31.4): downloads could be refused with “That file failed its check” after a restart or upgrade. The checksum tables are now rebuilt for every file.</li>
           </ul>
         </article>
       </section>
@@ -140,7 +141,7 @@
 
       <section class="section wrap">
         <div class="callout">
-          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.3.
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.4.
         </div>
       </section>
 
