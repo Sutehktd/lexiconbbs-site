@@ -407,6 +407,10 @@ a:hover {
   margin: 10px 0 0;
 }
 
+.steps li .step-shot {
+  margin-top: 10px;
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
