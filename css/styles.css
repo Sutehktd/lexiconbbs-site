@@ -385,11 +385,16 @@ a:hover {
 }
 
 .step-shot img {
-  width: 100%;
-  max-height: 280px;
-  object-fit: contain;
+  width: min(100%, 384px);
+  height: auto;
+  margin: 0 auto;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
   background: #000;
+}
+
+.step-shot.compact img {
+  width: min(100%, 384px);
 }
 
 .step-shot figcaption {

@@ -70,8 +70,6 @@
             <li>Keep the original file name.</li>
             <li>Plug the stick into USB&nbsp;0, the rear port next to the Ethernet jack.</li>
           </ol>
-          <!-- screenshot-slot: assets/screenshots/setup/step3-usb-stick.png
-               Add a real photo of the USB stick in USB 0 when available. -->
         </article>
       </section>
 
@@ -87,10 +85,6 @@
             <li>Set <strong>Drop connection on DTR low</strong> to Enabled. UltiNode needs this to hang up.</li>
             <li>Leave the menu and press <kbd>Y</kbd> to save.</li>
           </ol>
-          <!-- screenshot-slot: assets/screenshots/setup/step3-c64u-settings.png
-               Add a real capture of the C64 Ultimate settings when available. -->
-          <!-- screenshot-slot: assets/screenshots/setup/step3-modem-settings.png
-               Add a real capture of the modem settings when available. -->
           <p class="companion">The full modem list is on <a href="get-online.html#modem">Get Your BBS Online</a>.</p>
         </article>
       </section>
@@ -102,18 +96,20 @@
             <li>In the Disk File Browser, open the USB&nbsp;0 stick and enter the <code>.d81</code> file.</li>
             <li>Run the first file, <code>ultinode</code>.</li>
             <li>Check that the boot screen says <code>REU found: 16 MB</code>.</li>
-            <li>Type a sysop handle and password. Write the password down.</li>
-            <li>Press <kbd>I</kbd> to install. Then press a key to start the board.</li>
+            <li>The installer offers to install UltiNode to the USB stick. Press <kbd>I</kbd>.</li>
+            <li>On first run, create the sysop account. Type a handle and password, then <kbd>RETURN</kbd>. Write the password down.</li>
           </ol>
-          <!-- screenshot-slot: assets/screenshots/setup/step3-first-boot.png
-               Add a real capture of the first boot screen when available. -->
-          <!-- screenshot-slot: assets/screenshots/setup/step3-sysop-account.png
-               Add a real capture of the sysop account setup when available. -->
-          <!-- screenshot-slot: assets/screenshots/setup/step3-installer.png
-               Add a real capture of the installer screen when available. -->
+          <figure class="step-shot">
+            <img src="assets/screenshots/setup/01-usb-installer.png" alt="UltiNode installer offering to install to /USB0/ULTINODE">
+            <figcaption>The installer offers to install UltiNode to the USB stick. Press I. S runs from the disk this time only. Q quits.</figcaption>
+          </figure>
+          <figure class="step-shot">
+            <img src="assets/screenshots/setup/02-first-run-sysop-account.png" alt="UltiNode first-run sysop account setup asking for a sysop handle">
+            <figcaption>On first run, UltiNode asks you to create the sysop account. This capture shows drive 8. On a C64 Ultimate it shows USB.</figcaption>
+          </figure>
           <figure class="step-shot">
             <img src="assets/screenshots/ultinode-sysop-console.png" alt="UltiNode sysop console">
-            <figcaption>When the board is running, you see the sysop console. Your version number will match the release you installed.</figcaption>
+            <figcaption>When the board is running, you work from the sysop console. Your version number will match the release you installed.</figcaption>
           </figure>
           <p>Next time, run <code>/USB0/ULTINODE/ultinode.prg</code>. If asked which data to use, choose <strong>1 Live data</strong>.</p>
         </article>
@@ -126,14 +122,12 @@
             <li>On another computer on the same home network, open a telnet program such as UltiLink.</li>
             <li>Call the Ultimate’s local IP and Listening Port.</li>
             <li>Press <kbd>DEL</kbd> or <kbd>BACKSPACE</kbd> when asked.</li>
-            <li>Log in with your sysop handle and password.</li>
+            <li>Choose <code>L</code> to log in with your sysop handle and password.</li>
           </ol>
           <figure class="step-shot">
-            <img src="assets/screenshots/ultinode-login.png" alt="UltiNode sample login screen">
-            <figcaption>A working call reaches a login screen like this one.</figcaption>
+            <img src="assets/screenshots/setup/07-caller-login-choices.png" alt="UltiNode caller choices: login, new user sign-up, or log off">
+            <figcaption>A working call reaches this screen. A caller can log in, sign up as a new user, or log off.</figcaption>
           </figure>
-          <!-- screenshot-slot: assets/screenshots/setup/step3-test-call.png
-               Add a real capture of a first test call when available. -->
           <p>Do not use this site’s browser terminal for the test. It needs a separate bridge and does not connect on its own.</p>
           <p>If Step&nbsp;1 is not finished yet, go back and complete the router and hostname work, then test from outside your house.</p>
           <div class="btn-row">
