@@ -6,7 +6,9 @@ GitHub Pages serves this repository from `main`. There is no build step.
 
 ## Pages
 
-- `index.html` — home, origin story, quick connect
+- `index.html` — home, first-time sysop start, origin story, quick connect
+- `get-started.html` — numbered path for a first-time sysop: IP address and hostname, download, install, customize
+- `install.html` — web install guide for UltiNode, based on the Installation Manual
 - `ultinode.html` — UltiNode features, requirements, install
 - `ultilink.html` — C64, macOS, and iOS UltiLink
 - `boards.html` — directory loaded from `data/boards.json`

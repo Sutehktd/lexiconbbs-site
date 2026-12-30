@@ -36,14 +36,20 @@
     </header>
 
     <main id="main">
-      <section class="hero wrap">
+      <section class="start-here wrap" id="start-here" aria-labelledby="start-here-title">
+        <article class="card start-here-card">
+          <p class="kicker">Start here</p>
+          <h2 id="start-here-title">Never run a BBS before?</h2>
+          <p>A <strong>sysop</strong> is the person who runs a bulletin board. Click the button. First you get an IP address and a hostname. Then you download and install UltiNode.</p>
+          <a class="btn start-cta" href="get-started.html">Start here: run your own BBS</a>
+        </article>
+      </section>
+
+      <section class="hero wrap hero-home">
         <p class="kicker">Commodore 64 Ultimate · PETSCII · Telnet</p>
         <h1>Lexicon BBS, UltiNode, and UltiLink</h1>
         <p class="lede">Call a living Commodore board, run a 6502 BBS on real Ultimate hardware, or dial in with a terminal built for PETSCII, ANSI, and classic file transfers.</p>
-        <div class="btn-row" style="margin-top:18px">
-          <a class="btn primary" href="terminal.html?board=ultilexicon">Open Browser Terminal</a>
-          <a class="btn" href="downloads.html">Get the software</a>
-        </div>
+        <p class="hero-aside">Just visiting? <a href="#quick-connect">See the board addresses</a> · <a href="downloads.html">Get the software</a></p>
       </section>
 
       <section class="section wrap">
@@ -55,7 +61,7 @@
         </article>
       </section>
 
-      <section class="section wrap">
+      <section class="section wrap" id="quick-connect">
         <div class="section-head">
           <h2>Quick connect</h2>
           <p class="muted">Copy an address, launch telnet, or use the browser terminal.</p>
@@ -100,7 +106,7 @@
             <h3>UltiNode</h3>
             <p>A 100% 6502 assembly BBS for the Commodore 64 Ultimate. Reimagines Image BBS 3.0 with message boards, mail, doors, file transfers, and a mouse-driven sysop console. v0.31.1 adds caller color themes, a built-in PETSCII banner generator, Welcome Mail and a Message of the Day, first-run Quick Setup, a console IP fix, and UltiLink sound effects in the door games. v0.31.3 adds a screensaver for the idle wait screen and splits System &gt; Settings into two pages. v0.31.4 fixes file downloads that could be refused with “That file failed its check” after a restart or upgrade.</p>
             <p><a href="ultinode.html">UltiNode details</a></p>
-            <p class="muted">New sysop? <a href="get-online.html">Step 1: Get Your BBS Online</a></p>
+            <p class="muted">New sysop? <a href="get-started.html">Start here: run your own BBS</a></p>
           </article>
           <article class="card">
             <span class="badge cyan">C64 · macOS · iOS soon</span>

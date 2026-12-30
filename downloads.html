@@ -36,10 +36,28 @@
     </header>
 
     <main id="main">
+      <nav class="path-nav wrap" aria-label="Getting started steps">
+        <div class="card path-nav-card">
+          <p class="path-nav-label">Getting started · Step 2 of 4</p>
+          <ol>
+            <li><a href="get-online.html">1. IP address &amp; hostname</a></li>
+            <li><a href="downloads.html#ultinode" aria-current="page">2. Download</a></li>
+            <li><a href="install.html">3. Install</a></li>
+            <li><a href="customize.html">4. Make it yours</a></li>
+          </ol>
+          <div class="btn-row">
+            <a class="btn" href="get-online.html">Previous: IP address &amp; hostname</a>
+            <a class="btn" href="get-started.html">All steps</a>
+            <a class="btn primary" href="install.html">Next: Install UltiNode</a>
+          </div>
+        </div>
+      </nav>
+
       <section class="page-hero wrap">
         <p class="kicker">GitHub Releases</p>
         <h1>Downloads</h1>
         <p class="lede">This page fetches the latest GitHub Releases and matches tags by product prefix: <code>ultinode-*</code>, <code>ultilink-c64-*</code>, and <code>ultilink-mac-*</code>. If the API is unavailable, baked-in fallback data is shown. Manuals and user guides are listed on each product card and in <a href="#manuals">Manuals &amp; Documentation</a> below.</p>
+        <p>New sysop? 1. Download the UltiNode <code>.d81</code> disk from the card below. 2. Keep the original file name. 3. Open <a href="install.html">Install UltiNode</a>. PDF manuals are optional.</p>
         <p class="status-line" id="download-status">Checking GitHub Releases…</p>
       </section>
 

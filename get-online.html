@@ -38,14 +38,31 @@
     </header>
 
     <main id="main">
+      <nav class="path-nav wrap" aria-label="Getting started steps">
+        <div class="card path-nav-card">
+          <p class="path-nav-label">Getting started · Step 1 of 4</p>
+          <ol>
+            <li><a href="get-online.html" aria-current="page">1. IP address &amp; hostname</a></li>
+            <li><a href="downloads.html#ultinode">2. Download</a></li>
+            <li><a href="install.html">3. Install</a></li>
+            <li><a href="customize.html">4. Make it yours</a></li>
+          </ol>
+          <div class="btn-row">
+            <a class="btn" href="get-started.html">All steps</a>
+            <a class="btn primary" href="downloads.html#ultinode">Next: Download UltiNode</a>
+          </div>
+        </div>
+      </nav>
+
       <section class="page-hero wrap">
         <p class="kicker">UltiNode Sysop Series · Step 1</p>
         <h1>Get Your BBS Online</h1>
         <p class="lede">A friendly, step-by-step guide for a Commodore&nbsp;64 Ultimate owner who has never forwarded a router port or set up a domain. Set up the modem, open one door on your router, give your board an easy address, and take your first call from the internet. About 15 minutes, and you only do it once.</p>
+        <p>This is the first getting-started step: an <strong>IP address</strong> so the internet can find your home, a <strong>router</strong> door for callers, and a <strong>hostname</strong> or domain, the easy name people type, like a website address. You can read this page in the browser. The PDF is optional.</p>
         <div class="btn-row">
-          <a class="btn primary" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Download PDF Guide</a>
-          <a class="btn" href="#big-picture">See the big picture</a>
+          <a class="btn primary" href="#big-picture">See the big picture</a>
           <a class="btn" href="#test">Test your board</a>
+          <a class="btn" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Optional PDF guide</a>
         </div>
         <p class="muted">For UltiNode v0.31.1 (build 249) and newer. Every C64 Ultimate setting below comes from the UltiNode Installation Manual. Router and DNS screens differ by brand, so they are described in general terms.</p>
       </section>
@@ -61,7 +78,7 @@
             <li><a href="#test">Test from Outside Your House</a></li>
             <li><a href="#about">About UltiNode</a></li>
           </ol>
-          <a class="btn primary" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Download PDF Guide</a>
+          <a class="btn" href="downloads/UltiNode-Get-Online-Guide.pdf" download>Optional PDF guide</a>
         </nav>
 
         <div class="guide-body">
@@ -75,7 +92,7 @@
               <li>Text in <code>this style</code> is exactly what you see on the screen or what you type.</li>
               <li><code>yourbbs.duckdns.org</code>, <code>192.168.1.50</code> and <code>6400</code> are <strong>examples</strong>. Use your own values.</li>
             </ul>
-            <div class="callout"><strong>Not installed yet?</strong> First install UltiNode with the <a href="downloads.html#manuals">UltiNode Installation Manual</a>. Its Chapter 3 lists the C64 Ultimate settings that must be set <strong>before the first boot</strong>: RAM Expansion Unit <strong>Enabled</strong>, REU Size <strong>16 MB</strong>, Command Interface <strong>Enabled</strong> (required for the network) and Turbo Control <strong>U64 Turbo Registers</strong>.</div>
+            <div class="callout"><strong>Not installed yet?</strong> You can still read this page first to learn the IP address, router, and hostname. The hands-on modem steps happen on the C64 Ultimate. When you are ready to put the software on the machine, <a href="downloads.html#ultinode">download UltiNode</a> and follow <a href="install.html">Install UltiNode</a>. Those install steps list the C64 Ultimate settings that must be set <strong>before the first boot</strong>: RAM Expansion Unit <strong>Enabled</strong>, REU Size <strong>16 MB</strong>, Command Interface <strong>Enabled</strong> (required for the network) and Turbo Control <strong>U64 Turbo Registers</strong>. After UltiNode is running, come back here to finish any modem, router, and hostname work.</div>
           </article>
 
           <!-- 0 -->
@@ -305,10 +322,13 @@
               <li>Hostname / domain: ______________</li>
               <li>Tested from cellular data or canyouseeme.org</li>
             </ul>
-            <div class="callout tip"><strong>Next: Step 2: Make Your Board Yours.</strong> Your board is online. Now give it a name, colors, PETSCII welcome art, welcome mail, and email notices.</div>
+            <div class="callout tip"><strong>Next on the getting-started path:</strong> if UltiNode is not installed yet, download it and install it. If the board is already online, make it yours: name, colors, PETSCII welcome art, welcome mail, and email notices.</div>
             <div class="btn-row">
-              <a class="btn primary" href="customize.html">Step 2: Make Your Board Yours</a>
+              <a class="btn primary" href="downloads.html#ultinode">Next: Download UltiNode</a>
+              <a class="btn" href="install.html">Install UltiNode</a>
+              <a class="btn" href="customize.html">Make Your Board Yours</a>
             </div>
+            <p class="companion">Optional PDF: <a href="downloads/UltiNode-Get-Online-Guide.pdf" download>Get Your BBS Online guide</a></p>
           </article>
 
           <!-- about -->
