@@ -206,6 +206,202 @@ a:hover {
   padding: 56px 0 28px;
 }
 
+.hero.hero-home {
+  padding-top: 28px;
+}
+
+/* First-visit start panel: the one obvious action on the home page */
+.start-here {
+  padding: 20px 0 8px;
+}
+
+.start-here-card {
+  border: 2px solid var(--mint);
+  background:
+    linear-gradient(135deg, rgba(154, 210, 132, 0.16), rgba(24, 17, 38, 0.95)),
+    var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(154, 210, 132, 0.12), var(--shadow);
+  padding: 22px 22px 20px;
+}
+
+.start-here-card .kicker {
+  color: #0d1a0c;
+  background: var(--mint);
+  border-color: var(--mint);
+  margin-bottom: 12px;
+}
+
+.start-here-card h2 {
+  font-size: clamp(1.35rem, 3.4vw, 1.9rem);
+  margin-bottom: 10px;
+}
+
+.start-here-card p {
+  margin: 0 0 16px;
+  max-width: 62ch;
+}
+
+.btn.start-cta,
+.start-here-card .btn.start-cta {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #0d1a0c;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 14px 18px;
+}
+
+.start-here-card .btn.start-cta {
+  width: min(100%, 28rem);
+}
+
+.btn.start-cta:hover,
+.start-here-card .btn.start-cta:hover {
+  background: #b6e3a4;
+  border-color: #b6e3a4;
+  color: #081208;
+}
+
+.hero-aside {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-aside a {
+  color: var(--muted);
+}
+
+.hero-aside a:hover {
+  color: var(--lavender);
+}
+
+.path-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.path-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.path-num {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  background: var(--c64-blue);
+  color: var(--mint);
+  border: 1px solid var(--cyan);
+}
+
+.path-step h2 {
+  margin-bottom: 8px;
+}
+
+.path-step p:last-of-type {
+  margin-bottom: 12px;
+}
+
+.need-list {
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+.need-list li + li {
+  margin-top: 6px;
+}
+
+.path-nav {
+  padding: 16px 0 0;
+}
+
+.path-nav-card {
+  padding: 14px 16px;
+}
+
+.path-nav-label {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.path-nav ol {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.path-nav a {
+  display: inline-flex;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
+.path-nav a:hover,
+.path-nav a[aria-current="page"] {
+  color: var(--lavender);
+  border-color: var(--mint);
+}
+
+.path-nav .btn-row {
+  margin: 0;
+}
+
+.companion {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.step-shot {
+  margin: 14px 0 0;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.step-shot img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+.step-shot figcaption {
+  padding: 10px 12px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.step-actions {
+  margin: 10px 0 0;
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -792,6 +988,31 @@ details.setup summary {
 
   .hero {
     padding-top: 32px;
+  }
+
+  .hero.hero-home {
+    padding-top: 20px;
+  }
+
+  .start-here {
+    padding-top: 14px;
+  }
+
+  .start-here-card {
+    padding: 16px;
+  }
+
+  .start-here-card .btn.start-cta {
+    width: 100%;
+  }
+
+  .path-step {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .path-num {
+    width: 40px;
+    height: 40px;
   }
 }
 

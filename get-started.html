@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Start here: run your own BBS — Lexicon BBS</title>
+    <meta name="description" content="A short first-time path for running your own Commodore 64 Ultimate BBS with UltiNode. Start with an IP address and hostname, then download and install UltiNode.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">LX</span>
+          <span class="brand-text">
+            <strong>LEXICON BBS</strong>
+            <span>UltiNode · UltiLink</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="ultinode.html">UltiNode</a>
+          <a href="ultilink.html">UltiLink</a>
+          <a href="boards.html">Boards</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="terminal.html">Terminal</a>
+          <a href="banner-maker.html">Banner Maker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap">
+        <p class="kicker">Start here</p>
+        <h1>Run your own BBS</h1>
+        <p class="lede">Follow these four steps in order. A <strong>sysop</strong> is the person who runs the board. That will be you.</p>
+        <figure class="step-shot">
+          <img src="assets/screenshots/ultinode-login.png" alt="UltiNode sample login screen">
+          <figcaption>This is the kind of login screen callers see when they reach a board.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <h2>Three words to know</h2>
+          <ol class="need-list">
+            <li><strong>IP address:</strong> a number that finds a computer, like <code>192.168.1.50</code>.</li>
+            <li><strong>Router:</strong> the box that connects your home to the internet.</li>
+            <li><strong>Hostname:</strong> an easy name callers type, like <code>yourbbs.duckdns.org</code>. It works like a website address.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="section wrap" id="step-1">
+        <article class="card path-step">
+          <span class="path-num" aria-hidden="true">1</span>
+          <div>
+            <h2>Get an IP address, open the router, pick a hostname</h2>
+            <p>Do this first, so callers can find your board.</p>
+            <ol class="steps step-actions">
+              <li>Find the C64 Ultimate’s local IP address. Write it down.</li>
+              <li>On your router, lock that address so it does not change.</li>
+              <li>Forward one TCP port, for example <code>6400</code>, to that IP address.</li>
+              <li>Pick a hostname, such as a free DuckDNS name or your own domain.</li>
+              <li>Later, after UltiNode is running, test a call from outside your house.</li>
+            </ol>
+            <!-- screenshot-slot: assets/screenshots/setup/step1-local-ip.png
+                 Add a real capture of the Ultimate local IP when available. -->
+            <!-- screenshot-slot: assets/screenshots/setup/step1-router-forward.png
+                 Add a real capture of a router port-forward screen when available. -->
+            <!-- screenshot-slot: assets/screenshots/setup/step1-hostname.png
+                 Add a real capture of a hostname or domain screen when available. -->
+            <div class="btn-row" style="margin-top:14px">
+              <a class="btn start-cta" href="get-online.html">Open the full Step 1 guide</a>
+            </div>
+            <p class="companion">Optional PDF: <a href="downloads/UltiNode-Get-Online-Guide.pdf" download>Get Your BBS Online guide</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section wrap" id="step-2">
+        <article class="card path-step">
+          <span class="path-num" aria-hidden="true">2</span>
+          <div>
+            <h2>Download UltiNode</h2>
+            <ol class="steps step-actions">
+              <li>Open the Downloads page.</li>
+              <li>On the UltiNode card, download the <code>.d81</code> disk.</li>
+              <li>Keep the original file name. Do not rename it.</li>
+            </ol>
+            <!-- screenshot-slot: assets/screenshots/setup/step2-downloads.png
+                 Add a real capture of the UltiNode download card when available. -->
+            <div class="btn-row" style="margin-top:14px">
+              <a class="btn primary" href="downloads.html#ultinode">Open Downloads</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section wrap" id="step-3">
+        <article class="card path-step">
+          <span class="path-num" aria-hidden="true">3</span>
+          <div>
+            <h2>Install UltiNode</h2>
+            <ol class="steps step-actions">
+              <li>Copy the <code>.d81</code> file to a FAT32 USB stick.</li>
+              <li>Plug the stick into USB&nbsp;0, the rear port next to the Ethernet jack.</li>
+              <li>Set the Ultimate options listed on the install page, then save them.</li>
+              <li>Run <code>ultinode</code> from the disk, create your sysop account, and press <kbd>I</kbd> to install.</li>
+            </ol>
+            <figure class="step-shot">
+              <img src="assets/screenshots/ultinode-sysop-console.png" alt="UltiNode sysop console">
+              <figcaption>After install you work from the sysop console. Your version number will match the release you installed.</figcaption>
+            </figure>
+            <!-- screenshot-slot: assets/screenshots/setup/step3-usb-stick.png
+                 Add a real photo of the USB stick in USB 0 when available. -->
+            <!-- screenshot-slot: assets/screenshots/setup/step3-c64u-settings.png
+                 Add a real capture of the C64 Ultimate settings when available. -->
+            <!-- screenshot-slot: assets/screenshots/setup/step3-first-boot.png
+                 Add a real capture of the first boot or installer screen when available. -->
+            <div class="btn-row" style="margin-top:14px">
+              <a class="btn primary" href="install.html">Open the install steps</a>
+            </div>
+            <p class="companion">Optional PDF: <a href="downloads.html#manuals">UltiNode Installation Manual</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section wrap" id="step-4">
+        <article class="card path-step">
+          <span class="path-num" aria-hidden="true">4</span>
+          <div>
+            <h2>Make the board yours</h2>
+            <ol class="steps step-actions">
+              <li>On the console, open <strong>Maint</strong> and press <kbd>9</kbd> for Quick Setup.</li>
+              <li>Give the board a name.</li>
+              <li>Pick colors and a login banner if you want them.</li>
+            </ol>
+            <figure class="step-shot">
+              <img src="assets/screenshots/ultilexicon-login-preview.png" alt="UltiLexicon custom login art">
+              <figcaption>You can give your board its own login screen.</figcaption>
+            </figure>
+            <!-- screenshot-slot: assets/screenshots/setup/step4-quick-setup.png
+                 Add a real capture of Maint > 9 Quick Setup when available. -->
+            <div class="btn-row" style="margin-top:14px">
+              <a class="btn primary" href="customize.html">Open Make Your Board Yours</a>
+            </div>
+            <p class="companion">Optional PDF: <a href="downloads/UltiNode-Customization-Guide.pdf" download>Customization guide</a></p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Lexicon BBS · www.lexiconbbs.com · <a href="https://www.facebook.com/share/g/1DebiBqLWp/" target="_blank" rel="noopener noreferrer">Facebook group</a></p>
+        <button class="crt-toggle" id="crt-toggle" type="button" aria-pressed="true">CRT: On</button>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+  </body>
+</html>

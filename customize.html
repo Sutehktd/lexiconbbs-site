@@ -37,20 +37,36 @@
     </header>
 
     <main id="main">
+      <nav class="path-nav wrap" aria-label="Getting started steps">
+        <div class="card path-nav-card">
+          <p class="path-nav-label">Getting started · Step 4 of 4</p>
+          <ol>
+            <li><a href="get-online.html">1. IP address &amp; hostname</a></li>
+            <li><a href="downloads.html#ultinode">2. Download</a></li>
+            <li><a href="install.html">3. Install</a></li>
+            <li><a href="customize.html" aria-current="page">4. Make it yours</a></li>
+          </ol>
+          <div class="btn-row">
+            <a class="btn" href="install.html">Previous: Install UltiNode</a>
+            <a class="btn" href="get-started.html">All steps</a>
+          </div>
+        </div>
+      </nav>
+
       <section class="page-hero wrap">
         <p class="kicker">UltiNode personalization guide</p>
         <h1>Make Your Board Yours</h1>
         <p class="lede">A friendly, step-by-step guide for a Commodore&nbsp;64 sysop setting up a first board. Give your board a name, pick its colors, add your own PETSCII welcome art, greet new callers, and have the board email you when something happens. No jargon, and no mail server needed.</p>
         <div class="btn-row">
-          <a class="btn primary" href="downloads/UltiNode-Customization-Guide.pdf" download>Download PDF Guide</a>
-          <a class="btn" href="#quick-start">Start with Quick Setup</a>
+          <a class="btn primary" href="#quick-start">Start with Quick Setup</a>
           <a class="btn" href="#email-notices">Set up email notices</a>
+          <a class="btn" href="downloads/UltiNode-Customization-Guide.pdf" download>Optional PDF guide</a>
         </div>
-        <p class="muted">For UltiNode v0.31.3 (build 251) and newer. Every menu name, key and field label below was checked against the UltiNode source code.</p>
+        <p class="muted">For UltiNode v0.31.3 (build 251) and newer. Every menu name, key and field label below was checked against the UltiNode source code. You can follow this page in the browser; the PDF is an optional companion.</p>
       </section>
 
       <section class="section wrap">
-        <div class="callout info"><strong>New board?</strong> Start with <a href="get-online.html">Step 1: Get Your BBS Online</a>: modem settings, router port forwarding and an easy address for your board. This guide is Step 2.</div>
+        <div class="callout info"><strong>New board?</strong> If you have not done the earlier getting-started steps, begin with <a href="get-online.html">an IP address, router, and hostname</a>, then <a href="downloads.html#ultinode">download UltiNode</a> and <a href="install.html">install it</a>. This page is the last step: make the board yours.</div>
       </section>
 
       <section class="section wrap guide-layout">
@@ -89,6 +105,12 @@
               <li>On the console, open <strong>Maint</strong>.</li>
               <li>Press <kbd>9</kbd> (<code>9  Quick Setup   personalize</code>).</li>
             </ol>
+            <!-- screenshot-slot: assets/screenshots/setup/step4-quick-setup.png
+                 Add a real capture of Maint > 9 Quick Setup when available. -->
+            <figure class="step-shot">
+              <img src="assets/screenshots/ultinode-login.png" alt="UltiNode sample login screen">
+              <figcaption>Quick Setup can make a login banner from your board name.</figcaption>
+            </figure>
 <pre class="c64-screen" aria-label="Quick Setup screen"> Quick Setup
   Make your board yours, step by step:
 
