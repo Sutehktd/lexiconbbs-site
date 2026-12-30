@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UltiNode — 6502 BBS for the Commodore 64 Ultimate</title>
-    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.3, build 251.">
+    <meta name="description" content="UltiNode is a 100% 6502 assembly BBS for the Commodore 64 Ultimate. Current version v0.31.4, build 252.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <section class="page-hero wrap">
         <p class="kicker">100% 6502 assembly</p>
         <h1>UltiNode</h1>
-        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.3</strong> (build 251).</p>
+        <p class="lede">A BBS for the Commodore 64 Ultimate that reimagines Image BBS 3.0. Formerly known as UltImage. Current version: <strong>v0.31.4</strong> (build 252).</p>
         <div class="btn-row">
           <a class="btn primary" href="downloads.html#ultinode">Download UltiNode</a>
           <a class="btn" href="terminal.html?board=ultilexicon">Call UltiLexicon</a>
@@ -60,6 +60,7 @@
             <li>Colored text in the message editor for Netwall, Mail, and Boards: C64 color keys, <code>^</code> codes, and a <code>/C</code> color chart; PETSCII, ANSI, and plain ASCII callers handled</li>
             <li>Message editor line commands for Netwall, Mail, and Boards: <code>/L</code>, <code>/E #</code>, <code>/D #</code>, and <code>/I #</code></li>
             <li>File area with XMODEM, YMODEM, ZMODEM, and experimental Punter</li>
+            <li>v0.31.4 file-download checksum fix: an intact file is no longer refused with “That file failed its check.” The file module now always rebuilds its checksum tables, and new uploads store a checksum that still matches after a later reboot or upgrade. When a file is refused, the console log says whether the size or the checksum differed</li>
             <li>Download credits: 100 KB start, 3× validated upload credit, 50 KB weekly</li>
             <li>Incoming upload validation queue</li>
             <li>Custom login, logoff, info, and graphic-menu art (<code>.PRG</code> / <code>.ANS</code>)</li>
@@ -140,7 +141,7 @@
 
       <section class="section wrap">
         <div class="callout">
-          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.3.
+          <strong>UltiNet:</strong> update the hub first. Boards on v0.28.17 or older show received color codes as “?”. For the shared Murder Mansion round, the hub and member boards should all run v0.31.4.
         </div>
       </section>
 
