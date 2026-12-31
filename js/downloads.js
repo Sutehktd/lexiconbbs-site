@@ -17,6 +17,7 @@
     "UltiLink-C64-v1.1.0-User-Guide.pdf": "User Guide (PDF, v1.1.0)",
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
     "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
+    "UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf": "User Guide (PDF, v0.4.0)",
   };
 
   const FALLBACK = [
@@ -69,6 +70,36 @@
         { name: "UltiLink-Mac-v0.4.3-User-Guide.pdf", size: 75207, browser_download_url: DL + "ultilink-mac-v0.4.3/UltiLink-Mac-v0.4.3-User-Guide.pdf" },
       ],
     },
+    {
+      "tag_name": "ultilink-desktop-v0.4.0",
+      "name": "UltiLink for Windows and Linux v0.4.0 (Unsigned Beta)",
+      "html_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-desktop-v0.4.0",
+      "published_at": "2026-12-31T00:00:37Z",
+      "body": "UltiLink for Windows and Linux v0.4.0 (Unsigned Beta).\n\nUltiLink is a Commodore 64 / BBS terminal for 64-bit Windows and Linux, the desktop companion to UltiNode and C64 UltiLink. The .NET runtime is included, so nothing else needs to be installed.\n\nInstall (Unsigned Beta)\n- Windows: download UltiLink-Windows-x64-v0.4.0-beta.zip, unzip it, and double-click UltiLink.exe.\n- This beta is not code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click \"More info\", then \"Run anyway\".\n- Linux: download UltiLink-Linux-x64-v0.4.0-beta.tar.gz, extract it with `tar -xzf UltiLink-Linux-x64-v0.4.0-beta.tar.gz`, then run `./UltiLink` from the extracted folder (if needed: `chmod +x UltiLink`).\n\nFeatures\n- Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal. Purple/Black default theme. The screen scales to fill the window, and the window fits smaller screens such as 1024x768.\n- Raw TCP and Telnet, including Telnet BINARY mode.\n- Full pull-down menu bar alongside keyboard shortcuts.\n- Phonebook preloaded with UltiLexicon (lexiconbbs.com:6444), with a saved User ID and password for each entry (Windows Credential Manager or the Linux desktop keyring), and Quick Connect.\n- Quick-send User ID and Password, macros, scrollback viewer, session capture, and screen snapshots.\n- Sound effects: connect sound, terminal bell, and the UltiNode door-game sound effects (ULSFX).\n- File transfers: XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1 and Multi-Punter.\n\nTesting\n- Checked live against UltiNode v0.31.4 on UltiLexicon (lexiconbbs.com:6444): login, XMODEM, YMODEM, ZMODEM and Punter downloads, a ZMODEM upload, and a door-game sound.\n- Tested on a GitHub Windows runner (Windows Server, x64) and on Linux.\n\nCredits\n- Inspired by CCGMS (Commodore Color Graphics Modem Software). UltiLink is a clean-room implementation and uses no CCGMS code or graphics.\n- Pet Me 64 font by Rebecca Bettencourt / Kreative Software, used unmodified.\n- Written with an AI assistant; Sutehk designs the features and makes every decision.\n\nDownloads\n- UltiLink-Windows-x64-v0.4.0-beta.zip - UltiLink for Windows x64 (unsigned beta)\n- UltiLink-Linux-x64-v0.4.0-beta.tar.gz - UltiLink for Linux x64\n- UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf - User Guide (PDF, v0.4.0)\n- SHA256SUMS.txt - SHA-256 checksums\n\nSHA-256\n- UltiLink-Linux-x64-v0.4.0-beta.tar.gz: 902dc662585c6000fbaa6aff78fb33e37429692cdc0488db89d1021b3222db52\n- UltiLink-Windows-x64-v0.4.0-beta.zip: dea9ec894e78a6c23646dc3f452d5f42a88e0ad9b7dc3f9a6f3a94e490790d02\n- UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf: a2f547802002cbe2c1f9b87ecd8a59c1b7779910d797ddeee7ed76c77fc05eac\n",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "UltiLink-Windows-x64-v0.4.0-beta.zip",
+          "size": 41716409,
+          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-x64-v0.4.0-beta.zip"
+        },
+        {
+          "name": "UltiLink-Linux-x64-v0.4.0-beta.tar.gz",
+          "size": 39989825,
+          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Linux-x64-v0.4.0-beta.tar.gz"
+        },
+        {
+          "name": "UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf",
+          "size": 116001,
+          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 318,
+          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/SHA256SUMS.txt"
+        }
+      ]
+    },
   ];
 
   const PRODUCTS = [
@@ -90,6 +121,13 @@
       key: "ultilink-mac",
       prefix: "ultilink-mac-",
       title: "UltiLink for macOS",
+      subtitle: "Unsigned Beta",
+      page: "ultilink.html",
+    },
+    {
+      key: "ultilink-desktop",
+      prefix: "ultilink-desktop-",
+      title: "UltiLink for Windows and Linux",
       subtitle: "Unsigned Beta",
       page: "ultilink.html",
     },
@@ -157,7 +195,7 @@
     const list = release.assets || [];
     const programs = list.filter(function (a) { return !isPdf(a); });
     const manuals = list.filter(isPdf);
-    const isMac = product.key === "ultilink-mac";
+    const isMac = product.key === "ultilink-mac" || product.key === "ultilink-desktop";
     const macBuildPending = isMac && programs.length === 0;
     const assets = programs.concat(manuals).map(renderAsset).join("");
 

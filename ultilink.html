@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>UltiLink — C64, macOS, and iOS terminals</title>
-    <meta name="description" content="UltiLink terminals for Commodore 64, macOS, and upcoming iOS. PETSCII, ANSI, phonebook, and XMODEM/YMODEM/ZMODEM/Punter.">
+    <title>UltiLink — C64, macOS, Windows, Linux, and iOS terminals</title>
+    <meta name="description" content="UltiLink terminals for Commodore 64, macOS, Windows, Linux, and upcoming iOS. PETSCII, ANSI, phonebook, and XMODEM/YMODEM/ZMODEM/Punter.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <section class="page-hero wrap">
         <p class="kicker">PETSCII · ANSI · file transfer</p>
         <h1>UltiLink</h1>
-        <p class="lede">Terminals for calling Commodore boards from a C64, a Mac, and soon an iPhone. The default look is the Purple/Black theme used across this site.</p>
+        <p class="lede">Terminals for calling Commodore boards from a C64, a Mac, a Windows PC or a Linux computer, and soon an iPhone. The default look is the Purple/Black theme used across this site.</p>
       </section>
 
       <section class="section wrap split">
@@ -124,6 +124,54 @@
               <img src="assets/screenshots/ultilink-mac-v043-80col.png" alt="UltiLink for macOS v0.4.3 showing an 80-column ASCII/ANSI board table with seamless box-drawing" width="2560" height="1600">
             </button>
             <figcaption>UltiLink for macOS v0.4.3: 80-column ASCII/ANSI view with tall 8&times;16 cells and seamless box-drawing.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section wrap">
+        <article class="card">
+          <div class="btn-row" style="margin-bottom:10px">
+            <span class="badge warn">v0.4.0</span>
+            <span class="badge yellow">Unsigned Beta</span>
+          </div>
+          <h2>UltiLink for Windows and Linux</h2>
+          <p>Commodore 64 / BBS terminal for 64-bit Windows and Linux, sharing the features and Purple/Black look of the macOS version. The .NET runtime is included, so nothing else needs to be installed.</p>
+          <h3>Display &amp; emulation</h3>
+          <ul class="feature-list">
+            <li>Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal</li>
+            <li>The screen scales to fill the window, and the window fits smaller screens such as 1024&times;768</li>
+            <li>Purple/Black default theme and full pull-down menu bar alongside keyboard shortcuts</li>
+          </ul>
+          <h3>Connectivity &amp; transfers</h3>
+          <ul class="feature-list">
+            <li>Raw TCP and Telnet, including Telnet BINARY mode</li>
+            <li>XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1, and Multi-Punter</li>
+            <li>Checked live against UltiNode v0.31.4 on UltiLexicon (<code>lexiconbbs.com:6444</code>), and tested on a GitHub Windows machine and on Linux</li>
+          </ul>
+          <h3>Everyday features</h3>
+          <ul class="feature-list">
+            <li>Phonebook preloaded with UltiLexicon (<code>lexiconbbs.com:6444</code>), with saved passwords in Windows Credential Manager or the Linux desktop keyring</li>
+            <li>Quick Connect, quick-send User ID &amp; Password, and macros</li>
+            <li>Scrollback viewer, session capture, and screen snapshots</li>
+            <li>Connect sound, terminal bell, and the UltiNode door-game sound effects</li>
+          </ul>
+          <div class="callout">
+            <strong>Unsigned Beta.</strong> This beta is not code-signed yet, so Windows SmartScreen may show &ldquo;Windows protected your PC&rdquo;. Unzip <code>UltiLink-Windows-x64-v0.4.0-beta.zip</code> and double-click <code>UltiLink.exe</code>; if SmartScreen appears, click <strong>More info</strong>, then <strong>Run anyway</strong>. On Linux, extract <code>UltiLink-Linux-x64-v0.4.0-beta.tar.gz</code> and run <code>./UltiLink</code>.
+          </div>
+          <p style="margin-top:12px"><a href="https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-x64-v0.4.0-beta.zip">Download UltiLink for Windows v0.4.0 (ZIP)</a> &middot; <a href="https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Linux-x64-v0.4.0-beta.tar.gz">Download UltiLink for Linux v0.4.0 (tar.gz)</a> &middot; <a href="https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf">UltiLink for Windows and Linux v0.4.0 User Guide (PDF)</a> &middot; <a href="downloads.html#ultilink-desktop">Windows &amp; Linux downloads</a></p>
+        </article>
+        <div class="grid grid-2" style="margin-top:20px">
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultilink-desktop-v040-40col-petscii.png" data-caption="UltiLink for Windows and Linux v0.4.0: 40-column PETSCII login menu">
+              <img src="assets/screenshots/ultilink-desktop-v040-40col-petscii.png" alt="UltiLink for Windows and Linux v0.4.0 showing a 40-column PETSCII login menu" width="1042" height="747">
+            </button>
+            <figcaption>UltiLink for Windows and Linux v0.4.0: 40-column PETSCII.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/screenshots/ultilink-desktop-v040-80col-ansi.png" data-caption="UltiLink for Windows and Linux v0.4.0: 80-column ASCII/ANSI caller log">
+              <img src="assets/screenshots/ultilink-desktop-v040-80col-ansi.png" alt="UltiLink for Windows and Linux v0.4.0 showing an 80-column ASCII/ANSI caller log table" width="1042" height="747">
+            </button>
+            <figcaption>UltiLink for Windows and Linux v0.4.0: 80-column ASCII/ANSI.</figcaption>
           </figure>
         </div>
       </section>
