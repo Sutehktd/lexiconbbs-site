@@ -18,7 +18,9 @@
     "UltiLink-Mac-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
     "UltiLink-Mac-v0.4.3-User-Guide.pdf": "User Guide (PDF, v0.4.3)",
     "UltiLink-Mac-v0.4.4-User-Guide.pdf": "User Guide (PDF, v0.4.4)",
+    "UltiLink-Mac-v0.4.5-User-Guide.pdf": "User Guide (PDF, v0.4.5)",
     "UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf": "User Guide (PDF, v0.4.0)",
+    "UltiLink-Windows-Linux-v0.4.1-User-Guide.pdf": "User Guide (PDF, v0.4.1)",
   };
 
   const FALLBACK = [
@@ -60,46 +62,30 @@
       ],
     },
     {
-      tag_name: "ultilink-mac-v0.4.4",
-      name: "UltiLink for macOS v0.4.4 (Unsigned Beta)",
-      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-mac-v0.4.4",
-      published_at: "2026-12-31T00:16:13Z",
-      body: "UltiLink for macOS v0.4.4 (Unsigned Beta).\n\nNative Swift/SwiftUI Commodore 64 / BBS terminal for Apple Silicon Macs (macOS 14 or later). An iPhone version is planned next.\n\nInstall (Unsigned Beta)\n- Download UltiLink-Mac-v0.4.4.zip, unzip it, and drag UltiLink.app to Applications.\n- This beta is ad-hoc signed and not notarized with an Apple Developer ID yet, so macOS Gatekeeper may block the first launch. The first time, right-click UltiLink.app and choose Open (or allow it in System Settings > Privacy & Security).\n- If macOS still blocks it, run this in Terminal: xattr -cr /Applications/UltiLink.app\n\nWhat's new in v0.4.4\n- UltiNode game sound effects: 16 retro-style sounds for UltiNode door games such as Dragon's Reach, Ultimate Murder Mansion, Battleship and Oil Domination. The Mac generates sounds that follow the same notes and timing as C64 UltiLink.\n- Session > Sound > Game Sounds turns game sounds on or off (on by default). Turning off Sound Effects also silences them.\n- Session > Sound > Preview Game Sounds plays any one of the 16 sounds, or Play All to hear them in order.\n\nIncluded from earlier versions\n- Smooth full-window scaling in 40-column and 80-column modes, with a slim purple C64 border.\n- Tall 8x16 cells in 80-column modes, giving the same 1.6:1 screen proportion as 40 columns.\n- Nearest-neighbor scaling for crisp text and seamless ANSI box-drawing.\n- PETSCII display fix: colour, reverse and cursor codes work inside quotes and after INST, like C64 UltiLink.\n- Modem Handshake or C64 Chime connect sound, terminal BEL, and a Sound menu toggle.\n\nFeatures\n- Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal. Purple/Black default theme.\n- Raw TCP and Telnet, including Telnet BINARY mode.\n- File transfers: XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1 and Multi-Punter, all verified live end-to-end against UltiNode v0.28.12 on UltiLexicon.\n- Full pull-down menu bar alongside keyboard shortcuts, Phonebook with macOS Keychain password storage (preloaded with UltiLexicon), Quick-Send User ID and Password, 9 programmable macros, Scrollback viewer, Session Capture and Screen Snapshots.\n\nCredits\n- Inspired by CCGMS. UltiLink is a clean-room implementation and uses no CCGMS source.\n- Pet Me 64 font by Rebecca Bettencourt / Kreative Software, used unmodified.\n- Developed with AI assistance. Sutehk designs the features, makes every decision, and tests every build on real hardware.\n\nDownloads\n- UltiLink-Mac-v0.4.4.zip - UltiLink for macOS v0.4.4 app (unsigned beta, 784,449 bytes)\n- UltiLink-Mac-v0.4.4-User-Guide.pdf - User Guide (PDF, v0.4.4, 82,749 bytes)\n\nSHA-256\n- UltiLink-Mac-v0.4.4.zip: cb7df0cd867a12b749757dd01801f1b31e80b70f001455a1a2b2df238b638b50\n- UltiLink-Mac-v0.4.4-User-Guide.pdf: dca77596b119102574ba7b2c3cab35d80068dcaaac8e111d64b465df470ea5b9\n",
+      tag_name: "ultilink-mac-v0.4.5",
+      name: "UltiLink for macOS v0.4.5 (Unsigned Beta)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-mac-v0.4.5",
+      published_at: "2027-01-01T15:51:09Z",
+      body: "UltiLink for macOS v0.4.5 (Unsigned Beta).\n\nNative Swift/SwiftUI Commodore 64 / BBS terminal for Apple Silicon Macs (macOS 14 or later). An iPhone version is planned next.\n\nInstall (Unsigned Beta)\n- Download UltiLink-Mac-v0.4.5.zip, unzip it, and drag UltiLink.app to Applications.\n- This beta is ad-hoc signed and not notarized with an Apple Developer ID yet, so macOS Gatekeeper may block the first launch. The first time, right-click UltiLink.app and choose Open (or allow it in System Settings > Privacy & Security).\n- If macOS still blocks it, run this in Terminal: xattr -cr /Applications/UltiLink.app\n\nWhat's new in v0.4.5\n- New: printing. The File menu adds Print Screen (Cmd+P), Print Scrollback (Option+Cmd+P), Start Print Log, Stop & Print and Cancel Print Log.\n- To print BBS mail, the calendar or NetWall posts, choose File > Start Print Log, read them, then choose File > Stop & Print.\n- Pages print as clean black text on white. The normal macOS print panel can also save a PDF. There is no Print Selection.\n- Printing was tested with a local test board and saved PDFs. Output on a real printer has not been tested yet.\n\nIncluded from earlier versions\n- UltiNode game sound effects: 16 retro-style sounds for UltiNode door games such as Dragon's Reach, Ultimate Murder Mansion, Battleship and Oil Domination. The Mac generates sounds that follow the same notes and timing as C64 UltiLink.\n- Session > Sound > Game Sounds turns game sounds on or off (on by default). Turning off Sound Effects also silences them.\n- Session > Sound > Preview Game Sounds plays any one of the 16 sounds, or Play All to hear them in order.\n- Smooth full-window scaling in 40-column and 80-column modes, with a slim purple C64 border.\n- Tall 8x16 cells in 80-column modes, giving the same 1.6:1 screen proportion as 40 columns.\n- Nearest-neighbor scaling for crisp text and seamless ANSI box-drawing.\n- PETSCII display fix: colour, reverse and cursor codes work inside quotes and after INST, like C64 UltiLink.\n- Modem Handshake or C64 Chime connect sound, terminal BEL, and a Sound menu toggle.\n\nFeatures\n- Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal. Purple/Black default theme.\n- Raw TCP and Telnet, including Telnet BINARY mode.\n- File transfers: XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1 and Multi-Punter, all verified live end-to-end against UltiNode v0.28.12 on UltiLexicon.\n- Full pull-down menu bar alongside keyboard shortcuts, Phonebook with macOS Keychain password storage (preloaded with UltiLexicon), Quick-Send User ID and Password, 9 programmable macros, Scrollback viewer, Session Capture and Screen Snapshots.\n\nCredits\n- Inspired by CCGMS. UltiLink is a clean-room implementation and uses no CCGMS source.\n- Pet Me 64 font by Rebecca Bettencourt / Kreative Software, used unmodified.\n- Developed with AI assistance. Sutehk designs the features and makes every decision.\n\nDownloads\n- UltiLink-Mac-v0.4.5.zip - UltiLink for macOS v0.4.5 app (unsigned beta, 802,044 bytes)\n- UltiLink-Mac-v0.4.5-User-Guide.pdf - User Guide (PDF, v0.4.5, 84,835 bytes)\n\nSHA-256\n- UltiLink-Mac-v0.4.5.zip: c24e60a0fd79da593bb0a7a04c57382bc4d5728380fa50f277dfb3882bd0a166\n- UltiLink-Mac-v0.4.5-User-Guide.pdf: 6d017a8387a6ed1cadc36a879dc5d9c64194cb0a101e353778dd16f59d2db624\n",
       prerelease: true,
       assets: [
-        { name: "UltiLink-Mac-v0.4.4.zip", size: 784449, browser_download_url: DL + "ultilink-mac-v0.4.4/UltiLink-Mac-v0.4.4.zip" },
-        { name: "UltiLink-Mac-v0.4.4-User-Guide.pdf", size: 82749, browser_download_url: DL + "ultilink-mac-v0.4.4/UltiLink-Mac-v0.4.4-User-Guide.pdf" },
+        { name: "UltiLink-Mac-v0.4.5.zip", size: 802044, browser_download_url: DL + "ultilink-mac-v0.4.5/UltiLink-Mac-v0.4.5.zip" },
+        { name: "UltiLink-Mac-v0.4.5-User-Guide.pdf", size: 84835, browser_download_url: DL + "ultilink-mac-v0.4.5/UltiLink-Mac-v0.4.5-User-Guide.pdf" },
       ],
     },
     {
-      "tag_name": "ultilink-desktop-v0.4.0",
-      "name": "UltiLink for Windows and Linux v0.4.0 (Unsigned Beta)",
-      "html_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-desktop-v0.4.0",
-      "published_at": "2026-12-31T00:00:37Z",
-      "body": "UltiLink for Windows and Linux v0.4.0 (Unsigned Beta).\n\nUltiLink is a Commodore 64 / BBS terminal for 64-bit Windows and Linux, the desktop companion to UltiNode and C64 UltiLink. The .NET runtime is included, so nothing else needs to be installed.\n\nInstall (Unsigned Beta)\n- Windows: download UltiLink-Windows-x64-v0.4.0-beta.zip, unzip it, and double-click UltiLink.exe.\n- This beta is not code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click \"More info\", then \"Run anyway\".\n- Linux: download UltiLink-Linux-x64-v0.4.0-beta.tar.gz, extract it with `tar -xzf UltiLink-Linux-x64-v0.4.0-beta.tar.gz`, then run `./UltiLink` from the extracted folder (if needed: `chmod +x UltiLink`).\n\nFeatures\n- Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal. Purple/Black default theme. The screen scales to fill the window, and the window fits smaller screens such as 1024x768.\n- Raw TCP and Telnet, including Telnet BINARY mode.\n- Full pull-down menu bar alongside keyboard shortcuts.\n- Phonebook preloaded with UltiLexicon (lexiconbbs.com:6444), with a saved User ID and password for each entry (Windows Credential Manager or the Linux desktop keyring), and Quick Connect.\n- Quick-send User ID and Password, macros, scrollback viewer, session capture, and screen snapshots.\n- Sound effects: connect sound, terminal bell, and the UltiNode door-game sound effects (ULSFX).\n- File transfers: XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1 and Multi-Punter.\n\nTesting\n- Checked live against UltiNode v0.31.4 on UltiLexicon (lexiconbbs.com:6444): login, XMODEM, YMODEM, ZMODEM and Punter downloads, a ZMODEM upload, and a door-game sound.\n- Tested on a GitHub Windows runner (Windows Server, x64) and on Linux.\n\nCredits\n- Inspired by CCGMS (Commodore Color Graphics Modem Software). UltiLink is a clean-room implementation and uses no CCGMS code or graphics.\n- Pet Me 64 font by Rebecca Bettencourt / Kreative Software, used unmodified.\n- Written with an AI assistant; Sutehk designs the features and makes every decision.\n\nDownloads\n- UltiLink-Windows-x64-v0.4.0-beta.zip - UltiLink for Windows x64 (unsigned beta)\n- UltiLink-Linux-x64-v0.4.0-beta.tar.gz - UltiLink for Linux x64\n- UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf - User Guide (PDF, v0.4.0)\n- SHA256SUMS.txt - SHA-256 checksums\n\nSHA-256\n- UltiLink-Linux-x64-v0.4.0-beta.tar.gz: 902dc662585c6000fbaa6aff78fb33e37429692cdc0488db89d1021b3222db52\n- UltiLink-Windows-x64-v0.4.0-beta.zip: dea9ec894e78a6c23646dc3f452d5f42a88e0ad9b7dc3f9a6f3a94e490790d02\n- UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf: a2f547802002cbe2c1f9b87ecd8a59c1b7779910d797ddeee7ed76c77fc05eac\n",
-      "prerelease": true,
-      "assets": [
-        {
-          "name": "UltiLink-Windows-x64-v0.4.0-beta.zip",
-          "size": 41716409,
-          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-x64-v0.4.0-beta.zip"
-        },
-        {
-          "name": "UltiLink-Linux-x64-v0.4.0-beta.tar.gz",
-          "size": 39989825,
-          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Linux-x64-v0.4.0-beta.tar.gz"
-        },
-        {
-          "name": "UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf",
-          "size": 116001,
-          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/UltiLink-Windows-Linux-v0.4.0-User-Guide.pdf"
-        },
-        {
-          "name": "SHA256SUMS.txt",
-          "size": 318,
-          "browser_download_url": "https://github.com/Sutehktd/lexiconbbs-site/releases/download/ultilink-desktop-v0.4.0/SHA256SUMS.txt"
-        }
-      ]
+      tag_name: "ultilink-desktop-v0.4.1",
+      name: "UltiLink for Windows and Linux v0.4.1 (Unsigned Beta)",
+      html_url: "https://github.com/Sutehktd/lexiconbbs-site/releases/tag/ultilink-desktop-v0.4.1",
+      published_at: "2027-01-01T15:51:08Z",
+      body: "UltiLink for Windows and Linux v0.4.1 (Unsigned Beta).\n\nUltiLink is a Commodore 64 / BBS terminal for 64-bit Windows and Linux, the desktop companion to UltiNode and C64 UltiLink. The .NET runtime is included, so nothing else needs to be installed.\n\nInstall (Unsigned Beta)\n- Windows: download UltiLink-Windows-x64-v0.4.1-beta.zip, unzip it, and double-click UltiLink.exe.\n- This beta is not code-signed yet, so Windows SmartScreen may show \"Windows protected your PC\". Click \"More info\", then \"Run anyway\".\n- Linux: download UltiLink-Linux-x64-v0.4.1-beta.tar.gz, extract it with `tar -xzf UltiLink-Linux-x64-v0.4.1-beta.tar.gz`, then run `./UltiLink` from the extracted folder (if needed: `chmod +x UltiLink`).\n\nWhat's new in v0.4.1\n- New: printing. The File menu adds Print Screen (Ctrl+Shift+O), Print Scrollback, Start Print Log, Stop & Print and Cancel Print Log. Plain Ctrl+letter keys go to the board as C64 codes, which is why Print Screen does not use Ctrl+P.\n- To print BBS mail, the calendar or NetWall posts, choose File > Start Print Log, read them, then choose File > Stop & Print.\n- Pages are clean black text on white. UltiLink makes a PDF: on Windows it uses the Windows print action or opens the PDF; on Linux it sends the PDF to lp or opens the PDF viewer. There is no Print Selection.\n\nFeatures\n- Clean-room 40-column and 80-column PETSCII and ASCII/ANSI terminal. Purple/Black default theme. The screen scales to fill the window, and the window fits smaller screens such as 1024x768.\n- Raw TCP and Telnet, including Telnet BINARY mode.\n- Full pull-down menu bar alongside keyboard shortcuts.\n- Phonebook preloaded with UltiLexicon (lexiconbbs.com:6444), with a saved User ID and password for each entry (Windows Credential Manager or the Linux desktop keyring), and Quick Connect.\n- Quick-send User ID and Password, macros, scrollback viewer, session capture, and screen snapshots.\n- Sound effects: connect sound, terminal bell, and the UltiNode door-game sound effects (ULSFX).\n- File transfers: XMODEM (Checksum, CRC, 1K), YMODEM Batch, ZMODEM (with auto-start), Punter C1 and Multi-Punter.\n\nTesting\n- Printing was tested on Linux with a local test board. The Windows build passed the GitHub Windows runner checks (build, automated tests and launch).\n- Output on a real printer has not been tested yet, and printing on Windows itself has not been tested yet.\n- Earlier version v0.4.0 was checked live against UltiNode v0.31.4 on UltiLexicon (lexiconbbs.com:6444): login, XMODEM, YMODEM, ZMODEM and Punter downloads, a ZMODEM upload, and a door-game sound.\n\nCredits\n- Inspired by CCGMS (Commodore Color Graphics Modem Software). UltiLink is a clean-room implementation and uses no CCGMS code or graphics.\n- Pet Me 64 font by Rebecca Bettencourt / Kreative Software, used unmodified.\n- Written with an AI assistant; Sutehk designs the features and makes every decision.\n\nDownloads\n- UltiLink-Windows-x64-v0.4.1-beta.zip - UltiLink for Windows x64 (unsigned beta)\n- UltiLink-Linux-x64-v0.4.1-beta.tar.gz - UltiLink for Linux x64\n- UltiLink-Windows-Linux-v0.4.1-User-Guide.pdf - User Guide (PDF, v0.4.1)\n- SHA256SUMS.txt - SHA-256 checksums\n\nSHA-256\n- UltiLink-Linux-x64-v0.4.1-beta.tar.gz: 2065a7afbe20b31dc8ba268e4d8463106d41f9de8856f3639c64d98c7025d68a\n- UltiLink-Windows-x64-v0.4.1-beta.zip: 267789075b09f9ba108c32736d0a361fe846912e4c9ca3e783821855f1ada829\n- UltiLink-Windows-Linux-v0.4.1-User-Guide.pdf: ca002efa4a9d0ec4399c64533440d06be4124d3fa898ce74a27382b42dbc82be\n",
+      prerelease: true,
+      assets: [
+        { name: "UltiLink-Windows-x64-v0.4.1-beta.zip", size: 41721304, browser_download_url: DL + "ultilink-desktop-v0.4.1/UltiLink-Windows-x64-v0.4.1-beta.zip" },
+        { name: "UltiLink-Linux-x64-v0.4.1-beta.tar.gz", size: 39991364, browser_download_url: DL + "ultilink-desktop-v0.4.1/UltiLink-Linux-x64-v0.4.1-beta.tar.gz" },
+        { name: "UltiLink-Windows-Linux-v0.4.1-User-Guide.pdf", size: 33936, browser_download_url: DL + "ultilink-desktop-v0.4.1/UltiLink-Windows-Linux-v0.4.1-User-Guide.pdf" },
+        { name: "SHA256SUMS.txt", size: 318, browser_download_url: DL + "ultilink-desktop-v0.4.1/SHA256SUMS.txt" },
+      ],
     },
   ];
 
@@ -243,15 +229,15 @@
     return (
       '<article class="card" id="ultilink-mac">' +
       '<div class="btn-row" style="margin-bottom:10px">' +
-      '<span class="badge warn">v0.4.4</span>' +
+      '<span class="badge warn">v0.4.5</span>' +
       '<span class="badge yellow">Unsigned Beta</span>' +
       '<span class="badge">Build upload pending</span>' +
       "</div>" +
       "<h3>UltiLink for macOS</h3>" +
-      "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>v0.4.4</strong> is an unsigned beta; the GitHub release build is not published yet.</p>" +
-      '<div class="asset-list"><div class="asset asset-manual"><span><span class="badge cyan" style="margin-right:8px">PDF</span>User Guide (PDF, v0.4.4) · 80.8 KB</span><a class="btn" href="' +
+      "<p>Native macOS terminal sharing <code>UltiLinkCore</code> with the upcoming iOS app. Version <strong>v0.4.5</strong> is an unsigned beta; the GitHub release build is not published yet.</p>" +
+      '<div class="asset-list"><div class="asset asset-manual"><span><span class="badge cyan" style="margin-right:8px">PDF</span>User Guide (PDF, v0.4.5) · 82.8 KB</span><a class="btn" href="' +
       DL +
-      'ultilink-mac-v0.4.4/UltiLink-Mac-v0.4.4-User-Guide.pdf">Download PDF</a></div></div>' +
+      'ultilink-mac-v0.4.5/UltiLink-Mac-v0.4.5-User-Guide.pdf">Download PDF</a></div></div>' +
       '<div class="callout"><strong>Gatekeeper:</strong> when a build is available, right-click the app and choose Open the first time you launch it.</div>' +
       '<p style="margin-top:12px"><a href="ultilink.html">UltiLink details</a></p>' +
       "</article>"
