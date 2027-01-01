@@ -156,7 +156,6 @@
       })
       .join("");
     screen.innerHTML = html;
-    if (viewport.style.height) followCursor();
   }
 
   function escapeCell(ch) {
@@ -464,12 +463,8 @@
       resetBuffer();
       if (!isTouchDevice()) {
         focusTerminal();
-      } else {
-        const active = document.activeElement;
-        if (!active || active === document.body || active === connectBtn || active === viewport || active === keyboardInput) {
-          focusTerminal();
-        }
       }
+      // On touch devices, Connect already focused the input during the tap.
     });
     socket.addEventListener("message", function (event) {
       if (socket !== thisSocket) return;
@@ -546,6 +541,11 @@
   let skipInput = false;
   let touchInteraction = false;
   let revealTimer = null;
+  let viewportTimer = null;
+  let mobileSession = false;
+  let lastVisualHeight = 0;
+  let restingVisualHeight = 0;
+  let suppressAuxiliaryReveal = false;
 
   function isTouchDevice() {
     return touchInteraction ||
@@ -563,49 +563,77 @@
     if (touchInteraction) showTouchControls();
   }, true);
 
+  function visualHeight() {
+    return window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  }
+
+  function restoreTerminalSize() {
+    viewport.style.height = "";
+    viewport.style.minHeight = "";
+    viewport.style.fontSize = "";
+  }
+
+  function fitMobileTerminal() {
+    if (!mobileSession || document.activeElement !== keyboardInput) return;
+    const visibleHeight = visualHeight();
+    lastVisualHeight = visibleHeight;
+    // The sticky header is hidden during mobile keyboard use to leave more room.
+    const headerHeight = 0;
+    restoreTerminalSize();
+    if (window.innerWidth > 900) return;
+    if (restingVisualHeight - visibleHeight < 100 && visibleHeight >= 600) return;
+
+    const keysHeight = terminalKeys ? terminalKeys.offsetHeight + 8 : 0;
+    const status = bezel.querySelector(".term-status");
+    const available = Math.floor(visibleHeight - headerHeight - keysHeight - (status ? status.offsetHeight + 8 : 0) - 50);
+    if (available >= 160 && viewport.getBoundingClientRect().height > available) {
+      viewport.style.height = available + "px";
+      viewport.style.minHeight = "0";
+      // Fit all 25 rows once so incoming lines don't move the terminal content.
+      const currentSize = parseFloat(getComputedStyle(viewport).fontSize);
+      const contentHeight = screen.getBoundingClientRect().height;
+      const innerHeight = available - 24;
+      if (contentHeight > innerHeight && currentSize > 0) {
+        const fitted = Math.max(7, Math.floor(currentSize * innerHeight / contentHeight * 10) / 10);
+        viewport.style.fontSize = fitted + "px";
+      }
+      viewport.scrollTop = 0;
+    }
+  }
+
   function revealTerminal() {
-    if (!keyboardInput || document.activeElement !== keyboardInput || !isTouchDevice()) return;
+    revealTimer = null;
+    if (!keyboardInput || document.activeElement !== keyboardInput || !mobileSession) return;
+    fitMobileTerminal();
     const vv = window.visualViewport;
     const offset = vv ? vv.offsetTop : 0;
-    const visibleHeight = vv ? vv.height : window.innerHeight;
-    const header = document.querySelector(".site-header");
-    const headerHeight = header ? header.getBoundingClientRect().height : 0;
-
-    // Fit the terminal into the space left above a phone's keyboard.
-    if (window.innerWidth <= 900 && visibleHeight < 600) {
-      const keysHeight = terminalKeys ? terminalKeys.offsetHeight + 8 : 0;
-      const status = bezel.querySelector(".term-status");
-      const available = visibleHeight - headerHeight - keysHeight - (status ? status.offsetHeight + 8 : 0) - 50;
-      if (available >= 160 && screen.scrollHeight + 20 > available) {
-        viewport.style.height = Math.floor(available) + "px";
-        viewport.style.minHeight = "0";
-        followCursor();
-      }
-    }
-
-    const targetTop = offset + headerHeight + 8;
+    const targetTop = offset + 8;
     const rect = bezel.getBoundingClientRect();
-    if (Math.abs(rect.top - targetTop) > 4 &&
-        (rect.top < targetTop || rect.bottom > offset + visibleHeight)) {
+    if (Math.abs(rect.top - targetTop) > 4) {
       window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - targetTop), behavior: "instant" });
     }
   }
 
-  function followCursor() {
-    if (!viewport.style.height) return;
-    const rowsEls = screen.querySelectorAll(".term-row");
-    const row = rowsEls[Math.min(cursorY, rowsEls.length - 1)];
-    if (!row) return;
-    const v = viewport.getBoundingClientRect();
-    const r = row.getBoundingClientRect();
-    if (r.bottom > v.bottom) viewport.scrollTop += r.bottom - v.bottom + 8;
-    else if (r.top < v.top) viewport.scrollTop -= v.top - r.top + 8;
+  function scheduleReveal() {
+    clearTimeout(revealTimer);
+    // Give the on-screen keyboard time to open, then position the page once.
+    revealTimer = setTimeout(revealTerminal, 350);
   }
 
-  function scheduleReveal() {
-    if (!isTouchDevice()) return;
-    clearTimeout(revealTimer);
-    revealTimer = setTimeout(revealTerminal, 120);
+  function beginMobileSession() {
+    if (mobileSession) return;
+    mobileSession = true;
+    document.body.classList.add("term-keyboard-open");
+    if (!restingVisualHeight) restingVisualHeight = visualHeight();
+    lastVisualHeight = visualHeight();
+    if (suppressAuxiliaryReveal) {
+      revealTimer = setTimeout(function () {
+        revealTimer = null;
+        fitMobileTerminal();
+      }, 350);
+    } else {
+      scheduleReveal();
+    }
   }
 
   function resetKeyboardInput() {
@@ -615,22 +643,36 @@
     composing = false;
   }
 
-  function focusTerminal() {
+  function focusTerminal(explicitReveal) {
     if (!keyboardInput) {
       viewport.focus();
       return;
     }
-    keyboardInput.focus({ preventScroll: true });
-    if (isTouchDevice()) {
-      document.body.classList.add("term-keyboard-open");
-      scheduleReveal();
+    if (!isTouchDevice()) {
+      keyboardInput.focus({ preventScroll: true });
+      return;
     }
+    if (!mobileSession) restingVisualHeight = visualHeight();
+    if (document.activeElement !== keyboardInput) keyboardInput.focus({ preventScroll: true });
+    beginMobileSession();
+    if (explicitReveal === true) scheduleReveal();
   }
 
   function releaseKeyboard() {
     if (!keyboardInput) return;
     if (document.activeElement === keyboardInput) keyboardInput.blur();
     resetKeyboardInput();
+  }
+
+  function endMobileSession() {
+    clearTimeout(revealTimer);
+    clearTimeout(viewportTimer);
+    revealTimer = null;
+    viewportTimer = null;
+    mobileSession = false;
+    restingVisualHeight = 0;
+    document.body.classList.remove("term-keyboard-open");
+    restoreTerminalSize();
   }
 
   function sendTypedText(text) {
@@ -747,7 +789,6 @@
         reconcileInput();
       }
       if (!composing && !event.isComposing) resetKeyboardInput();
-      followCursor();
     });
 
     keyboardInput.addEventListener("compositionend", function () {
@@ -762,17 +803,12 @@
     });
 
     keyboardInput.addEventListener("focus", function () {
-      if (isTouchDevice()) {
-        document.body.classList.add("term-keyboard-open");
-        scheduleReveal();
-      }
+      if (isTouchDevice()) beginMobileSession();
     });
     keyboardInput.addEventListener("blur", function () {
       setTimeout(function () {
         if (document.activeElement === keyboardInput) return;
-        document.body.classList.remove("term-keyboard-open");
-        viewport.style.height = "";
-        viewport.style.minHeight = "";
+        if (mobileSession) endMobileSession();
       }, 0);
     });
 
@@ -788,7 +824,7 @@
     if (keyboardBtn) {
       keyboardBtn.addEventListener("click", function () {
         if (!touchInteraction && window.matchMedia("(any-pointer: coarse)").matches) touchInteraction = true;
-        focusTerminal();
+        focusTerminal(true);
       });
     }
 
@@ -801,7 +837,14 @@
           if (composing || inputSeen) finishCompositionInput();
           sendBytes(key === "CtrlC" ? [3] : specialKeyBytes(key));
         }
-        focusTerminal();
+        if (!isTouchDevice()) {
+          focusTerminal();
+        } else if (document.activeElement !== keyboardInput) {
+          // Restore typing focus without moving the page for an auxiliary key.
+          suppressAuxiliaryReveal = true;
+          focusTerminal();
+          suppressAuxiliaryReveal = false;
+        }
       });
     });
 
@@ -818,11 +861,16 @@
 
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", function () {
-        if (document.activeElement === keyboardInput && isTouchDevice()) {
-          viewport.style.height = "";
-          viewport.style.minHeight = "";
-          scheduleReveal();
-        }
+        if (!mobileSession || document.activeElement !== keyboardInput) return;
+        clearTimeout(viewportTimer);
+        viewportTimer = setTimeout(function () {
+          viewportTimer = null;
+          if (!mobileSession || document.activeElement !== keyboardInput) return;
+          if (Math.abs(visualHeight() - lastVisualHeight) < 100) return;
+          // A pending reveal will measure the latest viewport itself.
+          if (revealTimer) return;
+          fitMobileTerminal();
+        }, 250);
       });
     }
   }
