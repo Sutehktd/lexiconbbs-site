@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Browser Terminal — Lexicon BBS</title>
-    <meta name="description" content="C64-styled browser terminal for UltiLexicon and Lexicon BBS. Connect through a WebSocket-to-Telnet bridge, or preview a local demo banner.">
+    <meta name="description" content="C64-styled browser terminal for UltiLexicon and Lexicon BBS. Pick a board, press Connect, and call from your browser. No setup needed.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +38,9 @@
 
     <main id="main">
       <section class="page-hero wrap">
-        <p class="kicker">WebSocket terminal</p>
+        <p class="kicker">Call from your browser</p>
         <h1>Browser Terminal</h1>
-        <p class="lede">A C64-styled viewport ready to connect once a WebSocket-to-Telnet bridge such as websockify is configured. Preview Demo shows the look without a live bridge.</p>
+        <p class="lede">Call UltiLexicon or the original Lexicon BBS right from your browser. Pick a board and press Connect. There is nothing to install or set up. Preview Demo shows the look without calling.</p>
       </section>
 
       <section class="section wrap">
@@ -48,7 +48,7 @@
           <aside class="card term-controls">
             <label for="board-select">Board</label>
             <select id="board-select">
-              <option value="ultilexicon">UltiLexicon · lexiconbbs.com:6444</option>
+              <option value="ultilexicon">UltiLexicon · ultilexiconbbs.com:6444</option>
               <option value="lexicon">Original Lexicon BBS · lexiconbbs.com:6400</option>
               <option value="custom">Custom host/port</option>
             </select>
@@ -60,8 +60,6 @@
               <input id="custom-port" type="number" min="1" max="65535" value="6400">
             </div>
 
-            <label for="ws-url">WebSocket bridge URL</label>
-            <input id="ws-url" type="url" placeholder="wss://bridge.example.com/telnet" autocomplete="off">
 
             <div class="term-toggles" role="group" aria-label="Columns">
               <button class="btn" id="cols-40" type="button" aria-pressed="true">40 col</button>
@@ -90,10 +88,18 @@
             </div>
 
             <details class="setup card">
-              <summary>Bridge setup note</summary>
-              <p>Browsers cannot open raw Telnet sockets. Point this terminal at a WebSocket-to-Telnet bridge, for example <code>websockify</code>:</p>
-              <p><code>websockify --web=. 0.0.0.0:6080 lexiconbbs.com:6444</code></p>
-              <p>Then enter the bridge URL here as <code>wss://your-host/...</code> (or <code>ws://</code> on a local test network). The URL is saved in <code>localStorage</code>. If the bridge accepts <code>host</code> and <code>port</code> query parameters, this page appends the selected board automatically.</p>
+              <summary>How to connect</summary>
+              <p>Choose <strong>UltiLexicon</strong> or <strong>Original Lexicon BBS</strong> on the left and press <strong>Connect</strong>. Click the terminal screen, then type. Press <strong>Disconnect</strong> when you are done.</p>
+              <p>UltiLexicon is also reachable as <code>lexiconbbs.com:6444</code>, and the original Lexicon BBS (Image 3.0) as <code>lexiconbbs.com:6400</code>, from any terminal program.</p>
+            </details>
+
+            <details class="setup card" id="advanced">
+              <summary>Advanced: custom boards</summary>
+              <p>The built-in connection only reaches UltiLexicon and the original Lexicon BBS. To call a different board, choose <strong>Custom host/port</strong>, enter its host and port, and enter your own WebSocket-to-Telnet bridge URL below. Browsers cannot open raw Telnet sockets, so a custom board needs a bridge that you run yourself, for example <code>websockify</code>:</p>
+              <p><code>websockify 0.0.0.0:6080 your-bbs.example.com:23</code></p>
+              <label for="ws-url">WebSocket bridge URL (custom boards only)</label>
+              <input id="ws-url" type="url" placeholder="wss://bridge.example.com/" autocomplete="off">
+              <p>Use <code>wss://</code> (or <code>ws://</code> on a local test network). If your bridge accepts <code>host</code> and <code>port</code> query parameters, this page appends the custom host and port automatically. This URL is only used for Custom host/port and is saved in your browser.</p>
             </details>
           </div>
         </div>

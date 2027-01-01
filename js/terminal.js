@@ -1,8 +1,11 @@
 (function () {
   const BOARDS = {
-    ultilexicon: { name: "UltiLexicon", host: "lexiconbbs.com", port: 6444 },
+    ultilexicon: { name: "UltiLexicon", host: "ultilexiconbbs.com", port: 6444 },
     lexicon: { name: "Original Lexicon BBS", host: "lexiconbbs.com", port: 6400 },
   };
+
+  // Built-in bridge: visitors just pick a board and press Connect.
+  const BRIDGE_URL = "wss://bbs-bridge.sutehk.workers.dev/";
 
   const ANSI = [
     "#000000",
@@ -322,6 +325,64 @@
     } else if (byte >= 0x20) putChar(petsciiPrintable(byte));
   }
 
+  // Telnet IAC handling. The BBS side (Ultimate modem emulation, TCPSER) may
+  // negotiate telnet options; strip those bytes so they never show on screen,
+  // and refuse every option. State carries across WebSocket frames.
+  const IAC = 255, SE = 240, SB = 250, WILL = 251, WONT = 252, DO = 253, DONT = 254;
+  let tn = { state: "data", cmd: 0 };
+
+  function resetTelnet() {
+    tn = { state: "data", cmd: 0 };
+  }
+
+  function stripTelnet(bytes) {
+    const out = [];
+    const reply = [];
+    for (let i = 0; i < bytes.length; i += 1) {
+      const b = bytes[i];
+      switch (tn.state) {
+        case "data":
+          if (b === IAC) tn.state = "iac";
+          else out.push(b);
+          break;
+        case "iac":
+          if (b === IAC) {
+            out.push(IAC); // escaped 0xFF is a literal data byte
+            tn.state = "data";
+          } else if (b === WILL || b === WONT || b === DO || b === DONT) {
+            tn.cmd = b;
+            tn.state = "opt";
+          } else if (b === SB) {
+            tn.state = "sb";
+          } else if (b >= 240 && b <= 249) {
+            tn.state = "data"; // two-byte command (NOP, GA, ...)
+          } else {
+            // Not a telnet command: keep the 0xFF (PETSCII pi) and this byte.
+            out.push(IAC);
+            out.push(b);
+            tn.state = "data";
+          }
+          break;
+        case "opt":
+          if (tn.cmd === DO) reply.push(IAC, WONT, b);
+          else if (tn.cmd === WILL) reply.push(IAC, DONT, b);
+          tn.state = "data";
+          break;
+        case "sb":
+          if (b === IAC) tn.state = "sb-iac";
+          break;
+        case "sb-iac":
+          tn.state = "sb";
+          if (b === SE) tn.state = "data";
+          break;
+        default:
+          tn.state = "data";
+      }
+    }
+    if (reply.length) sendBytes(reply);
+    return out;
+  }
+
   function feedBytes(bytes) {
     for (let i = 0; i < bytes.length; i += 1) {
       if (mode === "ansi") feedAnsi(bytes[i]);
@@ -356,43 +417,74 @@
       return;
     }
     if (demoTimer) stopDemo();
-    const url = (wsInput.value || "").trim();
-    if (!url) {
-      setStatus("Enter a WebSocket bridge URL (wss://...) or run Preview Demo.");
-      return;
-    }
-    localStorage.setItem("lexicon-ws-url", url);
+    const selected = boardSelect.value;
     const target = currentTarget();
-    let full = url;
-    if (full.indexOf("?") === -1) {
-      full += "?host=" + encodeURIComponent(target.host) + "&port=" + encodeURIComponent(String(target.port));
+    let full;
+    if (selected === "custom") {
+      const url = (wsInput.value || "").trim();
+      if (!url) {
+        setStatus("Custom boards need your own WebSocket bridge URL. Open Advanced to enter one.");
+        const adv = document.getElementById("advanced");
+        if (adv) adv.open = true;
+        return;
+      }
+      if (!/^wss?:\/\//i.test(url)) {
+        setStatus("The bridge URL must start with wss:// or ws://.");
+        return;
+      }
+      localStorage.setItem("lexicon-custom-ws-url", url);
+      full = url;
+      if (full.indexOf("?") === -1) {
+        full += "?host=" + encodeURIComponent(target.host) + "&port=" + encodeURIComponent(String(target.port));
+      }
+    } else {
+      const key = BOARDS[selected] ? selected : "ultilexicon";
+      full = BRIDGE_URL + "?board=" + encodeURIComponent(key);
     }
-    setStatus("Connecting to bridge…");
+    resetTelnet();
+    setStatus("Connecting to " + target.name + "\u2026");
     try {
       socket = new WebSocket(full);
     } catch (err) {
       setStatus("Could not open WebSocket.");
       return;
     }
+    const thisSocket = socket;
     socket.binaryType = "arraybuffer";
     socket.addEventListener("open", function () {
+      if (socket !== thisSocket) return;
       connected = true;
       connectBtn.textContent = "Disconnect";
-      setStatus("Connected through bridge");
+      setStatus("Connected to " + target.name);
       resetBuffer();
       viewport.focus();
     });
     socket.addEventListener("message", function (event) {
-      if (typeof event.data === "string") feedText(event.data);
-      else feedBytes(new Uint8Array(event.data));
+      if (socket !== thisSocket) return;
+      let bytes;
+      if (typeof event.data === "string") {
+        bytes = [];
+        for (let i = 0; i < event.data.length; i += 1) bytes.push(event.data.charCodeAt(i) & 0xff);
+      } else if (typeof Blob !== "undefined" && event.data instanceof Blob) {
+        event.data.arrayBuffer().then(function (buf) {
+          if (socket === thisSocket) feedBytes(stripTelnet(new Uint8Array(buf)));
+        });
+        return;
+      } else {
+        bytes = new Uint8Array(event.data);
+      }
+      feedBytes(stripTelnet(bytes));
     });
-    socket.addEventListener("close", function () {
+    socket.addEventListener("close", function (event) {
+      if (socket !== thisSocket) return;
+      socket = null;
       connected = false;
       connectBtn.textContent = "Connect";
-      setStatus("Disconnected");
+      setStatus(event && event.code === 1006 ? "Disconnected (connection failed or lost)" : "Disconnected");
     });
     socket.addEventListener("error", function () {
-      setStatus("WebSocket error. Check the bridge URL.");
+      if (socket !== thisSocket) return;
+      setStatus("Connection error. Please try again in a moment.");
     });
   }
 
@@ -455,7 +547,7 @@
       "\x1b[36m****************************************\x1b[0m\r\n",
       "\r\n",
       "\x1b[37multilexicon preview demo\x1b[0m\r\n",
-      "\x1b[90mset a websocket bridge to dial live.\x1b[0m\r\n",
+      "\x1b[90mpick a board and press connect to dial live.\x1b[0m\r\n",
     ].join("");
     let i = 0;
     setStatus("Preview Demo — local UltiLexicon banner");
@@ -480,14 +572,32 @@
     boardSelect.value = requested;
   }
 
-  const savedWs = localStorage.getItem("lexicon-ws-url");
-  if (savedWs) wsInput.value = savedWs;
+  // Older versions saved a bridge URL for every board. Built-in boards now always
+  // use the built-in bridge, so drop that stale value; keep it only as the
+  // custom-board bridge if one was saved.
+  try {
+    const savedWs = localStorage.getItem("lexicon-ws-url");
+    if (savedWs !== null) {
+      if (savedWs && !localStorage.getItem("lexicon-custom-ws-url") && savedWs.indexOf("bbs-bridge.sutehk.workers.dev") === -1) {
+        localStorage.setItem("lexicon-custom-ws-url", savedWs);
+      }
+      localStorage.removeItem("lexicon-ws-url");
+    }
+    const savedCustom = localStorage.getItem("lexicon-custom-ws-url");
+    if (savedCustom) wsInput.value = savedCustom;
+  } catch (err) {
+    /* localStorage unavailable */
+  }
 
   boardSelect.addEventListener("change", updateTargetLabel);
   customHost.addEventListener("input", updateTargetLabel);
   customPort.addEventListener("input", updateTargetLabel);
   wsInput.addEventListener("change", function () {
-    localStorage.setItem("lexicon-ws-url", wsInput.value.trim());
+    try {
+      localStorage.setItem("lexicon-custom-ws-url", wsInput.value.trim());
+    } catch (err) {
+      /* ignore */
+    }
   });
   cols40.addEventListener("click", function () {
     applyCols(40);
@@ -507,5 +617,5 @@
   updateTargetLabel();
   applyCols(40);
   applyMode("petscii");
-  setStatus("Idle — Preview Demo works without a bridge");
+  setStatus("Idle — pick a board and press Connect");
 })();
