@@ -11,6 +11,48 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <script data-goatcounter="https://lexiconbbs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+      .term-bezel { position: relative; }
+      .term-keyboard-input {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: 40px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 16px;
+        opacity: 0;
+        resize: none;
+        overflow: hidden;
+        caret-color: transparent;
+        pointer-events: none;
+      }
+      body.term-page .term-touch-only { display: none; }
+      body.term-page.term-touch #keyboard-btn { display: inline-flex; }
+      body.term-page.term-touch #term-keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      #term-keys button {
+        flex: 1 0 auto;
+        appearance: none;
+        min-height: 36px;
+        padding: 4px 7px;
+        border: 1px solid var(--border-strong);
+        border-radius: 4px;
+        background: #24183a;
+        color: var(--lavender);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #term-keys button:active { background: var(--c64-blue); }
+    </style>
 </head>
   <body class="term-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -72,12 +114,23 @@
 
             <div class="btn-row" style="margin-top:16px">
               <button class="btn primary" id="connect-btn" type="button">Connect</button>
+              <button class="btn term-touch-only" id="keyboard-btn" type="button" aria-controls="term-input">⌨ Keyboard</button>
               <button class="btn" id="demo-btn" type="button">Preview Demo</button>
             </div>
           </aside>
 
           <div>
             <div class="term-bezel">
+              <div class="term-touch-only" id="term-keys" role="group" aria-label="Terminal keys">
+                <button type="button" data-term-key="Enter">RETURN</button>
+                <button type="button" data-term-key="Backspace">DEL</button>
+                <button type="button" data-term-key="ArrowLeft" aria-label="Left arrow">←</button>
+                <button type="button" data-term-key="ArrowUp" aria-label="Up arrow">↑</button>
+                <button type="button" data-term-key="ArrowDown" aria-label="Down arrow">↓</button>
+                <button type="button" data-term-key="ArrowRight" aria-label="Right arrow">→</button>
+                <button type="button" data-term-key="CtrlC">CTRL-C</button>
+              </div>
+              <textarea class="term-keyboard-input" id="term-input" rows="1" aria-label="Terminal keyboard input" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="text" enterkeyhint="send"></textarea>
               <div class="term-viewport cols-40" id="term-viewport" tabindex="0" role="textbox" aria-label="Terminal viewport">
                 <div class="term-screen" id="term-screen"></div>
               </div>
@@ -89,7 +142,7 @@
 
             <details class="setup card">
               <summary>How to connect</summary>
-              <p>Choose <strong>UltiLexicon</strong> or <strong>Original Lexicon BBS</strong> on the left and press <strong>Connect</strong>. Click the terminal screen, then type. Press <strong>Disconnect</strong> when you are done.</p>
+              <p>Choose <strong>UltiLexicon</strong> or <strong>Original Lexicon BBS</strong> on the left and press <strong>Connect</strong>. Click or tap the terminal screen, then type. Press <strong>Disconnect</strong> when you are done.</p>
               <p>UltiLexicon is also reachable as <code>lexiconbbs.com:6444</code>, and the original Lexicon BBS (Image 3.0) as <code>lexiconbbs.com:6400</code>, from any terminal program.</p>
             </details>
 
@@ -113,6 +166,6 @@
       </div>
     </footer>
     <script src="js/site.js"></script>
-    <script src="js/terminal.js"></script>
+    <script src="js/terminal.js?v=mobile-keyboard-1"></script>
   </body>
 </html>

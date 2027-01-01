@@ -156,6 +156,7 @@
       })
       .join("");
     screen.innerHTML = html;
+    if (viewport.style.height) followCursor();
   }
 
   function escapeCell(ch) {
@@ -409,6 +410,7 @@
     connected = false;
     connectBtn.textContent = "Connect";
     setStatus("Disconnected");
+    releaseKeyboard();
   }
 
   function connect() {
@@ -449,6 +451,9 @@
       setStatus("Could not open WebSocket.");
       return;
     }
+    // Must happen synchronously in the Connect click: iOS will not open the
+    // keyboard for a focus call made later, when the WebSocket opens.
+    if (isTouchDevice()) focusTerminal();
     const thisSocket = socket;
     socket.binaryType = "arraybuffer";
     socket.addEventListener("open", function () {
@@ -457,7 +462,14 @@
       connectBtn.textContent = "Disconnect";
       setStatus("Connected to " + target.name);
       resetBuffer();
-      viewport.focus();
+      if (!isTouchDevice()) {
+        focusTerminal();
+      } else {
+        const active = document.activeElement;
+        if (!active || active === document.body || active === connectBtn || active === viewport || active === keyboardInput) {
+          focusTerminal();
+        }
+      }
     });
     socket.addEventListener("message", function (event) {
       if (socket !== thisSocket) return;
@@ -480,6 +492,7 @@
       socket = null;
       connected = false;
       connectBtn.textContent = "Connect";
+      releaseKeyboard();
       setStatus(event && event.code === 1006 ? "Disconnected (connection failed or lost)" : "Disconnected");
     });
     socket.addEventListener("error", function () {
@@ -493,32 +506,326 @@
     socket.send(new Uint8Array(bytes));
   }
 
+  function specialKeyBytes(key) {
+    if (key === "Enter") return [13];
+    if (key === "Backspace") return mode === "petscii" ? [20] : [8];
+    if (key === "ArrowUp") return mode === "ansi" ? [27, 91, 65] : [145];
+    if (key === "ArrowDown") return mode === "ansi" ? [27, 91, 66] : [17];
+    if (key === "ArrowRight") return mode === "ansi" ? [27, 91, 67] : [29];
+    if (key === "ArrowLeft") return mode === "ansi" ? [27, 91, 68] : [157];
+    return null;
+  }
+
+  function keyToBytes(key, event) {
+    const special = specialKeyBytes(key);
+    if (special) return special;
+    if (key.length === 1 && !event.ctrlKey && !event.metaKey) return [key.charCodeAt(0) & 0x7f];
+    return null;
+  }
+
   viewport.addEventListener("keydown", function (event) {
     if (!connected) return;
     const key = event.key;
-    if (key === "Enter") {
+    const bytes = keyToBytes(key, event);
+    if (bytes) {
       event.preventDefault();
-      sendBytes([13]);
-    } else if (key === "Backspace") {
-      event.preventDefault();
-      sendBytes(mode === "petscii" ? [20] : [8]);
-    } else if (key === "ArrowUp") {
-      event.preventDefault();
-      sendBytes(mode === "ansi" ? [27, 91, 65] : [145]);
-    } else if (key === "ArrowDown") {
-      event.preventDefault();
-      sendBytes(mode === "ansi" ? [27, 91, 66] : [17]);
-    } else if (key === "ArrowRight") {
-      event.preventDefault();
-      sendBytes(mode === "ansi" ? [27, 91, 67] : [29]);
-    } else if (key === "ArrowLeft") {
-      event.preventDefault();
-      sendBytes(mode === "ansi" ? [27, 91, 68] : [157]);
-    } else if (key.length === 1 && !event.ctrlKey && !event.metaKey) {
-      event.preventDefault();
-      sendBytes([key.charCodeAt(0) & 0x7f]);
+      sendBytes(bytes);
     }
   });
+
+  // Mobile browsers only show their on-screen keyboard for an editable field.
+  const keyboardInput = document.getElementById("term-input");
+  const keyboardBtn = document.getElementById("keyboard-btn");
+  const terminalKeys = document.getElementById("term-keys");
+  const bezel = viewport.closest(".term-bezel");
+  let inputSeen = "";
+  let composing = false;
+  let suppressedControl = "";
+  let suppressionTimer = null;
+  let compositionTimer = null;
+  let skipInput = false;
+  let touchInteraction = false;
+  let revealTimer = null;
+
+  function isTouchDevice() {
+    return touchInteraction ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function showTouchControls() {
+    document.body.classList.add("term-touch");
+  }
+  if (isTouchDevice()) showTouchControls();
+  document.addEventListener("pointerdown", function (event) {
+    touchInteraction = event.pointerType === "touch" || event.pointerType === "pen";
+    if (touchInteraction) showTouchControls();
+  }, true);
+
+  function revealTerminal() {
+    if (!keyboardInput || document.activeElement !== keyboardInput || !isTouchDevice()) return;
+    const vv = window.visualViewport;
+    const offset = vv ? vv.offsetTop : 0;
+    const visibleHeight = vv ? vv.height : window.innerHeight;
+    const header = document.querySelector(".site-header");
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+
+    // Fit the terminal into the space left above a phone's keyboard.
+    if (window.innerWidth <= 900 && visibleHeight < 600) {
+      const keysHeight = terminalKeys ? terminalKeys.offsetHeight + 8 : 0;
+      const status = bezel.querySelector(".term-status");
+      const available = visibleHeight - headerHeight - keysHeight - (status ? status.offsetHeight + 8 : 0) - 50;
+      if (available >= 160 && screen.scrollHeight + 20 > available) {
+        viewport.style.height = Math.floor(available) + "px";
+        viewport.style.minHeight = "0";
+        followCursor();
+      }
+    }
+
+    const targetTop = offset + headerHeight + 8;
+    const rect = bezel.getBoundingClientRect();
+    if (Math.abs(rect.top - targetTop) > 4 &&
+        (rect.top < targetTop || rect.bottom > offset + visibleHeight)) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - targetTop), behavior: "instant" });
+    }
+  }
+
+  function followCursor() {
+    if (!viewport.style.height) return;
+    const rowsEls = screen.querySelectorAll(".term-row");
+    const row = rowsEls[Math.min(cursorY, rowsEls.length - 1)];
+    if (!row) return;
+    const v = viewport.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.bottom > v.bottom) viewport.scrollTop += r.bottom - v.bottom + 8;
+    else if (r.top < v.top) viewport.scrollTop -= v.top - r.top + 8;
+  }
+
+  function scheduleReveal() {
+    if (!isTouchDevice()) return;
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(revealTerminal, 120);
+  }
+
+  function resetKeyboardInput() {
+    if (!keyboardInput) return;
+    keyboardInput.value = "";
+    inputSeen = "";
+    composing = false;
+  }
+
+  function focusTerminal() {
+    if (!keyboardInput) {
+      viewport.focus();
+      return;
+    }
+    keyboardInput.focus({ preventScroll: true });
+    if (isTouchDevice()) {
+      document.body.classList.add("term-keyboard-open");
+      scheduleReveal();
+    }
+  }
+
+  function releaseKeyboard() {
+    if (!keyboardInput) return;
+    if (document.activeElement === keyboardInput) keyboardInput.blur();
+    resetKeyboardInput();
+  }
+
+  function sendTypedText(text) {
+    if (!connected || !text) return;
+    const normalized = text.replace(/\r\n/g, "\n");
+    for (const ch of normalized) {
+      if (ch === "\n" || ch === "\r") sendBytes([13]);
+      else if (ch.length === 1) sendBytes([ch.charCodeAt(0) & 0x7f]);
+    }
+  }
+
+  function reconcileInput() {
+    const value = keyboardInput.value;
+    if (value === inputSeen) return;
+    let common = 0;
+    while (common < inputSeen.length && common < value.length && inputSeen.charAt(common) === value.charAt(common)) {
+      common += 1;
+    }
+    for (const ch of inputSeen.slice(common)) {
+      if (connected && ch.length === 1) sendBytes(specialKeyBytes("Backspace"));
+    }
+    inputSeen = value;
+    sendTypedText(value.slice(common));
+  }
+
+  function finishCompositionInput() {
+    reconcileInput();
+    resetKeyboardInput();
+  }
+
+  function controlKind(inputType) {
+    if (inputType === "insertLineBreak" || inputType === "insertParagraph") return "enter";
+    if (inputType === "deleteContentBackward" || inputType === "deleteWordBackward" ||
+        inputType === "deleteSoftLineBackward" || inputType === "deleteHardLineBackward") return "delete";
+    return "";
+  }
+
+  function sendControl(kind) {
+    if (!connected) return;
+    sendBytes(specialKeyBytes(kind === "enter" ? "Enter" : "Backspace"));
+  }
+
+  if (keyboardInput) {
+    // Special keys are sent on keydown. Printable characters are sent only from
+    // beforeinput/input, which also covers mobile keyboards (keyCode 229).
+    keyboardInput.addEventListener("keydown", function (event) {
+      suppressedControl = "";
+      if (!connected) return;
+      if (event.isComposing || event.keyCode === 229 || event.key === "Process" || event.key === "Unidentified") return;
+      const bytes = specialKeyBytes(event.key);
+      if (!bytes) return;
+      event.preventDefault();
+      if (composing || inputSeen) finishCompositionInput();
+      sendBytes(bytes);
+      suppressedControl = event.key === "Enter" ? "enter" : event.key === "Backspace" ? "delete" : "";
+      clearTimeout(suppressionTimer);
+      if (suppressedControl) {
+        suppressionTimer = setTimeout(function () { suppressedControl = ""; }, 100);
+      }
+    });
+
+    keyboardInput.addEventListener("compositionstart", function () {
+      if (!composing && keyboardInput.value) finishCompositionInput();
+      composing = true;
+    });
+
+    keyboardInput.addEventListener("beforeinput", function (event) {
+      const kind = controlKind(event.inputType);
+      if (kind && suppressedControl === kind) {
+        suppressedControl = "";
+        if (event.cancelable) event.preventDefault();
+        else skipInput = true;
+        return;
+      }
+      suppressedControl = "";
+
+      if (composing || event.isComposing || event.inputType === "insertCompositionText") return;
+
+      if (kind) {
+        if (event.cancelable) {
+          event.preventDefault();
+          if (inputSeen) finishCompositionInput();
+          sendControl(kind);
+        }
+        return;
+      }
+
+      if (event.inputType === "insertText" || event.inputType === "insertReplacementText" ||
+          event.inputType === "insertFromPaste" || event.inputType === "insertFromDrop" ||
+          event.inputType === "insertFromYank") {
+        let text = event.data;
+        if (text == null && event.dataTransfer) text = event.dataTransfer.getData("text/plain");
+        if (text != null && event.cancelable) {
+          event.preventDefault();
+          if (inputSeen) finishCompositionInput();
+          sendTypedText(text);
+        }
+      }
+    });
+
+    keyboardInput.addEventListener("input", function (event) {
+      if (skipInput) {
+        skipInput = false;
+        keyboardInput.value = inputSeen;
+        return;
+      }
+      const kind = controlKind(event.inputType);
+      if (kind && keyboardInput.value === inputSeen) {
+        sendControl(kind);
+      } else if (!keyboardInput.value && !inputSeen && event.data &&
+                 (event.inputType === "insertText" || !event.inputType)) {
+        sendTypedText(event.data);
+      } else {
+        reconcileInput();
+      }
+      if (!composing && !event.isComposing) resetKeyboardInput();
+      followCursor();
+    });
+
+    keyboardInput.addEventListener("compositionend", function () {
+      reconcileInput();
+      composing = false;
+      // Some browsers fire a final input event after compositionend. Keep the
+      // recorded text until then so that event does not resend it.
+      clearTimeout(compositionTimer);
+      compositionTimer = setTimeout(function () {
+        if (!composing) finishCompositionInput();
+      }, 0);
+    });
+
+    keyboardInput.addEventListener("focus", function () {
+      if (isTouchDevice()) {
+        document.body.classList.add("term-keyboard-open");
+        scheduleReveal();
+      }
+    });
+    keyboardInput.addEventListener("blur", function () {
+      setTimeout(function () {
+        if (document.activeElement === keyboardInput) return;
+        document.body.classList.remove("term-keyboard-open");
+        viewport.style.height = "";
+        viewport.style.minHeight = "";
+      }, 0);
+    });
+
+    viewport.addEventListener("click", function () {
+      const selection = window.getSelection();
+      if (!isTouchDevice() && selection && !selection.isCollapsed && viewport.contains(selection.anchorNode)) return;
+      focusTerminal();
+    });
+    viewport.addEventListener("focus", function () {
+      if (isTouchDevice()) focusTerminal();
+    });
+
+    if (keyboardBtn) {
+      keyboardBtn.addEventListener("click", function () {
+        if (!touchInteraction && window.matchMedia("(any-pointer: coarse)").matches) touchInteraction = true;
+        focusTerminal();
+      });
+    }
+
+    const extraButtons = [];
+    if (terminalKeys) terminalKeys.querySelectorAll("[data-term-key]").forEach(function (button) {
+      extraButtons.push(button);
+      button.addEventListener("click", function () {
+        const key = button.getAttribute("data-term-key");
+        if (connected) {
+          if (composing || inputSeen) finishCompositionInput();
+          sendBytes(key === "CtrlC" ? [3] : specialKeyBytes(key));
+        }
+        focusTerminal();
+      });
+    });
+
+    // Keep the keyboard open when an auxiliary key button is pressed.
+    function keepFocus(event) {
+      if (document.activeElement === keyboardInput) event.preventDefault();
+    }
+    extraButtons.concat(keyboardBtn ? [keyboardBtn] : []).forEach(function (button) {
+      button.addEventListener("mousedown", keepFocus);
+      button.addEventListener("pointerdown", function (event) {
+        if (event.pointerType !== "mouse") keepFocus(event);
+      });
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", function () {
+        if (document.activeElement === keyboardInput && isTouchDevice()) {
+          viewport.style.height = "";
+          viewport.style.minHeight = "";
+          scheduleReveal();
+        }
+      });
+    }
+  }
 
   function stopDemo() {
     if (demoTimer) {
